@@ -3,6 +3,7 @@ title: "Boiling water"
 description: "Vařící voda dvěma způsoby – Liquid sim a Shader nodes."
 order: 15
 types: [blender]
+disciplines: [simulation, shading]
 tools: ["Blender", "Liquid sim", "Shader Editor"]
 tags: []
 thumbnail: /images/projects/boiling-water-1.webp

@@ -3,6 +3,7 @@ title: "Cartoony"
 description: "A cartoony piglet character in Blender."
 order: 16
 types: [blender]
+disciplines: [characters, modelling]
 tools: ["Blender"]
 tags: []
 thumbnail: /images/projects/cartoony-1.webp

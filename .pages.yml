@@ -66,6 +66,21 @@ content:
             - { value: unreal, label: Unreal Engine }
             - { value: blender, label: Blender }
             - { value: tools, label: Nástroje / Tools }
+      - name: disciplines
+        label: Disciplína
+        description: 1–2 disciplíny – podle nich jde filtrovat na stránce Projekty.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: procedural, label: Procedurální / Procedural }
+            - { value: simulation, label: Simulace / Simulation }
+            - { value: shading, label: Shading a materiály / Shading & materials }
+            - { value: characters, label: Postavy / Characters }
+            - { value: environments, label: Prostředí / Environments }
+            - { value: product, label: Produktová vizualizace / Product visualization }
+            - { value: modelling, label: Modelování / Modelling }
+            - { value: sculpting, label: Sculpting }
       - name: featured
         label: Vybraný (zobrazit na úvodní stránce)
         type: boolean

@@ -3,6 +3,7 @@ title: "Metahuman Likeness"
 description: "Scanned with RealityScan, cleaned up in Blender and turned into a MetaHuman in the MetaHuman editor."
 order: 4
 types: [unreal]
+disciplines: [characters]
 tools: ["RealityScan", "Blender", "MetaHuman", "Unreal Engine"]
 tags: []
 thumbnail: /images/projects/metahuman-likeness-1.webp

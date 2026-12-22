@@ -3,6 +3,7 @@ title: "Anim Retargeting, Rigging, Skinning"
 description: "Converting an outfit from the UE4 skeleton to UE5, retargeting UEFN animations to the MetaHuman skeleton, a Parametric outfit as Mutable."
 order: 6
 types: [unreal]
+disciplines: [characters]
 tools: ["Unreal Engine 5", "MetaHuman", "Mutable"]
 tags: []
 thumbnail: /images/projects/anim-retargeting-rigging-skinning-1.webp

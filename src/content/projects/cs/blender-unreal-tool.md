@@ -3,6 +3,7 @@ title: "Blender → Unreal nástroj"
 description: "Pracovní nástroj pro přenos práce mezi Blenderem a Unreal Engine."
 order: 104
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Blender", "Unreal Engine"]
 thumbnail: /images/projects/blender-unreal-tool.svg

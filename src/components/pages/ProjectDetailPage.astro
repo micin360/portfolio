@@ -45,9 +45,20 @@ for (const l of Object.keys(languages) as Lang[]) {
       </p>
 
       <header class="head">
-        <ul class="types" aria-label={t('project.type')}>
-          {d.types.map((type) => <li class="md-chip md-chip--accent">{t(`type.${type}`)}</li>)}
-        </ul>
+        <div class="labels">
+          <ul class="types" aria-label={t('project.type')}>
+            {d.types.map((type) => <li class="md-chip md-chip--accent">{t(`type.${type}`)}</li>)}
+          </ul>
+          {
+            d.disciplines.length > 0 && (
+              <ul class="types" aria-label={t('project.disciplines')}>
+                {d.disciplines.map((x) => (
+                  <li class="md-chip">{t(`discipline.${x}`)}</li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
         <h1>{d.title}</h1>
         <p class="lead">{d.description}</p>
         {
@@ -215,6 +226,12 @@ for (const l of Object.keys(languages) as Lang[]) {
     line-height: var(--md-sys-typescale-label-large-line-height);
     letter-spacing: var(--md-sys-typescale-label-large-tracking);
     font-weight: var(--md-sys-typescale-label-large-weight);
+  }
+
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
   .types,

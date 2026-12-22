@@ -3,6 +3,7 @@ title: "UV Manipulace"
 description: "Manipulace mappingu pomocí Vector math nodes a chromatická aberace."
 order: 10
 types: [blender]
+disciplines: [shading]
 tools: ["Blender", "Shader Editor"]
 tags: []
 thumbnail: /images/projects/uv-manipulation-1.webp

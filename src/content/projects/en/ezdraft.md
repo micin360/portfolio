@@ -3,6 +3,7 @@ title: "EZDraft"
 description: "A native editor for film and TV screenplays – a lightweight alternative to Final Draft."
 order: 101
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Rust", "TypeScript", "Tauri"]
 thumbnail: /images/projects/ezdraft.svg

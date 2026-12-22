@@ -36,8 +36,12 @@ const cs = {
   'home.sceneLabel': 'Dekorativní 3D scéna: pomalu rotující drátěný objekt',
 
   'projects.title': 'Projekty',
-  'projects.intro': 'Projekty v Unreal Engine a Blenderu a vlastní nástroje. Filtrujte podle typu.',
-  'projects.filter.label': 'Filtrovat podle typu',
+  'projects.intro':
+    'Projekty v Unreal Engine a Blenderu a vlastní nástroje. Filtrujte podle nástroje a disciplíny.',
+  'projects.filter.label': 'Filtrovat podle nástroje',
+  'projects.filter.disciplineLabel': 'Filtrovat podle disciplíny',
+  'projects.filter.tool': 'Nástroj',
+  'projects.filter.discipline': 'Disciplína',
   'projects.filter.all': 'Vše',
   'projects.empty': 'V této kategorii zatím nic není.',
   'projects.count': 'Zobrazeno projektů:',
@@ -45,6 +49,15 @@ const cs = {
   'type.unreal': 'Unreal Engine',
   'type.blender': 'Blender',
   'type.tools': 'Nástroje',
+
+  'discipline.procedural': 'Procedurální',
+  'discipline.simulation': 'Simulace',
+  'discipline.shading': 'Shading a materiály',
+  'discipline.characters': 'Postavy',
+  'discipline.environments': 'Prostředí',
+  'discipline.product': 'Produktová vizualizace',
+  'discipline.modelling': 'Modelování',
+  'discipline.sculpting': 'Sculpting',
 
   'project.back': 'Zpět na projekty',
   'project.model': '3D model',
@@ -60,6 +73,7 @@ const cs = {
   'project.links': 'Odkazy',
   'project.date': 'Datum',
   'project.type': 'Typ',
+  'project.disciplines': 'Disciplína',
   'project.tags': 'Štítky',
   'project.missingTranslation': 'Tento projekt zatím nemá anglickou verzi.',
 
@@ -116,8 +130,12 @@ const en: Record<UiKey, string> = {
   'home.sceneLabel': 'Decorative 3D scene: a slowly rotating wireframe object',
 
   'projects.title': 'Projects',
-  'projects.intro': 'Projects in Unreal Engine and Blender, plus my own tools. Filter by type.',
-  'projects.filter.label': 'Filter by type',
+  'projects.intro':
+    'Projects in Unreal Engine and Blender, plus my own tools. Filter by tool and discipline.',
+  'projects.filter.label': 'Filter by tool',
+  'projects.filter.disciplineLabel': 'Filter by discipline',
+  'projects.filter.tool': 'Tool',
+  'projects.filter.discipline': 'Discipline',
   'projects.filter.all': 'All',
   'projects.empty': 'Nothing in this category yet.',
   'projects.count': 'Projects shown:',
@@ -125,6 +143,15 @@ const en: Record<UiKey, string> = {
   'type.unreal': 'Unreal Engine',
   'type.blender': 'Blender',
   'type.tools': 'Tools',
+
+  'discipline.procedural': 'Procedural',
+  'discipline.simulation': 'Simulation',
+  'discipline.shading': 'Shading & materials',
+  'discipline.characters': 'Characters',
+  'discipline.environments': 'Environments',
+  'discipline.product': 'Product visualization',
+  'discipline.modelling': 'Modelling',
+  'discipline.sculpting': 'Sculpting',
 
   'project.back': 'Back to projects',
   'project.model': '3D model',
@@ -140,6 +167,7 @@ const en: Record<UiKey, string> = {
   'project.links': 'Links',
   'project.date': 'Date',
   'project.type': 'Type',
+  'project.disciplines': 'Discipline',
   'project.tags': 'Tags',
   'project.missingTranslation': 'This project does not have a Czech version yet.',
 
@@ -173,3 +201,19 @@ export const ui: Record<Lang, Record<UiKey, string>> = { cs, en };
 /** Typy projektů – klíče musí odpovídat `type.*` ve slovníku a schématu obsahu. */
 export const projectTypes = ['unreal', 'blender', 'tools'] as const;
 export type ProjectType = (typeof projectTypes)[number];
+
+/**
+ * Disciplíny (druhá úroveň štítků vedle nástroje) – klíče musí odpovídat
+ * `discipline.*` ve slovníku, schématu obsahu a výběru v `.pages.yml`.
+ */
+export const projectDisciplines = [
+  'procedural',
+  'simulation',
+  'shading',
+  'characters',
+  'environments',
+  'product',
+  'modelling',
+  'sculpting',
+] as const;
+export type ProjectDiscipline = (typeof projectDisciplines)[number];

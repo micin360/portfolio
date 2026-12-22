@@ -3,6 +3,7 @@ title: "Anim Retargeting, Rigging, Skinning"
 description: "Převod outfitu z UE4 kostry na UE5, retargeting UEFN animací na Metahuman kostru, Parametric outfit jako Mutable."
 order: 6
 types: [unreal]
+disciplines: [characters]
 tools: ["Unreal Engine 5", "MetaHuman", "Mutable"]
 tags: []
 thumbnail: /images/projects/anim-retargeting-rigging-skinning-1.webp

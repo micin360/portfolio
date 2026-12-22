@@ -3,6 +3,7 @@ title: "Shader editor n-gon"
 description: "Procedurální n-gon a voština v Shader editoru jako maska pro světla."
 order: 7
 types: [blender]
+disciplines: [shading, procedural]
 tools: ["Blender", "Shader Editor"]
 tags: []
 thumbnail: /images/projects/shader-editor-ngon-1.webp

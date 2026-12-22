@@ -3,6 +3,7 @@ title: "EZExile"
 description: "A Path of Exile 2 build planner written in Rust."
 order: 102
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Rust", "TypeScript", "Tauri", "WebAssembly"]
 thumbnail: /images/projects/ezexile.svg

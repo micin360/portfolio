@@ -3,6 +3,7 @@ title: "Cards tuck out"
 description: "Karty prolínající mezi kolekcí a mřížkou – náhodně, nebo např. podle barvy."
 order: 9
 types: [blender]
+disciplines: [procedural]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
 thumbnail: /images/projects/cards-tuck-out-1.webp

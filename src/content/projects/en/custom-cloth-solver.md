@@ -3,6 +3,7 @@ title: "Custom Cloth solver"
 description: "A custom cloth solver in a Simulation Zone with collision detection and gradual material spreading between bubbles."
 order: 12
 types: [blender]
+disciplines: [simulation, procedural]
 tools: ["Blender", "Geometry Nodes", "Simulation Zone", "Shader Editor"]
 tags: []
 thumbnail: /images/projects/custom-cloth-solver-1.webp

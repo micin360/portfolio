@@ -1,17 +1,18 @@
 ---
 title: "Cat"
 description: "Rays cast from a plane in the middle of a cat model, adapting to its shape."
-order: 19
+order: 22
 types: [blender]
+disciplines: [procedural]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/cat-1.webp
-thumbnailSmall: /images/projects/cat-1-thumb.webp
-thumbnailAlt: "Silhouette of a cat made of blue-green rays"
+thumbnail: /images/projects/cat-2.webp
+thumbnailSmall: /images/projects/cat-2-thumb.webp
+thumbnailAlt: "A stretching cat made of blue-green rays on a dark background"
 gallery:
-  - src: /images/projects/cat-2.webp
-    thumb: /images/projects/cat-2-thumb.webp
-    alt: "A stretching cat made of rays on a dark background"
+  - src: /images/projects/cat-1.webp
+    thumb: /images/projects/cat-1-thumb.webp
+    alt: "Close-up of a cat's head made of fine blue-green rays"
   - src: /images/projects/cat-3.webp
     thumb: /images/projects/cat-3-thumb.webp
     alt: "A stretching cat made of dots on a blue background"

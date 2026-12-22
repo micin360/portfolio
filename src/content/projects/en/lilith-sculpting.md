@@ -3,6 +3,7 @@ title: "Lilith – Sculpting practice"
 description: "A sculpt of the demonic figure Lilith with horns and wings – sculpting practice in Blender."
 order: 17
 types: [blender]
+disciplines: [sculpting, characters]
 tools: ["Blender"]
 tags: []
 thumbnail: /images/projects/lilith-sculpting-1.webp
