@@ -1,0 +1,16 @@
+---
+title: "Geo Nodes Booleans"
+description: "Text split with Mesh Boolean and joined by curves in Geometry Nodes."
+order: 8
+types: [blender]
+tools: ["Blender", "Geometry Nodes"]
+tags: []
+thumbnail: /images/projects/geo-nodes-booleans.svg
+thumbnailAlt: "Placeholder preview – project images coming soon"
+gallery: []
+videos: []
+links: []
+featured: false
+---
+
+GeoNodes – String to Curves; Curve to Mesh; Mesh Boolean – I split the text mesh into two halves with a cube, then duplicate one of the halves and delete all overlapping vertices from the duplicate; I turn the resulting group of middle points into a curve, which I then resample and pin its points to the vertices of the text halves. A switch was added to the Group Input that toggles whether the connections are random or from letter to letter.

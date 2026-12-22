@@ -30,12 +30,12 @@ content:
       template: '{primary}.md'
       field: create
     view:
-      fields: [title, date, featured]
+      fields: [title, order, featured]
       primary: title
-      sort: [date, title]
+      sort: [order, title]
       default:
-        sort: date
-        order: desc
+        sort: order
+        order: asc
     fields: &projectFields
       - name: title
         label: Název
@@ -46,10 +46,14 @@ content:
         description: Jedna až dvě věty – zobrazí se na kartě projektu.
         type: text
         required: true
+      - name: order
+        label: Pořadí
+        description: Pořadí ve výpisu projektů (menší číslo = dřív). Prázdné = na konec.
+        type: number
       - name: date
         label: Datum
+        description: Volitelné – bez data se datum na webu nezobrazí.
         type: date
-        required: true
         options:
           format: yyyy-MM-dd
       - name: types
@@ -59,10 +63,9 @@ content:
         options:
           multiple: true
           values:
-            - { value: 3d, label: 3D }
+            - { value: unreal, label: Unreal Engine }
+            - { value: blender, label: Blender }
             - { value: tools, label: Nástroje / Tools }
-            - { value: games, label: Hry / Games }
-            - { value: music, label: Hudba / Music }
       - name: featured
         label: Vybraný (zobrazit na úvodní stránce)
         type: boolean
@@ -105,13 +108,26 @@ content:
       - name: modelAlt
         label: Popis 3D modelu
         type: string
-      - name: video
-        label: Video (odkaz na YouTube nebo Vimeo)
-        description: Volitelné, např. https://www.youtube.com/watch?v=… nebo https://vimeo.com/…
-        type: string
-        pattern:
-          regex: '^(https://.+)?$'
-          message: Zadejte celou adresu začínající https://
+      - name: videos
+        label: Videa (YouTube nebo Vimeo)
+        description: Volitelné. YouTube Shorts se zobrazí automaticky na výšku.
+        type: object
+        list: true
+        fields:
+          - name: url
+            label: Odkaz
+            description: Např. https://youtu.be/…, https://youtube.com/shorts/… nebo https://vimeo.com/…
+            type: string
+            required: true
+            pattern:
+              regex: '^https://.+'
+              message: Zadejte celou adresu začínající https://
+          - name: label
+            label: Popisek (volitelný)
+            type: string
+          - name: vertical
+            label: Na výšku (jen pokud se nepozná samo)
+            type: boolean
       - name: tools
         label: Použité nástroje
         type: string
@@ -149,12 +165,12 @@ content:
       template: '{primary}.md'
       field: create
     view:
-      fields: [title, date, featured]
+      fields: [title, order, featured]
       primary: title
-      sort: [date, title]
+      sort: [order, title]
       default:
-        sort: date
-        order: desc
+        sort: order
+        order: asc
     fields: *projectFields
 
   # ---------------------------------------------------------------------
@@ -182,8 +198,40 @@ content:
       - name: photoAlt
         label: Alt text fotografie
         type: string
+      - name: experience
+        label: Pracovní zkušenosti
+        description: Od nejnovější.
+        type: object
+        list: true
+        fields:
+          - { name: period, label: Období, type: string, required: true }
+          - { name: role, label: Pozice, type: string, required: true }
+          - { name: org, label: Firma / obor, type: string }
+          - { name: text, label: Popis, type: text }
+      - name: skillGroups
+        label: Dovednosti a software
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Oblast, type: string, required: true }
+          - { name: items, label: Dovednosti / programy, type: text, required: true }
+      - name: education
+        label: Vzdělání a osvědčení
+        type: object
+        list: true
+        fields:
+          - { name: period, label: Období, type: string, required: true }
+          - { name: title, label: Škola / osvědčení, type: string, required: true }
+          - { name: text, label: Popis, type: text }
+      - name: languages
+        label: Jazyky
+        type: string
+        list: true
+      - name: interests
+        label: Zájmy
+        type: text
       - name: skills
-        label: Dovednosti
+        label: Štítky dovedností (zobrazí se jen bez skupin výše)
         type: string
         list: true
       - name: body

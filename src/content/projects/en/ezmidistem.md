@@ -1,10 +1,10 @@
 ---
 title: "EZMIDIStem"
-description: "Placeholder short description of EZMIDIStem."
-date: 2026-05-01
-types: [music, tools]
+description: "Splits a song into separate stems and generates MIDI from them."
+order: 103
+types: [tools]
 tags: []
-tools: []
+tools: ["Python", "Demucs", "Basic Pitch"]
 thumbnail: /images/projects/ezmidistem.svg
 thumbnailAlt: "Placeholder preview of EZMIDIStem"
 gallery:
@@ -16,9 +16,9 @@ gallery:
 links:
   - label: "GitHub – micin360"
     url: https://github.com/micin360
-featured: true
+featured: false
 ---
 
-> **Placeholder text.** The author will fill in the description.
+EZMIDIStem splits a song into stems (vocals, drums, bass, guitar, piano, other) and generates MIDI from each stem. It also detects the tempo and key, so the notes line up with the grid in a DAW.
 
-A few paragraphs go here: what the project does, why it exists and what was interesting about building it.
+It runs locally on Windows without the cloud. It is written in Python; stem separation is handled by Demucs and MIDI conversion by Spotify Basic Pitch. It includes a preview with a player for both stems and MIDI, and files can be dragged straight into a DAW.

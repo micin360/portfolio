@@ -28,7 +28,7 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
       <a href={href}>{title}</a>
     </Heading>
     <p class="muted desc">{description}</p>
-    <p class="date"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>
+    {date && <p class="date"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>}
   </div>
 </article>
 

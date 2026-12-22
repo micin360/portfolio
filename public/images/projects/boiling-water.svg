@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Boiling water">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7cf5c8" stop-opacity="0.18"/><stop offset="1" stop-color="#7cf5c8" stop-opacity="0"/></radialGradient>
+<pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2a3040"/></pattern></defs>
+<rect width="800" height="500" fill="#171b24"/><rect width="800" height="500" fill="url(#d)"/><rect width="800" height="500" fill="url(#g)"/>
+<circle cx="447" cy="198" r="20" fill="#7cf5c8" fill-opacity="0.11" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="386" cy="197" r="66" fill="#7cf5c8" fill-opacity="0.04" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="248" cy="217" r="30" fill="#7cf5c8" fill-opacity="0.20" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="338" cy="172" r="21" fill="#7cf5c8" fill-opacity="0.20" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="517" cy="176" r="35" fill="#7cf5c8" fill-opacity="0.20" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="435" cy="349" r="23" fill="#7cf5c8" fill-opacity="0.12" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="510" cy="256" r="42" fill="#7cf5c8" fill-opacity="0.05" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="602" cy="158" r="48" fill="#7cf5c8" fill-opacity="0.16" stroke="#7cf5c8" stroke-opacity="0.5"/><circle cx="633" cy="323" r="66" fill="#7cf5c8" fill-opacity="0.15" stroke="#7cf5c8" stroke-opacity="0.5"/>
+<text x="40" y="60" fill="#7cf5c8" font-family="ui-monospace, Consolas, monospace" font-size="16">BLENDER</text>
+<text x="40" y="460" fill="#e8ebf2" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="700">Boiling water</text>
+<text x="760" y="60" text-anchor="end" fill="#a3abbd" font-family="ui-monospace, Consolas, monospace" font-size="16">PLACEHOLDER</text>
+</svg>

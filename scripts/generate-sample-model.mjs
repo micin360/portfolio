@@ -94,7 +94,7 @@ const gltf = {
   asset: {
     version: '2.0',
     generator: 'portfolio/scripts/generate-sample-model.mjs',
-    copyright: 'CC0 1.0 – micin360 portfolio sample model',
+    copyright: 'CC0 1.0 – Martin Luskač portfolio sample model',
   },
   scene: 0,
   scenes: [{ name: 'Scene', nodes: [0] }],

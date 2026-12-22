@@ -1,10 +1,10 @@
 ---
 title: "EZDraft"
-description: "Zástupný krátký popis projektu EZDraft."
-date: 2026-03-01
+description: "Nativní editor filmových a seriálových scénářů – lehká alternativa k Final Draftu."
+order: 101
 types: [tools]
 tags: []
-tools: []
+tools: ["Rust", "TypeScript", "Tauri"]
 thumbnail: /images/projects/ezdraft.svg
 thumbnailAlt: "Zástupný náhled projektu EZDraft"
 gallery:
@@ -19,6 +19,6 @@ links:
 featured: false
 ---
 
-> **Zástupný text.** Popis projektu doplní autor.
+EZDraft je desktopový editor filmových a seriálových scénářů ve standardním hollywoodském formátu. Kromě samotného psaní pomáhá s přípravou natáčení: seznam a nástěnka scén, struktura příběhu (beat board), poznámky ke scénáři, natáčecí plán a rozpočet.
 
-Sem patří pár odstavců o tom, co projekt dělá, proč vznikl a co bylo zajímavé na jeho tvorbě.
+Postavený je na Tauri v2 – backend v Rustu, frontend v čistém TypeScriptu bez UI frameworku. Umí import a export formátu Fountain, tisk do PDF a volitelně spolupráci v reálném čase přes cloud.
