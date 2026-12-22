@@ -162,12 +162,16 @@ const checked = lang === 'en';
     transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
   }
 
-  .lang-switch:hover .handle {
-    background: var(--md-sys-color-on-surface-variant);
+  @media (hover: hover) {
+    .lang-switch:hover .handle {
+      background: var(--md-sys-color-on-surface-variant);
+    }
   }
 
-  .lang-switch:hover .handle::before {
-    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  @media (hover: hover) {
+    .lang-switch:hover .handle::before {
+      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    }
   }
 
   .lang-switch:focus-visible .handle::before {

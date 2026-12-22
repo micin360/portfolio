@@ -177,8 +177,10 @@ a {
   text-decoration-thickness: 1px;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 /* focus indicator M3: 3 dp, barva secondary, odsazení 2 dp */
@@ -267,8 +269,10 @@ a:hover {
   transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
 }
 
-.md-state:hover::before {
-  opacity: var(--md-sys-state-hover-state-layer-opacity);
+@media (hover: hover) {
+  .md-state:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
 }
 
 .md-state:focus-visible::before,
@@ -332,12 +336,16 @@ a:hover {
   translate: -50% -50%;
 }
 
-.md-button:hover {
-  text-decoration: none;
+@media (hover: hover) {
+  .md-button:hover {
+    text-decoration: none;
+  }
 }
 
-.md-button:hover::before {
-  opacity: var(--md-sys-state-hover-state-layer-opacity);
+@media (hover: hover) {
+  .md-button:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
 }
 
 .md-button:focus-visible::before {
@@ -363,8 +371,10 @@ a:hover {
   color: var(--md-sys-color-on-primary);
 }
 
-.md-button--filled:hover {
-  box-shadow: var(--md-sys-elevation-level1);
+@media (hover: hover) {
+  .md-button--filled:hover {
+    box-shadow: var(--md-sys-elevation-level1);
+  }
 }
 
 .md-button--tonal {
@@ -372,8 +382,10 @@ a:hover {
   color: var(--md-sys-color-on-secondary-container);
 }
 
-.md-button--tonal:hover {
-  box-shadow: var(--md-sys-elevation-level1);
+@media (hover: hover) {
+  .md-button--tonal:hover {
+    box-shadow: var(--md-sys-elevation-level1);
+  }
 }
 
 .md-button--outlined {
@@ -444,9 +456,11 @@ a.md-chip::after {
   inset: -0.5rem 0;
 }
 
-button.md-chip:hover::before,
-a.md-chip:hover::before {
-  opacity: var(--md-sys-state-hover-state-layer-opacity);
+@media (hover: hover) {
+  button.md-chip:hover::before,
+  a.md-chip:hover::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
 }
 
 button.md-chip:focus-visible::before,
