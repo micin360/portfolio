@@ -270,3 +270,36 @@ content:
     path: src/content/about/en.md
     format: yaml-frontmatter
     fields: *aboutFields
+
+  # ---------------------------------------------------------------------
+  # Stránka „Kontakt“ – sítě a profily (e-mail a GitHub jsou v src/site.config.ts)
+  # ---------------------------------------------------------------------
+  - name: contact
+    label: Kontakt – sítě
+    type: file
+    path: src/content/site/contact.yml
+    format: yaml
+    fields:
+      - name: socials
+        label: Sítě a profily
+        description: Zobrazí se na stránce Kontakt pod e-mailem a GitHubem, v tomto pořadí.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Název sítě
+            description: Např. YouTube, Instagram, Facebook.
+            type: string
+            required: true
+          - name: url
+            label: Odkaz na profil
+            description: Celá adresa profilu, např. https://www.instagram.com/micin_360/
+            type: string
+            required: true
+            pattern:
+              regex: '^https://\S+$'
+              message: Zadejte celou adresu začínající https://
+          - name: handle
+            label: Text odkazu (volitelný)
+            description: Prázdné = přezdívka z adresy (např. @micin_360). Vyplňte, když se z adresy nepozná (např. sdílecí odkaz Facebooku).
+            type: string

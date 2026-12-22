@@ -1,5 +1,5 @@
 /**
- * Základní údaje o webu a kontakty. Upravte zde.
+ * Základní údaje o webu, e-mail a GitHub. Upravte zde.
  */
 export const site = {
   /** Jméno v hlavičce, patičce a titulcích. */
@@ -8,10 +8,6 @@ export const site = {
   email: 'm.luskac.95@gmail.com' as string | null,
   github: 'https://github.com/micin360',
   repo: 'https://github.com/micin360/portfolio',
-  /** Další sítě – přidejte/odeberte podle potřeby. Prázdné `url` se nezobrazí. */
-  socials: [
-    { label: 'ArtStation', url: '' },
-    { label: 'YouTube', url: '' },
-    { label: 'SoundCloud', url: '' },
-  ] as { label: string; url: string }[],
+  // Další sítě (YouTube, Instagram…) jsou v `src/content/site/contact.yml`
+  // a upravují se v Pages CMS („Kontakt – sítě“).
 };

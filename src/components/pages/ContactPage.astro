@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 import { site } from '../../site.config';
+import { getSocials, socialHandle } from '../../lib/socials';
 import Icon from '../Icon.astro';
 
 interface Props {
@@ -10,7 +11,11 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const socials = site.socials.filter((s) => s.url);
+// GitHub ze site.config + sítě z Pages CMS (src/content/site/contact.yml)
+const profiles = [
+  { label: t('contact.github'), url: site.github, handle: socialHandle(site.github), icon: 'github' as const },
+  ...(await getSocials()),
+];
 ---
 
 <BaseLayout title={t('contact.title')} description={t('contact.intro')}>
@@ -34,23 +39,18 @@ const socials = site.socials.filter((s) => s.url);
             }
           </div>
         </li>
-        <li class="md-list-item">
-          <Icon name="code" class="md-list-item__leading" />
-          <div class="md-list-item__content">
-            <span class="md-list-item__overline">{t('contact.github')}</span>
-            <a class="md-list-item__headline value" href={site.github} rel="me">{site.github.replace('https://', '')}</a>
-          </div>
-        </li>
         {
-          socials.map((s) => (
+          profiles.map((p) => (
             <li class="md-list-item">
-              <Icon name="link" class="md-list-item__leading" />
+              <Icon name={p.icon} class="md-list-item__leading" />
               <div class="md-list-item__content">
-                <span class="md-list-item__overline">{s.label}</span>
-                <a class="md-list-item__headline value" href={s.url} rel="me">
-                  {s.url.replace(/^https?:\/\//, '')}
+                <span class="md-list-item__overline">{p.label}</span>
+                <a class="md-list-item__headline value" href={p.url} rel="me noopener" target="_blank">
+                  {p.handle}
+                  <span class="visually-hidden"> {t('contact.newTab')}</span>
                 </a>
               </div>
+              <Icon name="openInNew" class="md-list-item__trailing" />
             </li>
           ))
         }
@@ -77,6 +77,14 @@ const socials = site.socials.filter((s) => s.url);
   .contacts .md-list-item {
     align-items: center;
     padding-block: var(--space-4);
+  }
+
+  /* koncová ikona „otevře se v nové kartě“ (dekorativní, text je v odkazu) */
+  .contacts :global(.md-list-item__trailing) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--md-sys-color-on-surface-variant);
   }
 
   .value {

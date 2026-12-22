@@ -86,11 +86,12 @@ const cs = {
   'about.photoAlt': 'Fotografie',
 
   'contact.title': 'Kontakt',
-  'contact.intro': 'Napište mi e-mail, nebo se podívejte na můj GitHub.',
+  'contact.intro': 'Napište mi e-mail, nebo mě najdete na GitHubu a sociálních sítích.',
   'contact.email': 'E-mail',
   'contact.emailPlaceholder': '[e-mail doplním později]',
   'contact.github': 'GitHub',
   'contact.social': 'Sítě',
+  'contact.newTab': '(otevře se v nové kartě)',
 
   'footer.made': 'Postaveno s Astro, three.js a model-viewer.',
   'footer.source': 'Zdrojový kód',
@@ -180,11 +181,12 @@ const en: Record<UiKey, string> = {
   'about.photoAlt': 'Photo',
 
   'contact.title': 'Contact',
-  'contact.intro': 'Send me an e-mail or have a look at my GitHub.',
+  'contact.intro': 'Send me an e-mail or find me on GitHub and social media.',
   'contact.email': 'E-mail',
   'contact.emailPlaceholder': '[e-mail coming soon]',
   'contact.github': 'GitHub',
   'contact.social': 'Elsewhere',
+  'contact.newTab': '(opens in a new tab)',
 
   'footer.made': 'Built with Astro, three.js and model-viewer.',
   'footer.source': 'Source code',
