@@ -1,4 +1,4 @@
-# Kontrola pull requestů: web se musí sestavit bez chyb. Nic nenasazuje.
+# Kontrola pull requestů: web se musí sestavit bez chyb a projít testy chování (e2e). Nic nenasazuje.
 name: CI
 
 on:
@@ -20,3 +20,35 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+
+  # Chování v prohlížeči (Playwright, jen Chromium): safe-area, posun rozvržení,
+  # zvýraznění po klepnutí, hover myší a fokus z klávesnice. Viz tests/ui.spec.ts.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verze Playwrightu
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache prohlížeče
+        id: pw-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - name: Instalace Chromia
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Systémové knihovny pro Chromium
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npm run build
+      - run: npx playwright test
