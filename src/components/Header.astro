@@ -283,8 +283,11 @@ const section = parts[0] ?? 'home';
       transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
     }
 
-    .nav-item:hover .indicator::before {
-      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    /* hover jen pro skutečné ukazatele – na dotyku by po klepnutí „visel“ */
+    @media (hover: hover) {
+      .nav-item:hover .indicator::before {
+        opacity: var(--md-sys-state-hover-state-layer-opacity);
+      }
     }
 
     .nav-item:active .indicator::before {
