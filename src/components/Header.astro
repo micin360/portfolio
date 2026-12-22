@@ -11,7 +11,7 @@ import Icon, { type IconName } from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { languages, type Lang } from '../i18n/ui';
-import { localizePath, stripBase, useTranslations } from '../i18n/utils';
+import { localizePath, stripBase, useTranslations, withBase } from '../i18n/utils';
 import { site } from '../site.config';
 
 interface Props {
@@ -39,7 +39,16 @@ const section = parts[0] ?? 'home';
 <header class="top-app-bar" data-top-app-bar>
   <div class="container inner">
     <a class="brand" href={localizePath(lang, '/')}>
-      <span class="brand-mark" aria-hidden="true"></span>
+      <img
+        class="brand-mark"
+        src={withBase('/brand/avatar-32.webp')}
+        srcset={`${withBase('/brand/avatar-32.webp')} 1x, ${withBase('/brand/avatar-64.webp')} 2x, ${withBase('/brand/avatar-96.webp')} 3x`}
+        width="32"
+        height="32"
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+      />
       <span class="brand-name">{site.name}</span>
     </a>
 
@@ -123,12 +132,18 @@ const section = parts[0] ?? 'home';
     white-space: nowrap;
   }
 
+  /* Avatar majitele (M3 avatar 32 px): pevný rozměr, ať se lišta při načtení
+     neposune; tenký obrys outline-variant odliší modrý kruh od pozadí lišty
+     v obou schématech. */
   .brand-mark {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: var(--md-sys-shape-corner-extra-small);
-    background: var(--md-sys-color-primary);
-    transform: rotate(45deg);
+    flex: none;
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    outline: 1px solid var(--md-sys-color-outline-variant);
+    outline-offset: -1px;
+    background: var(--md-sys-color-surface-container-highest);
   }
 
   .nav ul {
