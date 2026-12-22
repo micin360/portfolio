@@ -107,6 +107,19 @@ async function press(page: Page, selector: string, mobile: boolean) {
   else await el.click();
 }
 
+/**
+ * Klepnutí na místě, kde prvek právě je – bez posunu stránky. Playwright před
+ * klepnutím/kliknutím prvek „posouvá do pohledu“, u lepivé lišty tím ale odroluje
+ * stránku (skutečný uživatel nic takového nedělá).
+ */
+async function pressInPlace(page: Page, selector: string, mobile: boolean) {
+  const box = (await page.locator(selector).first().boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  if (mobile) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+}
+
 /** Počká, až se stránka přestane posouvat (plynulé posouvání po kotvě). */
 async function scrollEnd(page: Page) {
   await page.waitForTimeout(100);
@@ -457,7 +470,7 @@ test.describe('přepnutí jazyka na místě', () => {
       top: document.getElementById('o-mne')!.getBoundingClientRect().top,
       history: history.length,
     }));
-    await press(page, '[data-lang-switch]', mobile);
+    await pressInPlace(page, '[data-lang-switch]', mobile);
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('#hero-title')).toHaveText(EN_TAGLINE, { useInnerText: true });
@@ -501,7 +514,7 @@ test.describe('přepnutí jazyka na místě', () => {
     expect(new URL(page.url()).pathname).toBe('/portfolio/en/');
 
     // zpět do češtiny
-    await press(page, '[data-lang-switch]', mobile);
+    await pressInPlace(page, '[data-lang-switch]', mobile);
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs');
     expect(await page.evaluate(() => location.pathname)).toBe('/portfolio/');
   });
