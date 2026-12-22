@@ -65,7 +65,11 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
          a problikávalo. latin-ext obsahuje českou diakritiku. -->
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href={withBase('/favicon-32.png')} sizes="32x32" />
+    <link rel="icon" type="image/png" href={withBase('/icon-192.png')} sizes="192x192" />
+    <link rel="icon" type="image/png" href={withBase('/icon-512.png')} sizes="512x512" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} sizes="180x180" />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     {
