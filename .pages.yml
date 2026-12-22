@@ -293,7 +293,7 @@ content:
             required: true
           - name: url
             label: Odkaz na profil
-            description: Celá adresa profilu, např. https://www.instagram.com/micin_360/
+            description: Celá adresa profilu, např. https://www.instagram.com/micin360/
             type: string
             required: true
             pattern:
@@ -301,5 +301,5 @@ content:
               message: Zadejte celou adresu začínající https://
           - name: handle
             label: Text odkazu (volitelný)
-            description: Prázdné = přezdívka z adresy (např. @micin_360). Vyplňte, když se z adresy nepozná (např. sdílecí odkaz Facebooku).
+            description: Prázdné = přezdívka z adresy (např. @micin360). Vyplňte, když se z adresy nepozná (např. sdílecí odkaz Facebooku).
             type: string

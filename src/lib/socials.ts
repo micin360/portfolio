@@ -4,7 +4,7 @@ import type { IconName } from '../components/Icon.astro';
 export interface Social {
   label: string;
   url: string;
-  /** Text odkazu – přezdívka (`@micin_360`), případně adresa bez `https://`. */
+  /** Text odkazu – přezdívka (`@micin360`), případně adresa bez `https://`. */
   handle: string;
   icon: IconName;
 }
