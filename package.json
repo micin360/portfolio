@@ -7,10 +7,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "npm run check:ui && astro check",
+    "check": "npm run check:ui && npm run check:contrast && astro check",
     "astro": "astro",
     "tokens": "node scripts/generate-m3-tokens.mjs",
     "check:ui": "node scripts/check-ui.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
     "test:ui": "playwright test"
   },
   "dependencies": {

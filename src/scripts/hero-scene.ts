@@ -31,7 +31,7 @@ export interface SceneController {
 export interface MountOptions {
   /** role M3 --md-sys-color-primary: drátěný model, body, hlavní světlo */
   primary: string;
-  /** role M3 --md-sys-color-tertiary: prstenec částic, protisvětlo */
+  /** akcent (--brand-color-pink): prstenec částic, protisvětlo */
   tertiary: string;
   /** role M3 surface-container-high: barva jádra */
   surface: string;

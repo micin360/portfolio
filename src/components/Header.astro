@@ -132,15 +132,15 @@ const section = parts[0] ?? 'home';
     white-space: nowrap;
   }
 
-  /* Avatar majitele (M3 avatar 32 px): pevný rozměr, ať se lišta při načtení
-     neposune; tenký obrys outline-variant odliší modrý kruh od pozadí lišty
-     v obou schématech. */
+  /* Avatar majitele (32 px, čtverec se zaoblením M3 corner-small): pevný
+     rozměr, ať se lišta při načtení neposune; tenký obrys outline-variant
+     odliší modrý obrázek od pozadí lišty v obou schématech. */
   .brand-mark {
     flex: none;
     display: block;
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
+    border-radius: var(--md-sys-shape-corner-small);
     outline: 1px solid var(--md-sys-color-outline-variant);
     outline-offset: -1px;
     background: var(--md-sys-color-surface-container-highest);
