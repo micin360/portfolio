@@ -172,8 +172,10 @@ const section = parts[0] ?? 'home';
       transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
     }
 
-    .nav-item:hover::before {
-      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    @media (hover: hover) {
+      .nav-item:hover::before {
+        opacity: var(--md-sys-state-hover-state-layer-opacity);
+      }
     }
 
     .nav-item:focus-visible {

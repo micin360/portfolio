@@ -387,8 +387,10 @@ for (const l of Object.keys(languages) as Lang[]) {
     transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
   }
 
-  .shot:hover::after {
-    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  @media (hover: hover) {
+    .shot:hover::after {
+      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    }
   }
 
   .shot:focus-visible::after,

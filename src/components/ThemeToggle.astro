@@ -98,8 +98,10 @@ const t = useTranslations(Astro.props.lang);
     inset: -0.25rem;
   }
 
-  .theme-toggle:hover::before {
-    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  @media (hover: hover) {
+    .theme-toggle:hover::before {
+      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    }
   }
 
   .theme-toggle:focus-visible::before {
