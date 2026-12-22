@@ -3,6 +3,7 @@ title: "Shader editor n-gon"
 description: "A procedural n-gon and honeycomb in the Shader Editor used as a mask for lights."
 order: 7
 types: [blender]
+disciplines: [shading, procedural]
 tools: ["Blender", "Shader Editor"]
 tags: []
 thumbnail: /images/projects/shader-editor-ngon-1.webp

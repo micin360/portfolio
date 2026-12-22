@@ -3,6 +3,7 @@ title: "EZMIDIStem"
 description: "Splits a song into separate stems and generates MIDI from them."
 order: 103
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Python", "Demucs", "Basic Pitch"]
 thumbnail: /images/projects/ezmidistem.svg

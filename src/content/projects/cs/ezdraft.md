@@ -3,6 +3,7 @@ title: "EZDraft"
 description: "Nativní editor filmových a seriálových scénářů – lehká alternativa k Final Draftu."
 order: 101
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Rust", "TypeScript", "Tauri"]
 thumbnail: /images/projects/ezdraft.svg

@@ -3,6 +3,7 @@ title: "PCG Foliage"
 description: "Procedurálně umístěná vegetace, landscape brushes, scattering okolo křivek a wind system v shaderu."
 order: 1
 types: [unreal]
+disciplines: [environments, procedural]
 tools: ["Unreal Engine 5", "PCG", "Niagara", "DaVinci Resolve"]
 tags: []
 thumbnail: /images/projects/pcg-foliage-1.webp

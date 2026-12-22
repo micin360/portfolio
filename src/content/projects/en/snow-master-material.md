@@ -3,15 +3,16 @@ title: "Snow Master Material"
 description: "A snow master material in Unreal Engine – the same forest lake scene with and without snow."
 order: 2
 types: [unreal]
+disciplines: [shading, environments]
 tools: ["Unreal Engine"]
 tags: []
-thumbnail: /images/projects/snow-master-material-1.webp
-thumbnailSmall: /images/projects/snow-master-material-1-thumb.webp
-thumbnailAlt: "Snow-covered lake in a conifer forest"
+thumbnail: /images/projects/snow-master-material-2.webp
+thumbnailSmall: /images/projects/snow-master-material-2-thumb.webp
+thumbnailAlt: "Comparison of the same scene: left without snow, right with snow"
 gallery:
-  - src: /images/projects/snow-master-material-2.webp
-    thumb: /images/projects/snow-master-material-2-thumb.webp
-    alt: "Comparison of the same scene: left without snow, right with snow"
+  - src: /images/projects/snow-master-material-1.webp
+    thumb: /images/projects/snow-master-material-1-thumb.webp
+    alt: "Snow-covered lake in a conifer forest"
   - src: /images/projects/snow-master-material-3.webp
     thumb: /images/projects/snow-master-material-3-thumb.webp
     alt: "The forest lake without snow"

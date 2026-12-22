@@ -3,6 +3,7 @@ title: "Geo Nodes Booleans"
 description: "Text rozdělený pomocí Mesh Boolean a spojený křivkami v Geometry Nodes."
 order: 8
 types: [blender]
+disciplines: [procedural]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
 thumbnail: /images/projects/geo-nodes-booleans-3.webp

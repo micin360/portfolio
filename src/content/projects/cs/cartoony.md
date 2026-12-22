@@ -3,6 +3,7 @@ title: "Cartoony"
 description: "Kreslená (cartoony) postavička prasátka v Blenderu."
 order: 16
 types: [blender]
+disciplines: [characters, modelling]
 tools: ["Blender"]
 tags: []
 thumbnail: /images/projects/cartoony-1.webp

@@ -5,9 +5,12 @@
  * Je to obyčejný odkaz na stejnou stránku v druhém jazyce s role="switch":
  * bez JavaScriptu funguje jako odkaz, s JavaScriptem navíc reaguje na mezerník
  * (jako přepínač) a před přechodem na druhou stránku přesune úchyt.
- * Zapnuto (aria-checked="true") = angličtina.
+ * aria-checked="true" = angličtina (název „Jazyk – angličtina“).
+ *
+ * Jazyk není zapnuto/vypnuto: obě polohy vypadají stejně neutrálně (dráha
+ * surface-container-highest + outline, úchyt outline, bez primary výplně
+ * a bez ikony). Jazyk ukazuje jen poloha úchytu a zvýrazněný popisek CZ/EN.
  */
-import Icon from './Icon.astro';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 
@@ -33,9 +36,7 @@ const checked = lang === 'en';
 >
   <span class="label label--cz" aria-hidden="true">CZ</span>
   <span class="track" aria-hidden="true">
-    <span class="handle">
-      <Icon name="check" class="handle-icon" />
-    </span>
+    <span class="handle"></span>
   </span>
   <span class="label label--en" aria-hidden="true">EN</span>
 </a>
@@ -66,13 +67,15 @@ const checked = lang === 'en';
 </script>
 
 <style>
-  /* M3 Switch: dráha 52 × 32 dp, úchyt 16 dp (vypnuto) / 24 dp (zapnuto),
-     stisk 28 dp; stavová vrstva 40 dp kolem úchytu; dotyková plocha 48 dp */
+  /* Rozměry podle M3 Switch: dráha 52 × 32 dp, úchyt 24 dp v obou polohách
+     (neutrální, bez ikony), stisk 28 dp; stavová vrstva 40 dp kolem úchytu;
+     dotyková plocha 48 dp */
   .lang-switch {
     --_track-w: 3.25rem;
     --_track-h: 2rem;
-    --_handle: 1rem;
-    --_handle-x: 0.5rem;
+    --_handle: 1.5rem;
+    /* střed úchytu od levého okraje dráhy: 16 dp (CZ) / 36 dp (EN) */
+    --_handle-c: 1rem;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -90,21 +93,28 @@ const checked = lang === 'en';
   }
 
   .label {
-    min-width: 1.25rem;
+    min-width: 1.5rem;
     text-align: center;
     font-size: var(--md-sys-typescale-label-large-size);
     line-height: var(--md-sys-typescale-label-large-line-height);
     letter-spacing: var(--md-sys-typescale-label-large-tracking);
-    font-weight: var(--md-sys-typescale-label-large-weight);
-    transition: color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+    font-weight: 400;
+    transition:
+      color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+      font-weight var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
   }
 
-  /* aktivní jazyk zvýrazněný */
+  /* aktivní jazyk: plná barva textu, tučně a podtržený */
   .lang-switch[aria-checked='false'] .label--cz,
   .lang-switch[aria-checked='true'] .label--en {
     color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
+  /* dráha: stejná v obou polohách */
   .track {
     position: relative;
     flex: none;
@@ -113,11 +123,9 @@ const checked = lang === 'en';
     border-radius: var(--md-sys-shape-corner-full);
     background: var(--md-sys-color-surface-container-highest);
     border: 2px solid var(--md-sys-color-outline);
-    transition:
-      background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
-      border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
   }
 
+  /* úchyt: stejný v obou polohách, mění se jen jeho poloha */
   .handle {
     position: absolute;
     top: 50%;
@@ -126,15 +134,17 @@ const checked = lang === 'en';
     height: var(--_handle);
     border-radius: 50%;
     background: var(--md-sys-color-outline);
-    display: grid;
-    place-items: center;
-    /* střed úchytu: vypnuto 16 dp od levého okraje dráhy (bez rámečku 14 dp) */
-    translate: calc(var(--_handle-x) - 2px + (1rem - var(--_handle)) / 2) -50%;
+    /* -2px: souřadnice uvnitř 2px rámečku dráhy */
+    translate: calc(var(--_handle-c) - 2px - var(--_handle) / 2) -50%;
     transition:
       translate var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
       width var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
       height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
       background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+
+  .lang-switch[aria-checked='true'] .handle {
+    --_handle-c: calc(var(--_track-w) - 1rem);
   }
 
   /* stavová vrstva 40 dp kolem úchytu */
@@ -150,15 +160,6 @@ const checked = lang === 'en';
     background: var(--md-sys-color-on-surface);
     opacity: 0;
     transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
-  }
-
-  .handle :global(.handle-icon) {
-    position: relative;
-    width: 1rem;
-    height: 1rem;
-    color: var(--md-sys-color-on-primary-container);
-    opacity: 0;
-    transition: opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
   }
 
   .lang-switch:hover .handle {
@@ -186,31 +187,10 @@ const checked = lang === 'en';
     opacity: var(--md-sys-state-pressed-state-layer-opacity);
   }
 
-  /* zapnuto = EN */
-  .lang-switch[aria-checked='true'] .track {
-    background: var(--md-sys-color-primary);
-    border-color: var(--md-sys-color-primary);
-  }
-
-  .lang-switch[aria-checked='true'] .handle {
-    --_handle: 1.5rem;
-    --_handle-x: calc(var(--_track-w) - 1.5rem); /* střed 16 dp od pravého okraje */
-    background: var(--md-sys-color-on-primary);
-  }
-
-  .lang-switch[aria-checked='true']:active .handle {
-    --_handle: 1.75rem;
-  }
-
-  .lang-switch[aria-checked='true']:hover .handle {
-    background: var(--md-sys-color-primary-container);
-  }
-
-  .lang-switch[aria-checked='true'] .handle::before {
-    background: var(--md-sys-color-primary);
-  }
-
-  .lang-switch[aria-checked='true'] :global(.handle-icon) {
-    opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .handle,
+    .label {
+      transition: none;
+    }
   }
 </style>

@@ -71,6 +71,8 @@ description: Jedna až dvě věty na kartu projektu.
 order: 30                     # pořadí ve výpisu (menší = dřív; volitelné)
 date: 2026-12-01              # volitelné – bez data se nezobrazí
 types: [blender]              # unreal | blender | tools (alespoň jeden)
+disciplines: [procedural]     # volitelné, 1–2 z: procedural | simulation | shading |
+                              #   characters | environments | product | modelling | sculpting
 tools: [Blender, Rust]        # použité nástroje (volitelné)
 tags: []                      # volitelné
 thumbnail: /images/projects/muj-projekt.webp           # velký obrázek (detail, max ~1920 px)

@@ -3,6 +3,7 @@ title: "Custom Cloth solver"
 description: "Vlastní cloth solver v Simulation zone s detekcí kolizí a postupným šířením materiálu mezi bublinami."
 order: 12
 types: [blender]
+disciplines: [simulation, procedural]
 tools: ["Blender", "Geometry Nodes", "Simulation Zone", "Shader Editor"]
 tags: []
 thumbnail: /images/projects/custom-cloth-solver-1.webp

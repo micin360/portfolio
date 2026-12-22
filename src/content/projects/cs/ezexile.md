@@ -3,6 +3,7 @@ title: "EZExile"
 description: "Plánovač buildů pro Path of Exile 2 napsaný v Rustu."
 order: 102
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Rust", "TypeScript", "Tauri", "WebAssembly"]
 thumbnail: /images/projects/ezexile.svg

@@ -3,6 +3,7 @@ title: "Cloth"
 description: "Simulace látky – GeoNodes Grid, Cloth modifier, Force fields a Pin group z Image texture."
 order: 14
 types: [blender]
+disciplines: [simulation]
 tools: ["Blender", "Geometry Nodes", "Cloth modifier"]
 tags: []
 thumbnail: /images/projects/cloth-1.webp
@@ -11,7 +12,7 @@ thumbnailAlt: "Červené vlnící se pruhy látky"
 gallery:
   - src: /images/projects/cloth-2.webp
     thumb: /images/projects/cloth-2-thumb.webp
-    alt: "Bílá látka s černým symbolem zavěšená za vybrané body"
+    alt: "Bílá látka zachycená podél černého symbolu kelímku s brčkem"
 videos:
   - url: https://youtube.com/shorts/5pWFY6TUKRc
 links: []

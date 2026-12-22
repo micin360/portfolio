@@ -16,7 +16,8 @@ interface Props {
 
 const { project, lang, headingLevel: Heading = 'h3' } = Astro.props;
 const t = useTranslations(lang);
-const { title, description, thumbnail, thumbnailSmall, thumbnailAlt, types, date, model } = project.data;
+const { title, description, thumbnail, thumbnailSmall, thumbnailAlt, types, disciplines, date, model } =
+  project.data;
 const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
 ---
 
@@ -26,9 +27,20 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
     {model && <span class="badge">3D</span>}
   </div>
   <div class="body">
-    <ul class="types" aria-label={t('project.type')}>
-      {types.map((type) => <li class="md-chip md-chip--small md-chip--accent">{t(`type.${type}`)}</li>)}
-    </ul>
+    <div class="labels">
+      <ul class="types" aria-label={t('project.type')}>
+        {types.map((type) => <li class="md-chip md-chip--small md-chip--accent">{t(`type.${type}`)}</li>)}
+      </ul>
+      {
+        disciplines.length > 0 && (
+          <ul class="types" aria-label={t('project.disciplines')}>
+            {disciplines.map((d) => (
+              <li class="md-chip md-chip--small">{t(`discipline.${d}`)}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
     <Heading class="title">
       <a href={href}>{title}</a>
     </Heading>
@@ -116,13 +128,19 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
     flex: 1;
   }
 
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+
   .types {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     list-style: none;
     padding: 0;
-    margin-bottom: var(--space-1);
   }
 
   /* title-large */

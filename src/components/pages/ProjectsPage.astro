@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectGrid from '../ProjectGrid.astro';
 import Icon from '../Icon.astro';
-import { projectTypes, type Lang } from '../../i18n/ui';
+import { projectDisciplines, projectTypes, type Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 import { getProjects } from '../../lib/projects';
 
@@ -13,6 +13,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const projects = await getProjects(lang);
 const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.types.includes(type)));
+const usedDisciplines = projectDisciplines.filter((d) =>
+  projects.some((p) => p.data.disciplines.includes(d)),
+);
 ---
 
 <BaseLayout title={t('projects.title')} description={t('projects.intro')}>
@@ -24,26 +27,50 @@ const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.type
       </header>
 
       <div class="filters" data-filters hidden>
-        <p class="visually-hidden" id="filter-label">{t('projects.filter.label')}</p>
-        <div class="filter-buttons" role="group" aria-labelledby="filter-label">
-          <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
-            <Icon name="check" />
-            {t('projects.filter.all')}
-          </button>
-          {
-            projectTypes.map((type) => (
-              <button
-                type="button"
-                class="md-chip md-chip--filter"
-                data-filter={type}
-                aria-pressed="false"
-                disabled={!usedTypes.includes(type)}
-              >
-                <Icon name="check" />
-                {t(`type.${type}`)}
-              </button>
-            ))
-          }
+        <div class="filter-group">
+          <p class="filter-title" aria-hidden="true">{t('projects.filter.tool')}</p>
+          <div class="filter-buttons" role="group" aria-label={t('projects.filter.label')} data-group="type">
+            <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
+              <Icon name="check" />
+              {t('projects.filter.all')}
+            </button>
+            {
+              projectTypes.map((type) => (
+                <button
+                  type="button"
+                  class="md-chip md-chip--filter"
+                  data-filter={type}
+                  aria-pressed="false"
+                  disabled={!usedTypes.includes(type)}
+                >
+                  <Icon name="check" />
+                  {t(`type.${type}`)}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div class="filter-group">
+          <p class="filter-title" aria-hidden="true">{t('projects.filter.discipline')}</p>
+          <div
+            class="filter-buttons"
+            role="group"
+            aria-label={t('projects.filter.disciplineLabel')}
+            data-group="discipline"
+          >
+            <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
+              <Icon name="check" />
+              {t('projects.filter.all')}
+            </button>
+            {
+              usedDisciplines.map((d) => (
+                <button type="button" class="md-chip md-chip--filter" data-filter={d} aria-pressed="false">
+                  <Icon name="check" />
+                  {t(`discipline.${d}`)}
+                </button>
+              ))
+            }
+          </div>
         </div>
         <p class="count" aria-live="polite">
           {t('projects.count')} <span data-count>{projects.length}</span>
@@ -59,38 +86,78 @@ const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.type
 </BaseLayout>
 
 <script>
+  type Group = 'type' | 'discipline';
   const root = document.querySelector<HTMLElement>('[data-filters]');
   const list = document.querySelector<HTMLElement>('[data-project-list]');
   if (root && list) {
     root.hidden = false; // filtr se ukáže jen s JavaScriptem
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-    const items = [...list.querySelectorAll<HTMLElement>('li[data-types]')];
+    const groups: Group[] = ['type', 'discipline'];
+    const params: Record<Group, string> = { type: 'type', discipline: 'discipline' };
+    const buttonsOf = (g: Group) => [
+      ...root.querySelectorAll<HTMLButtonElement>(`[data-group="${g}"] [data-filter]`),
+    ];
+    const items = [...list.querySelectorAll<HTMLElement>('li[data-types]')].map((el) => ({
+      el,
+      type: el.dataset.types!.split(' '),
+      discipline: (el.dataset.disciplines ?? '').split(' ').filter(Boolean),
+    }));
     const count = root.querySelector('[data-count]');
     const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const state: Record<Group, string> = { type: 'all', discipline: 'all' };
 
-    const apply = (filter: string, updateUrl = true) => {
+    const matches = (item: (typeof items)[number], s: Record<Group, string>) =>
+      groups.every((g) => s[g] === 'all' || item[g].includes(s[g]));
+
+    const apply = (updateUrl = true) => {
       let shown = 0;
       for (const item of items) {
-        const match = filter === 'all' || item.dataset.types!.split(' ').includes(filter);
-        item.hidden = !match;
-        if (match) shown++;
+        const ok = matches(item, state);
+        item.el.hidden = !ok;
+        if (ok) shown++;
       }
-      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+      for (const g of groups) {
+        for (const b of buttonsOf(g)) {
+          const f = b.dataset.filter!;
+          b.setAttribute('aria-pressed', String(f === state[g]));
+          // volby, které by v kombinaci s druhou skupinou nic neukázaly, jsou vypnuté
+          const wouldShow = items.some((item) => matches(item, { ...state, [g]: f }));
+          b.disabled = f !== 'all' && f !== state[g] && !wouldShow;
+        }
+      }
       if (count) count.textContent = String(shown);
       if (empty) empty.hidden = shown > 0;
       if (updateUrl) {
         const url = new URL(location.href);
-        if (filter === 'all') url.searchParams.delete('type');
-        else url.searchParams.set('type', filter);
+        for (const g of groups) {
+          if (state[g] === 'all') url.searchParams.delete(params[g]);
+          else url.searchParams.set(params[g], state[g]);
+        }
         history.replaceState(null, '', url);
       }
     };
 
-    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+    for (const g of groups) {
+      for (const b of buttonsOf(g)) {
+        b.addEventListener('click', () => {
+          state[g] = b.dataset.filter!;
+          apply();
+        });
+      }
+    }
 
-    const initial = new URL(location.href).searchParams.get('type');
-    if (initial && buttons.some((b) => b.dataset.filter === initial && !b.disabled)) {
-      apply(initial, false);
+    const url = new URL(location.href);
+    for (const g of groups) {
+      const initial = url.searchParams.get(params[g]);
+      if (initial && buttonsOf(g).some((b) => b.dataset.filter === initial)) state[g] = initial;
+    }
+    apply(false);
+    // na mobilu je řada chipů posuvná – vybraný chip z URL ať je vidět
+    for (const g of groups) {
+      const group = root.querySelector<HTMLElement>(`[data-group="${g}"]`);
+      const pressed = group?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (group && pressed && state[g] !== 'all') {
+        group.scrollLeft = pressed.offsetLeft - group.offsetLeft - (group.clientWidth - pressed.offsetWidth) / 2;
+      }
     }
   }
 </script>
@@ -110,11 +177,25 @@ const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.type
 
   .filters {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: var(--space-3);
     margin-bottom: var(--space-5);
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  /* label-medium nad skupinou chipů */
+  .filter-title {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    font-weight: var(--md-sys-typescale-label-medium-weight);
   }
 
   .filters[hidden] {
@@ -126,6 +207,30 @@ const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.type
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+
+  /* na úzkém displeji jedna vodorovně posuvná řada chipů na skupinu (M3 chip set) */
+  @media (max-width: 599px) {
+    .filter-buttons {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* místo pro 48dp dotykovou plochu a focus ring */
+      padding-block: var(--space-2);
+      margin-block: calc(-1 * var(--space-2));
+      padding-inline: var(--gutter);
+      margin-inline: calc(-1 * var(--gutter));
+      scroll-padding-inline: var(--gutter);
+    }
+
+    .filter-buttons::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-buttons > .md-chip {
+      flex: none;
+    }
   }
 
   .count {

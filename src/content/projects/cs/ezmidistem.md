@@ -3,6 +3,7 @@ title: "EZMIDIStem"
 description: "Rozdělí skladbu na jednotlivé stopy a ze stop vygeneruje MIDI."
 order: 103
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Python", "Demucs", "Basic Pitch"]
 thumbnail: /images/projects/ezmidistem.svg

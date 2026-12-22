@@ -3,6 +3,7 @@ title: "Blender → Unreal tool"
 description: "A working tool for moving work between Blender and Unreal Engine."
 order: 104
 types: [tools]
+disciplines: []
 tags: []
 tools: ["Blender", "Unreal Engine"]
 thumbnail: /images/projects/blender-unreal-tool.svg

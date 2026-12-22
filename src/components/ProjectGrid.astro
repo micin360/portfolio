@@ -15,7 +15,7 @@ const { projects, lang, headingLevel } = Astro.props;
 <ul class="grid" role="list">
   {
     projects.map((project) => (
-      <li data-types={project.data.types.join(' ')}>
+      <li data-types={project.data.types.join(' ')} data-disciplines={project.data.disciplines.join(' ')}>
         <ProjectCard project={project} lang={lang} headingLevel={headingLevel} />
       </li>
     ))

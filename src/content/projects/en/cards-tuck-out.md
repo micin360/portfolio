@@ -3,6 +3,7 @@ title: "Cards tuck out"
 description: "Cards blending between a collection and a grid – randomly or, for example, by colour."
 order: 9
 types: [blender]
+disciplines: [procedural]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
 thumbnail: /images/projects/cards-tuck-out-1.webp

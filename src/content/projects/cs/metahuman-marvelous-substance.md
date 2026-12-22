@@ -3,6 +3,7 @@ title: "Metahuman, Marvelous Designer, Substance Painter practice"
 description: "Outfit z Marvelous Designer, detaily sculptované v Blender, texturováno v Substance Painter, postava z Metahuman editoru."
 order: 5
 types: [unreal]
+disciplines: [characters, shading]
 tools: ["Marvelous Designer", "Blender", "Substance Painter", "MetaHuman"]
 tags: []
 thumbnail: /images/projects/metahuman-marvelous-substance-1.webp
