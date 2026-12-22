@@ -45,9 +45,27 @@ src/
   assets/fonts/                Roboto Flex (woff2, OFL) – hostované lokálně
   components/HeroScene.astro   3D scéna na úvodu (logika v scripts/hero-scene.ts)
   components/ModelViewer.astro prohlížeč 3D modelu na detailu projektu
-  components/pages/            obsah stránek (sdílený pro oba jazyky)
+  components/SectionRail.astro boční navigace – časová osa sekcí úvodní stránky
+  components/sections/         sekce úvodní stránky (Projekty, O mně, Kontakt)
+  components/pages/            úvodní stránka, detail projektu, přesměrování starých adres
+  components/T.astro           text v obou jazycích (viz „Jazyky“ níže)
+  scripts/i18n.ts              přepnutí jazyka na místě
   pages/                       routy: / a /en/…
 ```
+
+### Struktura webu a jazyky
+
+Úvodní stránka je jedna dlouhá stránka se sekcemi `#uvod`, `#projekty`, `#o-mne`, `#kontakt`;
+na boku je navigace ve tvaru časové osy (vyplňuje se podle odscrollování, bod aktuální sekce je
+zvýrazněný). Detail projektu má vlastní stránku (`/projects/<slug>/`). Staré adresy
+`/projects/`, `/about/`, `/contact/` (i `/en/…`) přesměrují na kotvy.
+
+Každá stránka nese češtinu i angličtinu a přepínač CZ/EN přepne jazyk na místě (bez načtení
+stránky). Texty jsou dvojice `<span data-l="cs">…</span><span data-l="en">…</span>`
+(komponenta `T`), neaktivní jazyk skryje CSS podle `html[lang]`. Atributy (aria-label, alt,
+href…) mají varianty `data-cs-*` / `data-en-*` (`biAttrs` v `src/i18n/bi.ts`). Jazyk: uložená
+volba → jinak podle adresy (`/en/…` = angličtina) → čeština; nastaví ho inline skript v `<head>`
+ještě před vykreslením. Bez JavaScriptu je přepínač odkaz na druhou jazykovou adresu.
 
 Vzhled je podle [Material Design 3](https://m3.material.io). Barvy vycházejí z šesti barev
 majitele (`BRAND` ve `scripts/generate-m3-tokens.mjs`: `#191D28`, `#212837`, `#69788C`,
@@ -156,7 +174,7 @@ takže PR, který je vrátí, neprojde CI.
    (ne `:focus`) – jinak taky zůstane po klepnutí/kliknutí. `:focus-within` a reset
    `outline: none` jsou v pořádku.
 2. **Žádné `env(safe-area-inset-*)`.** Web nemá `viewport-fit=cover`, takže by inset měl být 0,
-   ale Chrome na Androidu ho v prvním snímku krátce vrací nenulový → spodní lišta poskočí.
+   ale Chrome na Androidu ho v prvním snímku krátce vrací nenulový → pevná lišta poskočí.
 3. **Nic neskrývat do doběhnutí skriptu** (`hidden`, `display: none`, které skript zruší).
    Prvek se pak ukáže pozdě a stránka poskočí. Co závisí na JavaScriptu, řiďte třídou
    `html.js` (nastavuje ji inline skript v `<head>` ještě před vykreslením).
@@ -172,10 +190,13 @@ npm run build && npm run test:ui   # testy v prohlížeči (Playwright, ~2–3 m
 - `check:ui` (`scripts/check-ui.mjs`) projde CSS v `src/` (i `<style>` v `.astro`) přes PostCSS
   a vypíše soubor, řádek, co je špatně a jak to opravit.
 - `test:ui` (`tests/ui.spec.ts`) spustí `astro preview` a v Chromiu jako telefon s Androidem
-  (dotyk, vysoké DPR) a jako desktop ověří: lišty se nehnou při nenulovém safe-area insetu,
-  rozvržení je stejné před i po doběhnutí skriptů, při přechodech spodní navigací (zpomalená
-  síť i CPU) je posun rozvržení 0, po klepnutí nezůstane zvýraznění, myš hover ukáže a po
-  odjetí schová, fokus z klávesnice má viditelný obrys.
+  (dotyk, vysoké DPR) a jako desktop ověří: horní lišta a boční osa se nehnou při nenulovém
+  safe-area insetu a nepřekrývají obsah, rozvržení je stejné před i po doběhnutí skriptů,
+  při načtení (zpomalená síť i CPU) je posun rozvržení 0, po klepnutí nezůstane zvýraznění,
+  myš hover ukáže a po odjetí schová, fokus z klávesnice má viditelný obrys. Dál boční osu
+  (aktivní bod, průběh, skok na sekci), přepnutí jazyka na místě (texty, `lang`, title,
+  adresa přes replaceState, pozice, volba po reloadu, odkaz bez JS), detail projektu, filtr
+  po návratu, přesměrování starých adres a interní odkazy (200, kotvy existují).
   Lokálně používá nainstalovaný Google Chrome (`channel: 'chrome'`); bez něj spusťte jednou
   `npx playwright install chromium` a v `playwright.config.ts` dočasně `channel` vynechte.
 - V CI běží obojí u každého PR: `npm run check` v jobu **build**, testy v jobu **e2e**.

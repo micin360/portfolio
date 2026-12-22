@@ -26,12 +26,18 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
   );
 }
 
-export async function getFeaturedProjects(lang: Lang, count = 3) {
-  const all = await getProjects(lang);
-  const featured = all.filter((p) => p.data.featured);
-  // doplnit nejnovějšími, kdyby vybraných bylo málo
-  const rest = all.filter((p) => !p.data.featured);
-  return [...featured, ...rest].slice(0, count);
+/** Projekt v obou jazycích (chybí-li překlad, použije se druhá verze). */
+export type ProjectPair = Record<Lang, Project>;
+
+/** Všechny projekty jako dvojice cs/en podle slugu, v pořadí české verze. */
+export async function getProjectPairs(): Promise<ProjectPair[]> {
+  const [cs, en] = await Promise.all([getProjects('cs'), getProjects('en')]);
+  const enBySlug = new Map(en.map((p) => [projectSlug(p), p]));
+  const csSlugs = new Set(cs.map(projectSlug));
+  return [
+    ...cs.map((p) => ({ cs: p, en: enBySlug.get(projectSlug(p)) ?? p })),
+    ...en.filter((p) => !csSlugs.has(projectSlug(p))).map((p) => ({ cs: p, en: p })),
+  ];
 }
 
 /** Je video na výšku? Ruční nastavení má přednost, jinak YouTube Shorts = na výšku. */

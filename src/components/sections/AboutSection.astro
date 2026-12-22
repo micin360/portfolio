@@ -1,0 +1,281 @@
+---
+/**
+ * Sekce O mně na úvodní stránce (obsah src/content/about/cs.md a en.md).
+ * Text je ve dvou blocích (cs/en, neaktivní skrytý podle html[lang]); fotka je
+ * jedna společná a načítá se líně (je daleko pod ohybem).
+ */
+import { getEntry, render } from 'astro:content';
+import T from '../T.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, withBase } from '../../i18n/utils';
+import { LANGS, biAttrs, type Bi } from '../../i18n/bi';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const blocks = await Promise.all(
+  LANGS.map(async (l) => {
+    const entry = await getEntry('about', l);
+    if (!entry) throw new Error(`Chybí src/content/about/${l}.md`);
+    const { Content } = await render(entry);
+    return { l, t: useTranslations(l), Content, data: entry.data };
+  }),
+);
+const byLang = Object.fromEntries(blocks.map((b) => [b.l, b])) as Record<Lang, (typeof blocks)[number]>;
+const title: Bi = { cs: byLang.cs.data.title, en: byLang.en.data.title };
+const photo = byLang.cs.data.photo ?? byLang.en.data.photo;
+const photoAlt: Bi = {
+  cs: byLang.cs.data.photoAlt || byLang.cs.t('about.photoAlt'),
+  en: byLang.en.data.photoAlt || byLang.en.t('about.photoAlt'),
+};
+---
+
+<section id="o-mne" class="section" aria-labelledby="o-mne-title">
+  <div class="container about">
+    <div class="text">
+      <h2 id="o-mne-title" class="section-title"><T v={title} /></h2>
+      {
+        blocks.map(({ l, t, Content, data }) => {
+          const { lead, skills, skillGroups, experience, education, languages, interests } = data;
+          return (
+            <div class="text-lang" data-l={l}>
+              <p class="lead">{lead}</p>
+              <div class="prose muted-prose">
+                <Content />
+              </div>
+
+              {experience.length > 0 && (
+                <section aria-labelledby={`experience-title-${l}`} class="block">
+                  <h3 id={`experience-title-${l}`}>{t('about.experience')}</h3>
+                  <ol class="md-list md-card md-card--outlined timeline" role="list">
+                    {experience.map((job) => (
+                      <li class="md-list-item">
+                        <span class="dot" aria-hidden="true" />
+                        <div class="md-list-item__content">
+                          <p class="md-list-item__overline period">{job.period}</p>
+                          <h4 class="md-list-item__headline role">{job.role}</h4>
+                          {job.org && <p class="org">{job.org}</p>}
+                          {job.text && <p class="md-list-item__supporting">{job.text}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {(skillGroups.length > 0 || skills.length > 0) && (
+                <section aria-labelledby={`skills-title-${l}`} class="block">
+                  <h3 id={`skills-title-${l}`}>{t('about.skills')}</h3>
+                  {skillGroups.length > 0 ? (
+                    <dl class="md-list md-card md-card--filled skill-groups">
+                      {skillGroups.map((g) => (
+                        <div class="md-list-item">
+                          <div class="md-list-item__content">
+                            <dt class="md-list-item__headline">{g.name}</dt>
+                            <dd class="md-list-item__supporting">{g.items}</dd>
+                          </div>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <ul role="list" class="chips">
+                      {skills.map((skill) => (
+                        <li class="md-chip">{skill}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              )}
+
+              {education.length > 0 && (
+                <section aria-labelledby={`education-title-${l}`} class="block">
+                  <h3 id={`education-title-${l}`}>{t('about.education')}</h3>
+                  <ol class="md-list md-card md-card--outlined timeline" role="list">
+                    {education.map((item) => (
+                      <li class="md-list-item">
+                        <span class="dot" aria-hidden="true" />
+                        <div class="md-list-item__content">
+                          <p class="md-list-item__overline period">{item.period}</p>
+                          <h4 class="md-list-item__headline role">{item.title}</h4>
+                          {item.text && <p class="md-list-item__supporting">{item.text}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {(languages.length > 0 || interests) && (
+                <div class="block extra">
+                  {languages.length > 0 && (
+                    <div>
+                      <h3>{t('about.languages')}</h3>
+                      <ul role="list" class="chips">
+                        {languages.map((x) => (
+                          <li class="md-chip md-chip--accent">{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {interests && (
+                    <div>
+                      <h3>{t('about.interests')}</h3>
+                      <p class="interests">{interests}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+
+    {
+      photo && (
+        <div class="photo-wrap">
+          <img
+            class="photo"
+            src={withBase(photo)}
+            {...biAttrs(lang, { alt: photoAlt })}
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+          />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (min-width: 840px) {
+    .about {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    .photo-wrap {
+      position: sticky;
+      top: calc(var(--top-app-bar-h) + var(--space-5));
+    }
+  }
+
+  .text,
+  .text-lang {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  /* title-large */
+  .lead {
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  }
+
+  .muted-prose,
+  .interests {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .block {
+    margin-top: var(--space-5);
+  }
+
+  /* nadpisy bloků vypadají jako dřív h2 (headline-small) */
+  .block h3 {
+    margin-bottom: var(--space-4);
+    font-size: var(--md-sys-typescale-headline-small-size);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
+    letter-spacing: var(--md-sys-typescale-headline-small-tracking);
+    font-weight: var(--md-sys-typescale-headline-small-weight);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  /* časová osa jako M3 list v outlined kartě; tečka = vodítko osy */
+  .timeline .md-list-item {
+    padding-block: var(--space-4);
+  }
+
+  .dot {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: 0.25rem;
+    border-radius: 50%;
+    background: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  }
+
+  .period {
+    color: var(--md-sys-color-primary);
+  }
+
+  /* title-medium */
+  .role {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    font-weight: var(--md-sys-typescale-title-medium-weight);
+    margin-top: var(--space-1);
+  }
+
+  .org {
+    color: var(--md-sys-color-tertiary);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    margin-bottom: var(--space-1);
+  }
+
+  .skill-groups dt {
+    font-weight: 500;
+  }
+
+  .skill-groups dd {
+    margin: 0;
+  }
+
+  .extra {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 600px) {
+    .extra {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  .photo-wrap {
+    max-width: 24rem;
+    width: 100%;
+    justify-self: center;
+  }
+
+  /* tvar extra-large (28 dp) */
+  .photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container);
+  }
+</style>

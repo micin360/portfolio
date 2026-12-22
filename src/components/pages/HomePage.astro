@@ -1,53 +1,50 @@
 ---
+/**
+ * Úvodní stránka: jedna dlouhá stránka se čtyřmi sekcemi (Úvod, Projekty, O mně,
+ * Kontakt) a boční osou. Detail projektu má vlastní stránku.
+ * Stránka nese oba jazyky (src/i18n/bi.ts); `lang` je jen výchozí jazyk podle adresy.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroScene from '../HeroScene.astro';
-import ProjectGrid from '../ProjectGrid.astro';
+import ProjectsSection from '../sections/ProjectsSection.astro';
+import AboutSection from '../sections/AboutSection.astro';
+import ContactSection from '../sections/ContactSection.astro';
 import Icon from '../Icon.astro';
+import T from '../T.astro';
 import type { Lang } from '../../i18n/ui';
-import { localizePath, useTranslations } from '../../i18n/utils';
-import { getFeaturedProjects } from '../../lib/projects';
+import { localizePath } from '../../i18n/utils';
+import { tt } from '../../i18n/bi';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const featured = await getFeaturedProjects(lang, 3);
 ---
 
-<BaseLayout>
-  <section class="hero" aria-labelledby="hero-title">
+<BaseLayout rail="home" urls={{ cs: localizePath('cs', '/'), en: localizePath('en', '/') }}>
+  <section id="uvod" class="hero" aria-labelledby="hero-title">
     <div class="container hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">{t('home.kicker')}</p>
-        <h1 id="hero-title">{t('home.tagline')}</h1>
-        <p class="intro">{t('home.intro')}</p>
+        <p class="eyebrow"><T k="home.kicker" /></p>
+        <h1 id="hero-title"><T k="home.tagline" /></h1>
+        <p class="intro"><T k="home.intro" /></p>
         <div class="actions">
-          <a class="md-button md-button--filled" href={localizePath(lang, '/projects/')}>
-            {t('home.cta.projects')}
+          <a class="md-button md-button--filled" href="#projekty">
+            <T k="home.cta.projects" />
             <Icon name="arrowForward" class="trailing" />
           </a>
-          <a class="md-button md-button--outlined" href={localizePath(lang, '/about/')}>{t('home.cta.about')}</a>
+          <a class="md-button md-button--outlined" href="#o-mne"><T k="home.cta.about" /></a>
         </div>
       </div>
       <div class="hero-visual">
-        <HeroScene label={t('home.sceneLabel')} />
+        <HeroScene lang={lang} label={tt('home.sceneLabel')} />
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="featured-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="featured-title">{t('home.featured')}</h2>
-        <a class="md-button md-button--text" href={localizePath(lang, '/projects/')}>
-          {t('home.allProjects')}
-          <Icon name="arrowForward" class="trailing" />
-        </a>
-      </div>
-      <ProjectGrid projects={featured} lang={lang} />
-    </div>
-  </section>
+  <ProjectsSection lang={lang} />
+  <AboutSection lang={lang} />
+  <ContactSection lang={lang} />
 </BaseLayout>
 
 <style>
@@ -127,14 +124,5 @@ const featured = await getFeaturedProjects(lang, 3);
     .hero-visual {
       width: 100%;
     }
-  }
-
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
   }
 </style>

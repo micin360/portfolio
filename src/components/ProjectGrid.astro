@@ -1,22 +1,21 @@
 ---
 import type { Lang } from '../i18n/ui';
 import ProjectCard from './ProjectCard.astro';
-import type { Project } from '../lib/projects';
+import type { ProjectPair } from '../lib/projects';
 
 interface Props {
-  projects: Project[];
+  pairs: ProjectPair[];
   lang: Lang;
-  headingLevel?: 'h2' | 'h3';
 }
 
-const { projects, lang, headingLevel } = Astro.props;
+const { pairs, lang } = Astro.props;
 ---
 
 <ul class="grid" role="list">
   {
-    projects.map((project) => (
-      <li data-types={project.data.types.join(' ')} data-disciplines={project.data.disciplines.join(' ')}>
-        <ProjectCard project={project} lang={lang} headingLevel={headingLevel} />
+    pairs.map((pair) => (
+      <li data-types={pair.cs.data.types.join(' ')} data-disciplines={pair.cs.data.disciplines.join(' ')}>
+        <ProjectCard pair={pair} lang={lang} />
       </li>
     ))
   }

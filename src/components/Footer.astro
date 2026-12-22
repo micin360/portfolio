@@ -1,21 +1,20 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import T from './T.astro';
 import { site } from '../site.config';
 
 interface Props {
   lang: Lang;
 }
 
-const t = useTranslations(Astro.props.lang);
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container inner">
     <p>© {year} {site.name}</p>
-    <p class="muted">{t('footer.made')}</p>
-    <p><a href={site.repo}>{t('footer.source')}</a></p>
+    <p class="muted"><T k="footer.made" /></p>
+    <p><a href={site.repo}><T k="footer.source" /></a></p>
   </div>
 </footer>
 

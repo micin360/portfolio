@@ -7,13 +7,17 @@
  * - mimo viewport nebo na skryté záložce se animace pozastaví
  * - bez WebGL zůstane statický SVG fallback
  */
+import type { Lang } from '../i18n/ui';
+import { biAttrs, type Bi } from '../i18n/bi';
+
 interface Props {
-  label: string;
+  lang: Lang;
+  label: Bi;
 }
-const { label } = Astro.props;
+const { lang, label } = Astro.props;
 ---
 
-<div class="hero-scene" data-hero-scene role="img" aria-label={label}>
+<div class="hero-scene" data-hero-scene role="img" {...biAttrs(lang, { 'aria-label': label })}>
   <svg class="fallback" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
     <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
       <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40"></polygon>

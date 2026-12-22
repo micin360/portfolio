@@ -1,0 +1,66 @@
+/**
+ * Přepnutí jazyka na místě (bez načtení stránky). Viz src/i18n/bi.ts.
+ * Texty přepne CSS podle html[lang]; tady se přepíšou atributy, <title>,
+ * meta description, adresa (history.replaceState) a uloží se volba.
+ */
+export type Lang = 'cs' | 'en';
+
+const root = document.documentElement;
+
+export const currentLang = (): Lang => (root.lang === 'en' ? 'en' : 'cs');
+
+function applyAttrs(lang: Lang) {
+  const prefix = `data-${lang}-`;
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    for (const { name, value } of [...el.attributes]) {
+      if (name.startsWith(prefix)) el.setAttribute(name.slice(prefix.length), value);
+    }
+  }
+}
+
+/**
+ * Sekce, podle které se po přepnutí drží pozice: texty mají v druhém jazyce jinou
+ * délku, takže by se obsah pod lištou posunul. Sekce, ve které uživatel je,
+ * zůstane na stejném místě obrazovky.
+ */
+function scrollAnchor(): HTMLElement | null {
+  // stejná hranice, na kterou dojede kotva (scroll-padding-top = pod horní lištou)
+  const top = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 1;
+  let best: HTMLElement | null = null;
+  for (const s of document.querySelectorAll<HTMLElement>('main > section[id]')) {
+    if (s.getBoundingClientRect().top <= top) best = s;
+  }
+  return best;
+}
+
+export function setLang(lang: Lang) {
+  if (lang === currentLang()) return;
+  const anchor = scrollAnchor();
+  const before = anchor?.getBoundingClientRect().top ?? 0;
+
+  root.lang = lang;
+  applyAttrs(lang);
+  const title = root.getAttribute(`data-title-${lang}`);
+  if (title) document.title = title;
+  const desc = root.getAttribute(`data-desc-${lang}`);
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  if (desc && meta) meta.content = desc;
+  const url = root.getAttribute(`data-url-${lang}`);
+  if (url) history.replaceState(history.state, '', url + location.search + location.hash);
+  try {
+    localStorage.setItem('lang', lang);
+  } catch {
+    /* soukromý režim – volba platí jen pro tuto stránku */
+  }
+
+  // stejný prvek na stejném místě obrazovky (bez plynulého posunu)
+  if (anchor) {
+    const diff = anchor.getBoundingClientRect().top - before;
+    if (Math.abs(diff) > 0.5) window.scrollTo({ top: window.scrollY + diff, behavior: 'instant' });
+  }
+  window.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+}
+
+// jazyk z uložené volby nastavil už inline skript v <head> (texty);
+// atributy v HTML jsou ve jazyce adresy – srovnat
+if (root.lang !== root.dataset.builtLang) applyAttrs(currentLang());

@@ -11,20 +11,19 @@
  */
 import Icon from './Icon.astro';
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import { biAttrs, tt } from '../i18n/bi';
 
 interface Props {
   lang: Lang;
 }
-const t = useTranslations(Astro.props.lang);
+const attrs = biAttrs(Astro.props.lang, { 'aria-label': tt('theme.light'), title: tt('theme.light') });
 ---
 
 <button
   type="button"
   class="theme-toggle"
   aria-pressed="false"
-  aria-label={t('theme.light')}
-  title={t('theme.light')}
+  {...attrs}
   data-theme-toggle
 >
   <Icon name="lightMode" class="icon-light" />

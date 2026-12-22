@@ -1,92 +1,101 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+/**
+ * Sekce Projekty na úvodní stránce: filtry (nástroj + disciplína) a mřížka všech
+ * projektů. Karty nesou oba jazyky. Stav filtru je v adrese (?type=, ?discipline=)
+ * a v sessionStorage – po návratu z detailu projektu zůstane.
+ */
 import ProjectGrid from '../ProjectGrid.astro';
 import Icon from '../Icon.astro';
+import T from '../T.astro';
 import { projectDisciplines, projectTypes, type Lang } from '../../i18n/ui';
-import { useTranslations } from '../../i18n/utils';
-import { getProjects } from '../../lib/projects';
+import { biAttrs, tt } from '../../i18n/bi';
+import { getProjectPairs } from '../../lib/projects';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const projects = await getProjects(lang);
+const pairs = await getProjectPairs();
+const projects = pairs.map((p) => p.cs);
 const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.types.includes(type)));
 const usedDisciplines = projectDisciplines.filter((d) =>
   projects.some((p) => p.data.disciplines.includes(d)),
 );
 ---
 
-<BaseLayout title={t('projects.title')} description={t('projects.intro')}>
-  <section class="section">
-    <div class="container">
-      <header class="page-head">
-        <h1>{t('projects.title')}</h1>
-        <p class="intro">{t('projects.intro')}</p>
-      </header>
+<section id="projekty" class="section" aria-labelledby="projekty-title">
+  <div class="container">
+    <header class="page-head">
+      <h2 id="projekty-title" class="section-title"><T k="projects.title" /></h2>
+      <p class="intro"><T k="projects.intro" /></p>
+    </header>
 
-      <div class="filters" data-filters>
-        <div class="filter-group">
-          <p class="filter-title" aria-hidden="true">{t('projects.filter.tool')}</p>
-          <div class="filter-buttons" role="group" aria-label={t('projects.filter.label')} data-group="type">
-            <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
-              <Icon name="check" />
-              {t('projects.filter.all')}
-            </button>
-            {
-              projectTypes.map((type) => (
-                <button
-                  type="button"
-                  class="md-chip md-chip--filter"
-                  data-filter={type}
-                  aria-pressed="false"
-                  disabled={!usedTypes.includes(type)}
-                >
-                  <Icon name="check" />
-                  {t(`type.${type}`)}
-                </button>
-              ))
-            }
-          </div>
+    <div class="filters" data-filters>
+      <div class="filter-group">
+        <p class="filter-title" aria-hidden="true"><T k="projects.filter.tool" /></p>
+        <div
+          class="filter-buttons"
+          role="group"
+          {...biAttrs(lang, { 'aria-label': tt('projects.filter.label') })}
+          data-group="type"
+        >
+          <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
+            <Icon name="check" />
+            <T k="projects.filter.all" />
+          </button>
+          {
+            projectTypes.map((type) => (
+              <button
+                type="button"
+                class="md-chip md-chip--filter"
+                data-filter={type}
+                aria-pressed="false"
+                disabled={!usedTypes.includes(type)}
+              >
+                <Icon name="check" />
+                <T k={`type.${type}`} />
+              </button>
+            ))
+          }
         </div>
-        <div class="filter-group">
-          <p class="filter-title" aria-hidden="true">{t('projects.filter.discipline')}</p>
-          <div
-            class="filter-buttons"
-            role="group"
-            aria-label={t('projects.filter.disciplineLabel')}
-            data-group="discipline"
-          >
-            <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
-              <Icon name="check" />
-              {t('projects.filter.all')}
-            </button>
-            {
-              usedDisciplines.map((d) => (
-                <button type="button" class="md-chip md-chip--filter" data-filter={d} aria-pressed="false">
-                  <Icon name="check" />
-                  {t(`discipline.${d}`)}
-                </button>
-              ))
-            }
-          </div>
+      </div>
+      <div class="filter-group">
+        <p class="filter-title" aria-hidden="true"><T k="projects.filter.discipline" /></p>
+        <div
+          class="filter-buttons"
+          role="group"
+          {...biAttrs(lang, { 'aria-label': tt('projects.filter.disciplineLabel') })}
+          data-group="discipline"
+        >
+          <button type="button" class="md-chip md-chip--filter" data-filter="all" aria-pressed="true">
+            <Icon name="check" />
+            <T k="projects.filter.all" />
+          </button>
+          {
+            usedDisciplines.map((d) => (
+              <button type="button" class="md-chip md-chip--filter" data-filter={d} aria-pressed="false">
+                <Icon name="check" />
+                <T k={`discipline.${d}`} />
+              </button>
+            ))
+          }
         </div>
-        <p class="count" aria-live="polite">
-          {t('projects.count')} <span data-count>{projects.length}</span>
-        </p>
       </div>
-
-      <div data-project-list>
-        <ProjectGrid projects={projects} lang={lang} headingLevel="h2" />
-      </div>
-      <p class="empty" data-empty hidden>{t('projects.empty')}</p>
+      <p class="count" aria-live="polite">
+        <T k="projects.count" /> <span data-count>{projects.length}</span>
+      </p>
     </div>
-  </section>
-</BaseLayout>
+
+    <div data-project-list>
+      <ProjectGrid pairs={pairs} lang={lang} />
+    </div>
+    <p class="empty" data-empty hidden><T k="projects.empty" /></p>
+  </div>
+</section>
 
 <script>
   type Group = 'type' | 'discipline';
+  const STORE = 'projectFilter';
   const root = document.querySelector<HTMLElement>('[data-filters]');
   const list = document.querySelector<HTMLElement>('[data-project-list]');
   if (root && list) {
@@ -125,6 +134,11 @@ const usedDisciplines = projectDisciplines.filter((d) =>
       }
       if (count) count.textContent = String(shown);
       if (empty) empty.hidden = shown > 0;
+      try {
+        sessionStorage.setItem(STORE, JSON.stringify(state));
+      } catch {
+        /* soukromý režim */
+      }
       if (updateUrl) {
         const url = new URL(location.href);
         for (const g of groups) {
@@ -144,9 +158,17 @@ const usedDisciplines = projectDisciplines.filter((d) =>
       }
     }
 
+    // výchozí stav: z adresy (?type=…), jinak z této relace (návrat z detailu projektu)
     const url = new URL(location.href);
+    let saved: Partial<Record<Group, string>> = {};
+    try {
+      saved = JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
+    } catch {
+      /* nic uloženého */
+    }
+    const fromUrl = groups.some((g) => url.searchParams.has(params[g]));
     for (const g of groups) {
-      const initial = url.searchParams.get(params[g]);
+      const initial = fromUrl ? url.searchParams.get(params[g]) : saved[g];
       if (initial && buttonsOf(g).some((b) => b.dataset.filter === initial)) state[g] = initial;
     }
     apply(false);
