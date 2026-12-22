@@ -1,10 +1,10 @@
 ---
 title: "EZExile"
-description: "A build planner for Path of Exile 2 written in Rust. The rest is placeholder text."
+description: "A Path of Exile 2 build planner written in Rust."
 order: 102
 types: [tools]
 tags: []
-tools: [Rust]
+tools: ["Rust", "TypeScript", "Tauri", "WebAssembly"]
 thumbnail: /images/projects/ezexile.svg
 thumbnailAlt: "Placeholder preview of EZExile"
 gallery:
@@ -19,6 +19,8 @@ links:
 featured: false
 ---
 
-> **Placeholder text.** The author will fill in the description.
+EZExile is a build planner for Path of Exile 2 – a personal replacement for Path of Building. The calculation engine is written in Rust and its results are verified by tests against Path of Building 2.
 
-A few paragraphs go here: what the project does, why it exists and what was interesting about building it.
+The app runs on the desktop (Tauri) and in the browser, thanks to the engine being compiled to WebAssembly; the interface is written in TypeScript.
+
+*This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*

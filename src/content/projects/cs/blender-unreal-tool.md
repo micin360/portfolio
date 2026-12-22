@@ -1,10 +1,10 @@
 ---
 title: "Blender → Unreal nástroj"
-description: "Zástupný krátký popis nástroje pro přenos z Blenderu do Unreal Engine."
+description: "Pracovní nástroj pro přenos práce mezi Blenderem a Unreal Engine."
 order: 104
 types: [tools]
 tags: []
-tools: [Blender, Unreal Engine]
+tools: ["Blender", "Unreal Engine"]
 thumbnail: /images/projects/blender-unreal-tool.svg
 thumbnailAlt: "Zástupný náhled nástroje Blender → Unreal"
 gallery:
@@ -20,8 +20,6 @@ links:
 featured: false
 ---
 
-> **Zástupný text.** Popis projektu doplní autor.
-
-Sem patří pár odstavců o tom, co projekt dělá, proč vznikl a co bylo zajímavé na jeho tvorbě.
+Pracovní nástroj, který propojuje Blender a Unreal Engine a usnadňuje přenos práce mezi nimi.
 
 Ukázkový 3D model výše je jen zástupný (CC0), aby šel vyzkoušet prohlížeč modelů.

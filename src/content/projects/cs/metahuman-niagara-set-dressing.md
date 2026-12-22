@@ -1,6 +1,6 @@
 ---
 title: "Metahuman, Niagara, Set dressing, rendering"
-description: "Projekt v Unreal Engine – popis bude doplněn."
+description: "Scéna v Unreal Engine – postava z Metahuman, efekty v Niagara, set dressing a rendering."
 order: 3
 types: [unreal]
 tools: ["Unreal Engine", "MetaHuman", "Niagara"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Scéna v Unreal Engine, ve které spojuji postavu z Metahuman, efekty v Niagara a set dressing prostředí; výsledek je vyrenderovaný přímo v Unreal Engine.

@@ -1,6 +1,6 @@
 ---
 title: "Lilith – Sculpting practice"
-description: "Projekt v Blenderu – popis bude doplněn."
+description: "Procvičování sculptingu v Blenderu."
 order: 17
 types: [blender]
 tools: ["Blender"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Procvičování sculptingu v Blenderu na modelu Lilith.

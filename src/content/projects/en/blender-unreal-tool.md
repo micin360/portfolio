@@ -1,10 +1,10 @@
 ---
 title: "Blender → Unreal tool"
-description: "Placeholder short description of a Blender to Unreal Engine tool."
+description: "A working tool for moving work between Blender and Unreal Engine."
 order: 104
 types: [tools]
 tags: []
-tools: [Blender, Unreal Engine]
+tools: ["Blender", "Unreal Engine"]
 thumbnail: /images/projects/blender-unreal-tool.svg
 thumbnailAlt: "Placeholder preview of the Blender → Unreal tool"
 gallery:
@@ -20,8 +20,6 @@ links:
 featured: false
 ---
 
-> **Placeholder text.** The author will fill in the description.
-
-A few paragraphs go here: what the project does, why it exists and what was interesting about building it.
+A working tool that connects Blender and Unreal Engine and makes it easier to move work between them.
 
 The 3D model above is just a placeholder (CC0) so the model viewer can be tried out.

@@ -1,6 +1,6 @@
 ---
 title: "Cartoony"
-description: "Projekt v Blenderu – popis bude doplněn."
+description: "Stylizovaná, kreslená (cartoony) 3D tvorba v Blenderu."
 order: 16
 types: [blender]
 tools: ["Blender"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Stylizovaná 3D tvorba v Blenderu s kresleným (cartoony) vzhledem.

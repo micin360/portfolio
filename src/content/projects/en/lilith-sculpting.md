@@ -1,6 +1,6 @@
 ---
 title: "Lilith – Sculpting practice"
-description: "Blender project – description coming soon."
+description: "Sculpting practice in Blender."
 order: 17
 types: [blender]
 tools: ["Blender"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Sculpting practice in Blender on a model of Lilith.

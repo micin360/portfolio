@@ -1,6 +1,6 @@
 ---
 title: "Snow Master Material"
-description: "Unreal Engine project – description coming soon."
+description: "A snow master material in Unreal Engine."
 order: 2
 types: [unreal]
 tools: ["Unreal Engine"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Creating a snow master material in Unreal Engine – a single base material from which material instances can be derived.

@@ -1,6 +1,6 @@
 ---
 title: "Cartoony"
-description: "Blender project – description coming soon."
+description: "Stylised, cartoony 3D work in Blender."
 order: 16
 types: [blender]
 tools: ["Blender"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Stylised 3D work in Blender with a cartoony look.

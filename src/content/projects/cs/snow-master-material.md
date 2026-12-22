@@ -1,6 +1,6 @@
 ---
 title: "Snow Master Material"
-description: "Projekt v Unreal Engine – popis bude doplněn."
+description: "Master material pro sníh v Unreal Engine."
 order: 2
 types: [unreal]
 tools: ["Unreal Engine"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+Vytvoření master materialu pro sníh v Unreal Engine – jednoho základního materiálu, ze kterého se dají odvozovat instance materiálu.

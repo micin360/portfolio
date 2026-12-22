@@ -1,10 +1,10 @@
 ---
 title: "EZExile"
-description: "Plánovač buildů pro Path of Exile 2 napsaný v Rustu. Zbytek popisu je zástupný."
+description: "Plánovač buildů pro Path of Exile 2 napsaný v Rustu."
 order: 102
 types: [tools]
 tags: []
-tools: [Rust]
+tools: ["Rust", "TypeScript", "Tauri", "WebAssembly"]
 thumbnail: /images/projects/ezexile.svg
 thumbnailAlt: "Zástupný náhled projektu EZExile"
 gallery:
@@ -19,6 +19,8 @@ links:
 featured: false
 ---
 
-> **Zástupný text.** Popis projektu doplní autor.
+EZExile je plánovač buildů pro hru Path of Exile 2 – vlastní náhrada za Path of Building. Výpočetní jádro je napsané v Rustu a výsledky se ověřují testy proti Path of Building 2.
 
-Sem patří pár odstavců o tom, co projekt dělá, proč vznikl a co bylo zajímavé na jeho tvorbě.
+Aplikace běží jako desktopová (Tauri) i ve webovém prohlížeči díky kompilaci jádra do WebAssembly; rozhraní je v TypeScriptu.
+
+*Tento projekt není nijak spojen se společností Grinding Gear Games ani jí není podporován.*

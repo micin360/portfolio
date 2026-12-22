@@ -1,6 +1,6 @@
 ---
 title: "Metahuman, Niagara, Set dressing, rendering"
-description: "Unreal Engine project – description coming soon."
+description: "An Unreal Engine scene – a MetaHuman character, Niagara effects, set dressing and rendering."
 order: 3
 types: [unreal]
 tools: ["Unreal Engine", "MetaHuman", "Niagara"]
@@ -12,3 +12,5 @@ videos: []
 links: []
 featured: false
 ---
+
+An Unreal Engine scene where I combine a MetaHuman character, Niagara effects and set dressing of the environment; the result is rendered directly in Unreal Engine.
