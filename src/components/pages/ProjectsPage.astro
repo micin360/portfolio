@@ -26,7 +26,7 @@ const usedDisciplines = projectDisciplines.filter((d) =>
         <p class="intro">{t('projects.intro')}</p>
       </header>
 
-      <div class="filters" data-filters hidden>
+      <div class="filters" data-filters>
         <div class="filter-group">
           <p class="filter-title" aria-hidden="true">{t('projects.filter.tool')}</p>
           <div class="filter-buttons" role="group" aria-label={t('projects.filter.label')} data-group="type">
@@ -90,7 +90,6 @@ const usedDisciplines = projectDisciplines.filter((d) =>
   const root = document.querySelector<HTMLElement>('[data-filters]');
   const list = document.querySelector<HTMLElement>('[data-project-list]');
   if (root && list) {
-    root.hidden = false; // filtr se ukáže jen s JavaScriptem
     const groups: Group[] = ['type', 'discipline'];
     const params: Record<Group, string> = { type: 'type', discipline: 'discipline' };
     const buttonsOf = (g: Group) => [
@@ -198,7 +197,10 @@ const usedDisciplines = projectDisciplines.filter((d) =>
     font-weight: var(--md-sys-typescale-label-medium-weight);
   }
 
-  .filters[hidden] {
+  /* filtr potřebuje JavaScript: bez něj skrytý. Řídí se třídou .js, kterou
+     inline skript v <head> nastaví ještě před prvním vykreslením – filtr je tak
+     vidět hned a mřížka projektů pod ním po načtení skriptu neposkočí. */
+  :global(html:not(.js)) .filters {
     display: none;
   }
 

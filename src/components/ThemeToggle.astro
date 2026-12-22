@@ -3,6 +3,9 @@
  * Ruční přepínač světlého / tmavého motivu (M3 icon button, toggle).
  * Bez JavaScriptu je skrytý a web se řídí nastavením systému
  * (prefers-color-scheme; výchozí je tmavé schéma).
+ * Viditelnost i ikona se řídí jen CSS (třída .js a data-theme na <html>
+ * nastavené inline skriptem před vykreslením) – tlačítko je tak na místě už
+ * v prvním snímku a horní lišta po načtení skriptu neposkočí.
  * Volba se ukládá do localStorage; inline skript v BaseLayout ji použije
  * ještě před vykreslením, aby motiv neblikal.
  */
@@ -23,7 +26,6 @@ const t = useTranslations(Astro.props.lang);
   aria-label={t('theme.light')}
   title={t('theme.light')}
   data-theme-toggle
-  hidden
 >
   <Icon name="lightMode" class="icon-light" />
   <Icon name="darkMode" class="icon-dark" />
@@ -36,7 +38,6 @@ const t = useTranslations(Astro.props.lang);
 
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
     const sync = () => btn.setAttribute('aria-pressed', String(current() === 'light'));
-    btn.hidden = false;
     sync();
 
     btn.addEventListener('click', () => {
@@ -76,7 +77,7 @@ const t = useTranslations(Astro.props.lang);
     cursor: pointer;
   }
 
-  .theme-toggle[hidden] {
+  :global(html:not(.js)) .theme-toggle {
     display: none;
   }
 
@@ -109,13 +110,27 @@ const t = useTranslations(Astro.props.lang);
     opacity: var(--md-sys-state-pressed-state-layer-opacity);
   }
 
-  /* v tmavém motivu nabízí slunce (přepni na světlý), ve světlém měsíc */
-  .theme-toggle :global(.icon-dark),
-  .theme-toggle[aria-pressed='true'] :global(.icon-light) {
+  /* v tmavém motivu nabízí slunce (přepni na světlý), ve světlém měsíc;
+     podle skutečného motivu (stejná pravidla jako m3-color.css) */
+  .theme-toggle :global(.icon-dark) {
     display: none;
   }
 
-  .theme-toggle[aria-pressed='true'] :global(.icon-dark) {
+  :global(:root[data-theme='light']) .theme-toggle :global(.icon-light) {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .theme-toggle :global(.icon-dark) {
     display: block;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme='dark'])) .theme-toggle :global(.icon-light) {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='dark'])) .theme-toggle :global(.icon-dark) {
+      display: block;
+    }
   }
 </style>

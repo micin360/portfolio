@@ -4,6 +4,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { languages, type Lang } from '../i18n/ui';
 import { getLangFromUrl, translatePath, useTranslations, withBase } from '../i18n/utils';
+// URL písma (s hashem od Vite) pro <link rel="preload"> – viz head
+import fontLatin from '../assets/fonts/roboto-flex-latin-wght-normal.woff2?url';
+import fontLatinExt from '../assets/fonts/roboto-flex-latin-ext-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -56,6 +59,12 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
         } catch (e) {}
       })();
     </script>
+    <!-- Písmo stahovat hned (ne až po zpracování CSS): bez preloadu se každá
+         stránka vykreslila nejdřív záložním písmem a pak přeskočila na Roboto Flex
+         (font-display: swap) – při přechodu přes spodní navigaci to poskakovalo
+         a problikávalo. latin-ext obsahuje českou diakritiku. -->
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
