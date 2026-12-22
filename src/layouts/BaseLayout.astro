@@ -111,6 +111,7 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
   }
 
   .skip-link:focus {
+    /* check:ui allow focus: odkaz „Přeskočit na obsah“ se musí ukázat při jakémkoli fokusu; dostane ho jen z klávesnice */
     top: var(--space-3);
   }
 

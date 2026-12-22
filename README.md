@@ -144,6 +144,69 @@ Scéna je samostatný modul `src/scripts/hero-scene.ts` (funkce `mount()` vracej
 pozastaví ji mimo obrazovku a na skryté záložce, při `prefers-reduced-motion` vykreslí jen
 statický snímek a bez WebGL nechá statický SVG obrázek. Pro jinou scénu stačí přepsat `mount()`.
 
+## Pravidla pro vzhled a ovládání
+
+Tři chyby se dřív dostaly až na telefon (Chrome na Androidu). Hlídají je automatické kontroly,
+takže PR, který je vrátí, neprojde CI.
+
+1. **`:hover` jen uvnitř `@media (hover: hover) { … }`.** Na dotyku Chrome po klepnutí nechá
+   `:hover` „viset“ a prvek zůstane zvýrazněný. Zvýraznění fokusu jen přes `:focus-visible`
+   (ne `:focus`) – jinak taky zůstane po klepnutí/kliknutí. `:focus-within` a reset
+   `outline: none` jsou v pořádku.
+2. **Žádné `env(safe-area-inset-*)`.** Web nemá `viewport-fit=cover`, takže by inset měl být 0,
+   ale Chrome na Androidu ho v prvním snímku krátce vrací nenulový → spodní lišta poskočí.
+3. **Nic neskrývat do doběhnutí skriptu** (`hidden`, `display: none`, které skript zruší).
+   Prvek se pak ukáže pozdě a stránka poskočí. Co závisí na JavaScriptu, řiďte třídou
+   `html.js` (nastavuje ji inline skript v `<head>` ještě před vykreslením).
+
+### Jak kontroly spustit
+
+```sh
+npm run check:ui              # jen statická kontrola CSS (pár sekund)
+npm run check                 # check:ui + astro check – totéž běží v CI
+npm run build && npm run test:ui   # testy v prohlížeči (Playwright, ~2–3 min)
+```
+
+- `check:ui` (`scripts/check-ui.mjs`) projde CSS v `src/` (i `<style>` v `.astro`) přes PostCSS
+  a vypíše soubor, řádek, co je špatně a jak to opravit.
+- `test:ui` (`tests/ui.spec.ts`) spustí `astro preview` a v Chromiu jako telefon s Androidem
+  (dotyk, vysoké DPR) a jako desktop ověří: lišty se nehnou při nenulovém safe-area insetu,
+  rozvržení je stejné před i po doběhnutí skriptů, při přechodech spodní navigací (zpomalená
+  síť i CPU) je posun rozvržení 0, po klepnutí nezůstane zvýraznění, myš hover ukáže a po
+  odjetí schová, fokus z klávesnice má viditelný obrys.
+  Lokálně používá nainstalovaný Google Chrome (`channel: 'chrome'`); bez něj spusťte jednou
+  `npx playwright install chromium` a v `playwright.config.ts` dočasně `channel` vynechte.
+- V CI běží obojí u každého PR: `npm run check` v jobu **build**, testy v jobu **e2e**.
+
+### Výjimka
+
+Když je porušení pravidla opravdu potřeba, dejte do pravidla (nebo na řádek těsně před něj)
+komentář s důvodem – bez důvodu výjimka neplatí:
+
+```css
+.skip-link:focus {
+  /* check:ui allow focus: odkaz se musí ukázat při jakémkoli fokusu */
+  top: 8px;
+}
+/* check:ui allow safe-area: důvod */
+```
+
+Druhy výjimek: `hover`, `focus`, `safe-area`.
+
+### Nový ovladač v testu
+
+Nový klikací prvek (tlačítko, přepínač, chip…) přidejte jedním řádkem do pole `CONTROLS`
+na začátku `tests/ui.spec.ts`: `name`, stránka (`path`), selektor cíle (`target`), kde je
+stavová vrstva (`layer` – selektor uvnitř cíle nebo `null` = cíl sám, pseudo-element
+`::before`/`::after`) a případně `focus`/`ring`, pokud fokus nebo obrys dostává vnořený prvek.
+Testy na klepnutí, hover i fokus se pro něj vytvoří samy.
+
+### Co se automaticky ověřit nedá
+
+Skutečné chování Chrome na Androidu v jednom snímku (prohlížeč v CI jen emuluje dotyk
+a inset, nevykresluje jako telefon) a Safari na iOS. Po změně lišt nebo navigace je
+dobré to ještě zkusit na telefonu.
+
 ## Nasazení na GitHub Pages (jednorázové nastavení)
 
 1. Repozitář → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
