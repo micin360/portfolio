@@ -1,0 +1,295 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModelViewer from '../ModelViewer.astro';
+import { languages, type Lang } from '../../i18n/ui';
+import { formatDate, localizePath, useTranslations, withBase } from '../../i18n/utils';
+import { projectSlug, toEmbedUrl, type Project } from '../../lib/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const slug = projectSlug(project);
+const { Content } = await render(project);
+const d = project.data;
+const embed = toEmbedUrl(d.video);
+
+// přepínač jazyka: když druhá verze chybí, vede na seznam projektů
+const alternates: Partial<Record<Lang, string>> = {};
+for (const l of Object.keys(languages) as Lang[]) {
+  if (l === lang) continue;
+  const other = await getEntry('projects', `${l}/${slug}`);
+  alternates[l] =
+    other && !other.data.draft
+      ? localizePath(l, `/projects/${slug}/`)
+      : localizePath(l, '/projects/');
+}
+---
+
+<BaseLayout title={d.title} description={d.description} alternates={alternates} image={d.thumbnail}>
+  <article class="section">
+    <div class="container">
+      <p class="back"><a href={localizePath(lang, '/projects/')}>{t('project.back')}</a></p>
+
+      <header class="head">
+        <ul class="types" aria-label={t('project.type')}>
+          {d.types.map((type) => <li class="tag tag--accent">{t(`type.${type}`)}</li>)}
+        </ul>
+        <h1>{d.title}</h1>
+        <p class="lead muted">{d.description}</p>
+        <p class="date">
+          <span class="visually-hidden">{t('project.date')}: </span>
+          <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>
+        </p>
+      </header>
+
+      <div class="media">
+        {
+          d.model ? (
+            <section aria-labelledby="model-title">
+              <h2 id="model-title" class="visually-hidden">{t('project.model')}</h2>
+              <ModelViewer
+                src={withBase(d.model)}
+                poster={withBase(d.thumbnail)}
+                alt={d.modelAlt || `${t('project.modelLabel')}: ${d.title}`}
+                hint={t('project.modelHint')}
+              />
+            </section>
+          ) : (
+            <img
+              class="cover"
+              src={withBase(d.thumbnail)}
+              alt={d.thumbnailAlt}
+              width="1600"
+              height="1000"
+            />
+          )
+        }
+      </div>
+
+      <div class="layout">
+        <div class="main">
+          <section aria-labelledby="about-title">
+            <h2 id="about-title">{t('project.about')}</h2>
+            <div class="prose">
+              <Content />
+            </div>
+          </section>
+
+          {
+            embed && (
+              <section aria-labelledby="video-title">
+                <h2 id="video-title">{t('project.video')}</h2>
+                <div class="video">
+                  <iframe
+                    src={embed}
+                    title={`${t('project.videoTitle')}: ${d.title}`}
+                    loading="lazy"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  />
+                </div>
+              </section>
+            )
+          }
+
+          {
+            d.gallery.length > 0 && (
+              <section aria-labelledby="gallery-title">
+                <h2 id="gallery-title">{t('project.gallery')}</h2>
+                <ul class="gallery" role="list">
+                  {d.gallery.map((img) => (
+                    <li>
+                      <a href={withBase(img.src)}>
+                        <img
+                          src={withBase(img.src)}
+                          alt={img.alt}
+                          loading="lazy"
+                          decoding="async"
+                          width="1200"
+                          height="750"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+        </div>
+
+        <aside class="side">
+          {
+            d.tools.length > 0 && (
+              <section class="card panel" aria-labelledby="tools-title">
+                <h2 id="tools-title">{t('project.tools')}</h2>
+                <ul class="chips" role="list">
+                  {d.tools.map((tool) => <li class="tag">{tool}</li>)}
+                </ul>
+              </section>
+            )
+          }
+          {
+            d.links.length > 0 && (
+              <section class="card panel" aria-labelledby="links-title">
+                <h2 id="links-title">{t('project.links')}</h2>
+                <ul class="links" role="list">
+                  {d.links.map((link) => (
+                    <li>
+                      <a href={link.url} rel="noopener">{link.label} ↗</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+          {
+            d.tags.length > 0 && (
+              <ul class="chips" role="list" aria-label={t('project.tags')}>
+                {d.tags.map((tag) => <li class="tag">#{tag}</li>)}
+              </ul>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: var(--container-narrow);
+    margin-bottom: var(--space-6);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+  }
+
+  .date {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .types,
+  .chips,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  .links {
+    flex-direction: column;
+  }
+
+  .media {
+    margin-bottom: var(--space-7);
+  }
+
+  .cover {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .layout {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    min-width: 0;
+  }
+
+  .main h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .panel {
+    padding: var(--space-5);
+  }
+
+  .panel h2 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-3);
+  }
+
+  @media (min-width: 56rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+
+    .side {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+      align-self: start;
+    }
+  }
+
+  .video {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+
+  .gallery a {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    transition: border-color var(--transition);
+  }
+
+  .gallery a:hover {
+    border-color: var(--color-accent);
+  }
+
+  .gallery img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+import { languages, type Lang } from '../i18n/ui';
+import { localizePath, stripBase, useTranslations } from '../i18n/utils';
+import { site } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  altUrls: Record<Lang, string>;
+}
+
+const { lang, altUrls } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
+
+const nav = [
+  { href: localizePath(lang, '/'), label: t('nav.home'), match: 'home' },
+  { href: localizePath(lang, '/projects/'), label: t('nav.projects'), match: 'projects' },
+  { href: localizePath(lang, '/about/'), label: t('nav.about'), match: 'about' },
+  { href: localizePath(lang, '/contact/'), label: t('nav.contact'), match: 'contact' },
+];
+
+// která sekce je aktivní
+const parts = stripBase(Astro.url.pathname).split('/').filter(Boolean);
+if (parts[0] === lang) parts.shift();
+const section = parts[0] ?? 'home';
+---
+
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href={localizePath(lang, '/')}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      {site.nickname}
+    </a>
+
+    <nav aria-label={t('nav.label')}>
+      <ul>
+        {
+          nav.map((item) => {
+            const isCurrent = item.match === section;
+            const isExact = isCurrent && (item.match === 'home' || parts.length === 1);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={{ active: isCurrent }}
+                  aria-current={isExact ? 'page' : isCurrent ? 'true' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <a
+      class="lang-switch"
+      href={altUrls[otherLang]}
+      hreflang={otherLang}
+      lang={otherLang}
+      aria-label={t('lang.switch')}
+      title={t('lang.switch')}
+    >
+      {t('lang.switchShort')}
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 15, 20, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .brand-mark {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--color-accent);
+    box-shadow: 0 0 14px rgba(var(--color-accent-rgb), 0.7);
+    transform: rotate(45deg);
+  }
+
+  nav ul {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    padding: 0;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition:
+      color var(--transition),
+      background-color var(--transition);
+  }
+
+  nav a:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  nav a.active {
+    color: var(--color-accent);
+    background: rgba(var(--color-accent-rgb), 0.08);
+  }
+
+  .lang-switch {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .lang-switch:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  /* mobil: navigace pod logem, vodorovně posuvná */
+  @media (max-width: 40rem) {
+    nav {
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+      margin-inline: calc(-1 * var(--space-2));
+      padding-bottom: var(--space-1);
+    }
+
+    nav a {
+      padding: 0.45rem 0.65rem;
+    }
+  }
+</style>

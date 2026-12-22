@@ -1,0 +1,140 @@
+---
+/**
+ * Obal pro 3D scénu v hero sekci. Logika je v src/scripts/hero-scene.ts –
+ * pro jinou scénu stačí vyměnit ten modul (rozhraní mount/start/stop).
+ * - three.js se stahuje až když je scéna blízko viewportu (dynamický import)
+ * - respektuje prefers-reduced-motion (jen statický snímek)
+ * - mimo viewport nebo na skryté záložce se animace pozastaví
+ * - bez WebGL zůstane statický SVG fallback
+ */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="hero-scene" data-hero-scene role="img" aria-label={label}>
+  <svg class="fallback" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+      <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40"></polygon>
+      <polygon points="0,-80 0,-26 -69,-40"></polygon>
+      <polygon points="0,-80 0,-26 69,-40"></polygon>
+      <polygon points="69,-40 0,-26 46,27"></polygon>
+      <polygon points="69,40 69,-40 46,27"></polygon>
+      <polygon points="0,80 69,40 46,27"></polygon>
+      <polygon points="0,80 -46,27 46,27"></polygon>
+      <polygon points="-69,40 0,80 -46,27"></polygon>
+      <polygon points="-69,-40 -69,40 -46,27"></polygon>
+      <polygon points="-69,-40 0,-26 -46,27"></polygon>
+      <polygon points="0,-26 46,27 -46,27"></polygon>
+    </g>
+    <g fill="currentColor">
+      <circle cx="0" cy="-80" r="2.5"></circle><circle cx="69" cy="-40" r="2.5"></circle>
+      <circle cx="69" cy="40" r="2.5"></circle><circle cx="0" cy="80" r="2.5"></circle>
+      <circle cx="-69" cy="40" r="2.5"></circle><circle cx="-69" cy="-40" r="2.5"></circle>
+      <circle cx="0" cy="-26" r="2.5"></circle><circle cx="46" cy="27" r="2.5"></circle>
+      <circle cx="-46" cy="27" r="2.5"></circle>
+    </g>
+  </svg>
+</div>
+
+<script>
+  const containers = document.querySelectorAll<HTMLElement>('[data-hero-scene]');
+
+  containers.forEach((container) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let controller: import('../scripts/hero-scene').SceneController | null = null;
+    let visible = false;
+    let loading = false;
+
+    const sync = () => {
+      if (!controller) return;
+      if (visible && !document.hidden) controller.start();
+      else controller.stop();
+    };
+
+    const load = async () => {
+      if (loading) return;
+      loading = true;
+      const mod = await import('../scripts/hero-scene');
+      if (!mod.hasWebGL()) return; // zůstává SVG fallback
+      const accent =
+        getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim() ||
+        '#7cf5c8';
+      try {
+        controller = mod.mount(container, { accent, reducedMotion: reduced.matches });
+        container.classList.add('is-ready');
+        sync();
+      } catch (err) {
+        console.warn('Hero scéna se nenačetla, zůstává fallback.', err);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) load();
+        sync();
+      },
+      { rootMargin: '200px' },
+    );
+    io.observe(container);
+    document.addEventListener('visibilitychange', sync);
+
+    // změna preference za běhu → scénu znovu vytvořit
+    reduced.addEventListener('change', () => {
+      controller?.dispose();
+      controller = null;
+      loading = false;
+      container.classList.remove('is-ready');
+      if (visible) load();
+    });
+  });
+</script>
+
+<style>
+  .hero-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-height: 70vh;
+    color: var(--color-accent);
+  }
+
+  .hero-scene::before {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.16), transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  .fallback {
+    position: absolute;
+    inset: 12%;
+    width: 76%;
+    height: 76%;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 6px rgba(var(--color-accent-rgb), 0.5));
+    transition: opacity 400ms ease;
+  }
+
+  .hero-scene :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+
+  .hero-scene.is-ready :global(canvas) {
+    opacity: 1;
+  }
+
+  .hero-scene.is-ready .fallback {
+    opacity: 0;
+  }
+</style>

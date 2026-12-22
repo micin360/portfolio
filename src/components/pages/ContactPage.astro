@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { site } from '../../site.config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const socials = site.socials.filter((s) => s.url);
+---
+
+<BaseLayout title={t('contact.title')} description={t('contact.intro')}>
+  <section class="section">
+    <div class="container--narrow">
+      <h1>{t('contact.title')}</h1>
+      <p class="lead muted">{t('contact.intro')}</p>
+
+      <ul class="contacts" role="list">
+        <li class="card item">
+          <span class="label">{t('contact.email')}</span>
+          {
+            site.email ? (
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            ) : (
+              <span class="muted">{t('contact.emailPlaceholder')}</span>
+            )
+          }
+        </li>
+        <li class="card item">
+          <span class="label">{t('contact.github')}</span>
+          <a href={site.github} rel="me">{site.github.replace('https://', '')}</a>
+        </li>
+        {
+          socials.map((s) => (
+            <li class="card item">
+              <span class="label">{s.label}</span>
+              <a href={s.url} rel="me">
+                {s.url.replace(/^https?:\/\//, '')}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead {
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .contacts {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-7);
+    list-style: none;
+    padding: 0;
+  }
+
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .item a {
+    font-weight: 600;
+    word-break: break-word;
+  }
+</style>

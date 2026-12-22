@@ -1,0 +1,126 @@
+---
+import type { Lang } from '../i18n/ui';
+import { formatDate, localizePath, useTranslations, withBase } from '../i18n/utils';
+import { projectSlug, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, lang, headingLevel: Heading = 'h3' } = Astro.props;
+const t = useTranslations(lang);
+const { title, description, thumbnail, thumbnailAlt, types, date, model } = project.data;
+const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
+---
+
+<article class="project-card card" data-types={types.join(' ')}>
+  <div class="thumb">
+    <img src={withBase(thumbnail)} alt={thumbnailAlt} loading="lazy" decoding="async" width="800" height="500" />
+    {model && <span class="badge">3D</span>}
+  </div>
+  <div class="body">
+    <ul class="types" aria-label={t('project.type')}>
+      {types.map((type) => <li class="tag tag--accent">{t(`type.${type}`)}</li>)}
+    </ul>
+    <Heading class="title">
+      <a href={href}>{title}</a>
+    </Heading>
+    <p class="muted desc">{description}</p>
+    <p class="date"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+      border-color var(--transition),
+      transform var(--transition),
+      box-shadow var(--transition);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    border-color: rgba(var(--color-accent-rgb), 0.6);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--color-surface-2);
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .badge {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(13, 15, 20, 0.8);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    flex: 1;
+  }
+
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  .title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* celá karta je klikatelná přes roztažený odkaz */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .project-card:has(.title a:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .desc {
+    font-size: 0.95rem;
+  }
+
+  .date {
+    margin-top: auto;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+</style>

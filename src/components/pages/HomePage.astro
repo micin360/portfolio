@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroScene from '../HeroScene.astro';
+import ProjectGrid from '../ProjectGrid.astro';
+import type { Lang } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+import { getFeaturedProjects } from '../../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const featured = await getFeaturedProjects(lang, 3);
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">{t('home.kicker')}</p>
+        <h1 id="hero-title">{t('home.tagline')}</h1>
+        <div class="actions">
+          <a class="btn btn--primary" href={localizePath(lang, '/projects/')}>{t('home.cta.projects')}</a>
+          <a class="btn" href={localizePath(lang, '/about/')}>{t('home.cta.about')}</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <HeroScene label={t('home.sceneLabel')} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="featured-title">{t('home.featured')}</h2>
+        <a href={localizePath(lang, '/projects/')}>{t('home.allProjects')} →</a>
+      </div>
+      <ProjectGrid projects={featured} lang={lang} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-7) var(--space-6);
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    max-width: 18ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero-visual {
+    width: min(100%, 34rem);
+    justify-self: center;
+  }
+
+  @media (min-width: 56rem) {
+    .hero {
+      padding-block: var(--space-8);
+    }
+
+    .hero-inner {
+      grid-template-columns: 1.1fr 1fr;
+      min-height: calc(80vh - var(--header-h));
+    }
+
+    .hero-visual {
+      width: 100%;
+    }
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+</style>

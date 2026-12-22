@@ -1,0 +1,121 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, withBase } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entry = await getEntry('about', lang);
+if (!entry) throw new Error(`Chybí src/content/about/${lang}.md`);
+const { Content } = await render(entry);
+const { title, lead, photo, photoAlt, skills } = entry.data;
+---
+
+<BaseLayout title={title} description={lead}>
+  <section class="section">
+    <div class="container about">
+      <div class="text">
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="prose muted-prose">
+          <Content />
+        </div>
+
+        {
+          skills.length > 0 && (
+            <section aria-labelledby="skills-title" class="skills">
+              <h2 id="skills-title">{t('about.skills')}</h2>
+              <ul role="list">
+                {skills.map((skill) => (
+                  <li class="tag tag--accent">{skill}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+
+      {
+        photo && (
+          <div class="photo-wrap">
+            <img
+              class="photo"
+              src={withBase(photo)}
+              alt={photoAlt || t('about.photoAlt')}
+              width="600"
+              height="600"
+            />
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .about {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+  }
+
+  .muted-prose {
+    color: var(--color-text-muted);
+  }
+
+  .skills h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+
+  .photo-wrap {
+    position: relative;
+    max-width: 24rem;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glow);
+    pointer-events: none;
+  }
+
+  .photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+</style>

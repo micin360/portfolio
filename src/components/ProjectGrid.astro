@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../i18n/ui';
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+  lang: Lang;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { projects, lang, headingLevel } = Astro.props;
+---
+
+<ul class="grid" role="list">
+  {
+    projects.map((project) => (
+      <li data-types={project.data.types.join(' ')}>
+        <ProjectCard project={project} lang={lang} headingLevel={headingLevel} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+
+  .grid > li {
+    display: flex;
+  }
+
+  .grid > li > :global(*) {
+    flex: 1;
+  }
+
+  .grid > li[hidden] {
+    display: none;
+  }
+</style>
