@@ -60,12 +60,14 @@ const { label } = Astro.props;
       if (!mod.hasWebGL()) return; // zůstává SVG fallback
       // barvy z rolí M3 (mění se se světlým / tmavým schématem)
       const css = getComputedStyle(document.documentElement);
-      const role = (name: string, fallback: string) =>
-        css.getPropertyValue(`--md-sys-color-${name}`).trim() || fallback;
+      const cssVar = (name: string, fallback: string) =>
+        css.getPropertyValue(name).trim() || fallback;
       const colors = {
-        primary: role('primary', '#8ad6b6'),
-        tertiary: role('tertiary', '#a6cce0'),
-        surface: role('surface-container-high', '#252b28'),
+        // drátěný model v primary (v tmavém schématu přesně #009aff z ikony)
+        primary: cssVar('--md-sys-color-primary', '#009aff'),
+        // akcent: přesná růžovočervená majitele (grafika, ne text – kontrast neřeší)
+        tertiary: cssVar('--brand-color-pink', '#ff005b'),
+        surface: cssVar('--md-sys-color-surface-container-high', '#242b3a'),
       };
       try {
         controller = mod.mount(container, { ...colors, reducedMotion: reduced.matches });

@@ -49,10 +49,12 @@ src/
   pages/                       routy: / a /en/…
 ```
 
-Vzhled je podle [Material Design 3](https://m3.material.io). Barvy se generují ze seed barvy
-(`#7cf5c8`) skriptem `npm run tokens` (Material Color Utilities) do `src/styles/m3-color.css` –
-pro jinou barvu změňte `SEED` ve `scripts/generate-m3-tokens.mjs` a skript spusťte. Výchozí je
-tmavé schéma, světlé se použije podle nastavení systému nebo přepínačem v liště.
+Vzhled je podle [Material Design 3](https://m3.material.io). Barvy vycházejí z šesti barev
+majitele (`BRAND` ve `scripts/generate-m3-tokens.mjs`: `#191D28`, `#212837`, `#69788C`,
+`#FFFFFF`, `#009AFF`, `#FF005B`); skript `npm run tokens` z nich staví role M3 do
+`src/styles/m3-color.css`. Kde by přesná barva nesplnila kontrast WCAG AA, posune jen její tón
+a odchylku vypíše. Kontrast rolí hlídá `npm run check:contrast` (součást `npm run check` a CI).
+Výchozí je tmavé schéma, světlé se použije podle nastavení systému nebo přepínačem v liště.
 Texty rozhraní (menu, tlačítka…) jsou v `src/i18n/ui.ts`.
 Jméno, e-mail a GitHub v `src/site.config.ts`. Sítě a profily (YouTube, Instagram…) v
 `src/content/site/contact.yml` – seznam `label` + `url`, jde upravit i v Pages CMS („Kontakt – sítě“).
