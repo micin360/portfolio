@@ -25,7 +25,7 @@ function applyAttrs(lang: Lang) {
  */
 function scrollAnchor(): HTMLElement | null {
   // stejná hranice, na kterou dojede kotva (scroll-padding-top = pod horní lištou)
-  const top = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 1;
+  const top = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
   let best: HTMLElement | null = null;
   for (const s of document.querySelectorAll<HTMLElement>('main > section[id]')) {
     if (s.getBoundingClientRect().top <= top) best = s;
@@ -37,6 +37,8 @@ export function setLang(lang: Lang) {
   if (lang === currentLang()) return;
   const anchor = scrollAnchor();
   const before = anchor?.getBoundingClientRect().top ?? 0;
+  // vlastní korekce pozice místo ukotvení prohlížeče (to by se s ní sčítalo)
+  root.style.overflowAnchor = 'none';
 
   root.lang = lang;
   applyAttrs(lang);
@@ -53,11 +55,18 @@ export function setLang(lang: Lang) {
     /* soukromý režim – volba platí jen pro tuto stránku */
   }
 
-  // stejný prvek na stejném místě obrazovky (bez plynulého posunu)
-  if (anchor) {
+  // stejná sekce na stejném místě obrazovky (bez plynulého posunu);
+  // ještě jednou v dalším snímku, kdyby se rozvržení dopočítalo později
+  const keep = () => {
+    if (!anchor) return;
     const diff = anchor.getBoundingClientRect().top - before;
     if (Math.abs(diff) > 0.5) window.scrollTo({ top: window.scrollY + diff, behavior: 'instant' });
-  }
+  };
+  keep();
+  requestAnimationFrame(() => {
+    keep();
+    root.style.overflowAnchor = '';
+  });
   window.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
 }
 

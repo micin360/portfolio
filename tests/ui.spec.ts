@@ -484,7 +484,16 @@ test.describe('přepnutí jazyka na místě', () => {
     expect(after.switchLabel).toMatch(/Language/);
     expect(after.railLabel).toBe('Main navigation');
     expect(after.firstNav).toBe('Home');
-    expect(Math.abs(after.top - before.top), 'sekce O mně se při přepnutí posunula').toBeLessThanOrEqual(2);
+    await expect
+      .poll(async () => Math.abs((await page.evaluate(() => document.getElementById('o-mne')!.getBoundingClientRect().top)) - before.top), {
+        message: 'sekce O mně se při přepnutí posunula',
+        timeout: 2000,
+      })
+      .toBeLessThanOrEqual(2);
+    // pozice drží i po doběhnutí dalších snímků
+    await page.waitForTimeout(300);
+    const settled = await page.evaluate(() => document.getElementById('o-mne')!.getBoundingClientRect().top);
+    expect(Math.abs(settled - before.top), `sekce O mně: ${before.top} → ${after.top} → ${settled}`).toBeLessThanOrEqual(2);
 
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
