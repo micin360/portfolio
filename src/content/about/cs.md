@@ -1,8 +1,8 @@
 ---
 title: O mně
 lead: "Multidisciplinární kreativec s rozsáhlými zkušenostmi ve 2D a 3D grafice, video postprodukci a motion designu. Spojuji kreativní myšlení s technickým přístupem a mimořádně rychlou adaptací na nový software."
-photo: /images/about-photo.svg
-photoAlt: "Zástupná ilustrace místo fotografie"
+photo: /images/about-photo.webp
+photoAlt: "Digitální podoba Martina Luskače vytvořená v MetaHuman – render, ne fotografie"
 experience:
   - period: "2021 – dosud"
     role: "Výpravčí"
