@@ -86,4 +86,24 @@ const about = defineCollection({
   }),
 });
 
-export const collections = { projects, about };
+/**
+ * Kontakty: src/content/site/contact.yml – seznam sítí a profilů (název + odkaz).
+ * E-mail a GitHub zůstávají v `src/site.config.ts`.
+ */
+const site = defineCollection({
+  loader: glob({ pattern: 'contact.yml', base: './src/content/site' }),
+  schema: z.object({
+    socials: list(
+      z.object({
+        label: z.string().min(1),
+        url: z.string().refine((v) => /^https:\/\/\S+$/.test(v), {
+          message: 'Odkaz na síť musí být celá adresa https://…',
+        }),
+        /** Volitelný text odkazu; jinak se použije přezdívka z adresy. */
+        handle: optText,
+      }),
+    ),
+  }),
+});
+
+export const collections = { projects, about, site };

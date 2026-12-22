@@ -34,10 +34,11 @@ src/
     projects/cs/<slug>.md      projekty česky
     projects/en/<slug>.md      projekty anglicky (STEJNÝ slug!)
     about/cs.md, about/en.md   stránka „O mně“
+    site/contact.yml           sítě a profily na stránce Kontakt
   content.config.ts            schéma obsahu (povinná a volitelná pole)
   i18n/ui.ts                   slovník textů rozhraní (cs + en)
   i18n/utils.ts                pomocné funkce pro odkazy a jazyky
-  site.config.ts               jméno, e-mail, GitHub, sítě
+  site.config.ts               jméno, e-mail, GitHub
   styles/m3-color.css          barevné role Material Design 3 (vygenerované, needitovat)
   styles/m3-tokens.css         typografie, tvar, elevace, stavy, pohyb (tokeny M3) + písmo
   styles/global.css            rozložení a sdílené komponenty (tlačítka, chipy, karty, seznamy)
@@ -53,7 +54,8 @@ Vzhled je podle [Material Design 3](https://m3.material.io). Barvy se generují 
 pro jinou barvu změňte `SEED` ve `scripts/generate-m3-tokens.mjs` a skript spusťte. Výchozí je
 tmavé schéma, světlé se použije podle nastavení systému nebo přepínačem v liště.
 Texty rozhraní (menu, tlačítka…) jsou v `src/i18n/ui.ts`.
-Kontakty (e-mail, GitHub, sítě) a jméno v `src/site.config.ts`.
+Jméno, e-mail a GitHub v `src/site.config.ts`. Sítě a profily (YouTube, Instagram…) v
+`src/content/site/contact.yml` – seznam `label` + `url`, jde upravit i v Pages CMS („Kontakt – sítě“).
 
 ## Přidání projektu ručně (Markdown)
 
