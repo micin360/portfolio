@@ -486,7 +486,7 @@ test.describe('přepnutí jazyka na místě', () => {
     expect(after.firstNav).toBe('Home');
     await expect
       .poll(async () => Math.abs((await page.evaluate(() => document.getElementById('o-mne')!.getBoundingClientRect().top)) - before.top), {
-        message: 'sekce O mně se při přepnutí posunula',
+        message: `sekce O mně se při přepnutí posunula (${before.top} → ${after.top}; ${JSON.stringify(await page.evaluate(() => (window as any).__langSwitch))})`,
         timeout: 2000,
       })
       .toBeLessThanOrEqual(2);

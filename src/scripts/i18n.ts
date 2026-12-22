@@ -57,10 +57,14 @@ export function setLang(lang: Lang) {
 
   // stejná sekce na stejném místě obrazovky (bez plynulého posunu);
   // ještě jednou v dalším snímku, kdyby se rozvržení dopočítalo později
+  const log: unknown[] = [anchor?.id, before, window.scrollY];
+  (window as any).__langSwitch = log;
   const keep = () => {
     if (!anchor) return;
     const diff = anchor.getBoundingClientRect().top - before;
+    log.push(diff);
     if (Math.abs(diff) > 0.5) window.scrollTo({ top: window.scrollY + diff, behavior: 'instant' });
+    log.push(window.scrollY, anchor.getBoundingClientRect().top);
   };
   keep();
   requestAnimationFrame(() => {
