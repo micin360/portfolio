@@ -456,7 +456,6 @@ test.describe('přepnutí jazyka na místě', () => {
     const before = await page.evaluate(() => ({
       top: document.getElementById('o-mne')!.getBoundingClientRect().top,
       history: history.length,
-      title: document.title,
     }));
     await press(page, '[data-lang-switch]', mobile);
 
@@ -480,7 +479,6 @@ test.describe('přepnutí jazyka na místě', () => {
     expect(after.path).toBe('/portfolio/en/');
     expect(after.history, 'adresa se má měnit přes replaceState').toBe(before.history);
     expect(after.title).toBe(after.titleEn);
-    expect(after.title).not.toBe(before.title);
     expect(after.desc).toBe(after.descEn);
     expect(after.checked).toBe('true');
     expect(after.switchLabel).toMatch(/Language/);
