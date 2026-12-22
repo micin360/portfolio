@@ -24,13 +24,17 @@ function applyAttrs(lang: Lang) {
  * zůstane na stejném místě obrazovky.
  */
 function scrollAnchor(): HTMLElement | null {
-  // stejná hranice, na kterou dojede kotva (scroll-padding-top = pod horní lištou)
-  const top = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
-  let best: HTMLElement | null = null;
+  // hranice pod horní lištou (tam dojede kotva sekce: scroll-padding-top)
+  const line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 2;
+  let above: HTMLElement | null = null;
+  let below: HTMLElement | null = null;
   for (const s of document.querySelectorAll<HTMLElement>('main > section[id]')) {
-    if (s.getBoundingClientRect().top <= top) best = s;
+    if (s.getBoundingClientRect().top <= line) above = s;
+    else if (!below) below = s;
   }
-  return best;
+  // začátek další sekce je vidět kousek pod lištou → držet ten
+  if (below && below.getBoundingClientRect().top - line < window.innerHeight * 0.3) return below;
+  return above;
 }
 
 export function setLang(lang: Lang) {
@@ -57,14 +61,10 @@ export function setLang(lang: Lang) {
 
   // stejná sekce na stejném místě obrazovky (bez plynulého posunu);
   // ještě jednou v dalším snímku, kdyby se rozvržení dopočítalo později
-  const log: unknown[] = [anchor?.id, before, window.scrollY];
-  (window as any).__langSwitch = log;
   const keep = () => {
     if (!anchor) return;
     const diff = anchor.getBoundingClientRect().top - before;
-    log.push(diff);
     if (Math.abs(diff) > 0.5) window.scrollTo({ top: window.scrollY + diff, behavior: 'instant' });
-    log.push(window.scrollY, anchor.getBoundingClientRect().top);
   };
   keep();
   requestAnimationFrame(() => {
