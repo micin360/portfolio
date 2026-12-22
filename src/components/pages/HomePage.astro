@@ -20,6 +20,7 @@ const featured = await getFeaturedProjects(lang, 3);
       <div class="hero-text">
         <p class="eyebrow">{t('home.kicker')}</p>
         <h1 id="hero-title">{t('home.tagline')}</h1>
+        <p class="intro muted">{t('home.intro')}</p>
         <div class="actions">
           <a class="btn btn--primary" href={localizePath(lang, '/projects/')}>{t('home.cta.projects')}</a>
           <a class="btn" href={localizePath(lang, '/about/')}>{t('home.cta.about')}</a>
@@ -64,6 +65,11 @@ const featured = await getFeaturedProjects(lang, 3);
   h1 {
     font-size: var(--text-3xl);
     max-width: 18ch;
+  }
+
+  .intro {
+    font-size: var(--text-lg);
+    max-width: 40ch;
   }
 
   .actions {

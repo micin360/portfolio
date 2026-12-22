@@ -1,8 +1,8 @@
 ---
 title: "EZMIDIStem"
 description: "Zástupný krátký popis projektu EZMIDIStem."
-date: 2026-05-01
-types: [music, tools]
+order: 103
+types: [tools]
 tags: []
 tools: []
 thumbnail: /images/projects/ezmidistem.svg
@@ -16,7 +16,7 @@ gallery:
 links:
   - label: "GitHub – micin360"
     url: https://github.com/micin360
-featured: true
+featured: false
 ---
 
 > **Zástupný text.** Popis projektu doplní autor.

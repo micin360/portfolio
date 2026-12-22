@@ -1,8 +1,8 @@
 ---
 title: "Blender → Unreal nástroj"
 description: "Zástupný krátký popis nástroje pro přenos z Blenderu do Unreal Engine."
-date: 2026-04-01
-types: [3d, tools]
+order: 104
+types: [tools]
 tags: []
 tools: [Blender, Unreal Engine]
 thumbnail: /images/projects/blender-unreal-tool.svg
@@ -17,7 +17,7 @@ modelAlt: "Ukázkový low-poly krystal na šestiboké základně (zástupný mod
 links:
   - label: "GitHub – micin360"
     url: https://github.com/micin360
-featured: true
+featured: false
 ---
 
 > **Zástupný text.** Popis projektu doplní autor.

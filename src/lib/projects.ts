@@ -12,13 +12,18 @@ export function projectLang(entry: Project): Lang {
   return entry.id.split('/')[0] as Lang;
 }
 
-/** Publikované projekty daného jazyka, od nejnovějšího. */
+/** Publikované projekty daného jazyka: podle `order`, pak od nejnovějšího. */
 export async function getProjects(lang: Lang): Promise<Project[]> {
   const all = await getCollection(
     'projects',
     (p) => projectLang(p) === lang && !p.data.draft,
   );
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const orderOf = (p: Project) => p.data.order ?? Number.POSITIVE_INFINITY;
+  const timeOf = (p: Project) => p.data.date?.valueOf() ?? 0;
+  return all.sort(
+    (a, b) =>
+      orderOf(a) - orderOf(b) || timeOf(b) - timeOf(a) || a.data.title.localeCompare(b.data.title),
+  );
 }
 
 export async function getFeaturedProjects(lang: Lang, count = 3) {
@@ -27,6 +32,16 @@ export async function getFeaturedProjects(lang: Lang, count = 3) {
   // doplnit nejnovějšími, kdyby vybraných bylo málo
   const rest = all.filter((p) => !p.data.featured);
   return [...featured, ...rest].slice(0, count);
+}
+
+/** Je video na výšku? Ruční nastavení má přednost, jinak YouTube Shorts = na výšku. */
+export function isVerticalVideo(url: string, vertical: boolean | null = null): boolean {
+  if (vertical !== null) return vertical;
+  try {
+    return /(^|\.)youtube\.com$/.test(new URL(url).hostname) && new URL(url).pathname.startsWith('/shorts/');
+  } catch {
+    return false;
+  }
 }
 
 /** Převede odkaz na YouTube/Vimeo na adresu pro <iframe>. Jinak `null`. */

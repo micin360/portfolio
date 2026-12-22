@@ -1,8 +1,8 @@
 ---
 title: "EZExile"
 description: "A build planner for Path of Exile 2 written in Rust. The rest is placeholder text."
-date: 2026-06-01
-types: [tools, games]
+order: 102
+types: [tools]
 tags: []
 tools: [Rust]
 thumbnail: /images/projects/ezexile.svg
@@ -16,7 +16,7 @@ gallery:
 links:
   - label: "GitHub – micin360"
     url: https://github.com/micin360
-featured: true
+featured: false
 ---
 
 > **Placeholder text.** The author will fill in the description.

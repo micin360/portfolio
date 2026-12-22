@@ -1,8 +1,8 @@
 ---
 title: "Blender → Unreal tool"
 description: "Placeholder short description of a Blender to Unreal Engine tool."
-date: 2026-04-01
-types: [3d, tools]
+order: 104
+types: [tools]
 tags: []
 tools: [Blender, Unreal Engine]
 thumbnail: /images/projects/blender-unreal-tool.svg
@@ -17,7 +17,7 @@ modelAlt: "Sample low-poly crystal on a hexagonal base (placeholder model)"
 links:
   - label: "GitHub – micin360"
     url: https://github.com/micin360
-featured: true
+featured: false
 ---
 
 > **Placeholder text.** The author will fill in the description.

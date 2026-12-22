@@ -1,6 +1,6 @@
 ﻿# portfolio
 
-Osobní portfolio **micin360** – statický web postavený na [Astro](https://astro.build),
+Osobní portfolio **Martina Luskače** (designér & marketingový specialista) – statický web postavený na [Astro](https://astro.build),
 s 3D prvky (three.js, `<model-viewer>`), dvěma jazyky (čeština / angličtina)
 a editací obsahu přes [Pages CMS](https://pagescms.org).
 
@@ -37,7 +37,7 @@ src/
   content.config.ts            schéma obsahu (povinná a volitelná pole)
   i18n/ui.ts                   slovník textů rozhraní (cs + en)
   i18n/utils.ts                pomocné funkce pro odkazy a jazyky
-  site.config.ts               přezdívka, e-mail, GitHub, sítě
+  site.config.ts               jméno, e-mail, GitHub, sítě
   styles/global.css            barvy, rozměry a písmo (CSS proměnné)
   components/HeroScene.astro   3D scéna na úvodu (logika v scripts/hero-scene.ts)
   components/ModelViewer.astro prohlížeč 3D modelu na detailu projektu
@@ -47,8 +47,7 @@ src/
 
 Barvy, mezery a písmo se mění na jednom místě – na začátku `src/styles/global.css`.
 Texty rozhraní (menu, tlačítka…) jsou v `src/i18n/ui.ts`.
-Kontakty (e-mail, GitHub, sítě) v `src/site.config.ts` – e-mail je zatím `null`, web místo něj
-ukazuje zástupný text.
+Kontakty (e-mail, GitHub, sítě) a jméno v `src/site.config.ts`.
 
 ## Přidání projektu ručně (Markdown)
 
@@ -63,8 +62,9 @@ ukazuje zástupný text.
 ---
 title: Můj projekt
 description: Jedna až dvě věty na kartu projektu.
-date: 2026-12-01
-types: [3d, tools]            # 3d | tools | games | music (alespoň jeden)
+order: 30                     # pořadí ve výpisu (menší = dřív; volitelné)
+date: 2026-12-01              # volitelné – bez data se nezobrazí
+types: [blender]              # unreal | blender | tools (alespoň jeden)
 tools: [Blender, Rust]        # použité nástroje (volitelné)
 tags: []                      # volitelné
 thumbnail: /images/projects/muj-projekt.png
@@ -74,7 +74,10 @@ gallery:                      # volitelné
     alt: Popis obrázku
 model: /models/muj-projekt.glb        # volitelné – zobrazí 3D prohlížeč
 modelAlt: Popis modelu
-video: https://www.youtube.com/watch?v=XXXXXXXXXXX   # volitelné – YouTube nebo Vimeo
+videos:                       # volitelné – YouTube nebo Vimeo, i víc videí
+  - url: https://youtu.be/XXXXXXXXXXX
+    label: Animace            # volitelný popisek
+  - url: https://youtube.com/shorts/XXXXXXXXXXX   # Shorts se zobrazí na výšku
 links:                        # volitelné
   - label: GitHub
     url: https://github.com/…

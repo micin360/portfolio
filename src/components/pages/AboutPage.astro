@@ -12,7 +12,8 @@ const t = useTranslations(lang);
 const entry = await getEntry('about', lang);
 if (!entry) throw new Error(`Chybí src/content/about/${lang}.md`);
 const { Content } = await render(entry);
-const { title, lead, photo, photoAlt, skills } = entry.data;
+const { title, lead, photo, photoAlt, skills, skillGroups, experience, education, languages, interests } =
+  entry.data;
 ---
 
 <BaseLayout title={title} description={lead}>
@@ -26,14 +27,83 @@ const { title, lead, photo, photoAlt, skills } = entry.data;
         </div>
 
         {
-          skills.length > 0 && (
-            <section aria-labelledby="skills-title" class="skills">
-              <h2 id="skills-title">{t('about.skills')}</h2>
-              <ul role="list">
-                {skills.map((skill) => (
-                  <li class="tag tag--accent">{skill}</li>
+          experience.length > 0 && (
+            <section aria-labelledby="experience-title" class="block">
+              <h2 id="experience-title">{t('about.experience')}</h2>
+              <ol class="timeline" role="list">
+                {experience.map((job) => (
+                  <li>
+                    <p class="period">{job.period}</p>
+                    <h3>{job.role}</h3>
+                    {job.org && <p class="org">{job.org}</p>}
+                    {job.text && <p class="muted">{job.text}</p>}
+                  </li>
                 ))}
-              </ul>
+              </ol>
+            </section>
+          )
+        }
+
+        {
+          (skillGroups.length > 0 || skills.length > 0) && (
+            <section aria-labelledby="skills-title" class="block">
+              <h2 id="skills-title">{t('about.skills')}</h2>
+              {skillGroups.length > 0 ? (
+                <dl class="skill-groups">
+                  {skillGroups.map((g) => (
+                    <div>
+                      <dt>{g.name}</dt>
+                      <dd class="muted">{g.items}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <ul role="list" class="tags">
+                  {skills.map((skill) => (
+                    <li class="tag tag--accent">{skill}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )
+        }
+
+        {
+          education.length > 0 && (
+            <section aria-labelledby="education-title" class="block">
+              <h2 id="education-title">{t('about.education')}</h2>
+              <ol class="timeline" role="list">
+                {education.map((item) => (
+                  <li>
+                    <p class="period">{item.period}</p>
+                    <h3>{item.title}</h3>
+                    {item.text && <p class="muted">{item.text}</p>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        {
+          (languages.length > 0 || interests) && (
+            <section class="block extra">
+              {languages.length > 0 && (
+                <div>
+                  <h2>{t('about.languages')}</h2>
+                  <ul role="list" class="tags">
+                    {languages.map((l) => (
+                      <li class="tag tag--accent">{l}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {interests && (
+                <div>
+                  <h2>{t('about.interests')}</h2>
+                  <p class="muted">{interests}</p>
+                </div>
+              )}
             </section>
           )
         }
@@ -83,16 +153,88 @@ const { title, lead, photo, photoAlt, skills } = entry.data;
     color: var(--color-text-muted);
   }
 
-  .skills h2 {
+  .block {
+    margin-top: var(--space-5);
+  }
+
+  .block h2 {
     margin-bottom: var(--space-4);
   }
 
-  .skills ul {
+  .tags {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     list-style: none;
     padding: 0;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    border-left: 2px solid var(--color-border);
+  }
+
+  .timeline li {
+    position: relative;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: calc(-0.35rem - 1px);
+    top: 0.35rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 10px rgba(var(--color-accent-rgb), 0.6);
+  }
+
+  .timeline h3 {
+    font-size: var(--text-lg);
+  }
+
+  .period {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+
+  .org {
+    font-weight: 600;
+  }
+
+  .skill-groups {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .skill-groups dt {
+    font-weight: 600;
+  }
+
+  .skill-groups dd {
+    margin: 0;
+  }
+
+  .extra {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 40rem) {
+    .extra {
+      grid-template-columns: 1fr 2fr;
+    }
   }
 
   .photo-wrap {

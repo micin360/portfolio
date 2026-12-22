@@ -1,8 +1,8 @@
 ---
 title: "EZExile"
 description: "Plánovač buildů pro Path of Exile 2 napsaný v Rustu. Zbytek popisu je zástupný."
-date: 2026-06-01
-types: [tools, games]
+order: 102
+types: [tools]
 tags: []
 tools: [Rust]
 thumbnail: /images/projects/ezexile.svg
@@ -16,7 +16,7 @@ gallery:
 links:
   - label: "GitHub – micin360"
     url: https://github.com/micin360
-featured: true
+featured: false
 ---
 
 > **Zástupný text.** Popis projektu doplní autor.

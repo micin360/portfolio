@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelViewer from '../ModelViewer.astro';
 import { languages, type Lang } from '../../i18n/ui';
 import { formatDate, localizePath, useTranslations, withBase } from '../../i18n/utils';
-import { projectSlug, toEmbedUrl, type Project } from '../../lib/projects';
+import { isVerticalVideo, projectSlug, toEmbedUrl, type Project } from '../../lib/projects';
 
 interface Props {
   project: Project;
@@ -15,7 +15,11 @@ const t = useTranslations(lang);
 const slug = projectSlug(project);
 const { Content } = await render(project);
 const d = project.data;
-const embed = toEmbedUrl(d.video);
+const hasBody = Boolean(project.body?.trim());
+const videos = d.videos.flatMap((v) => {
+  const src = toEmbedUrl(v.url);
+  return src ? [{ src, label: v.label, vertical: isVerticalVideo(v.url, v.vertical) }] : [];
+});
 
 // přepínač jazyka: když druhá verze chybí, vede na seznam projektů
 const alternates: Partial<Record<Lang, string>> = {};
@@ -40,10 +44,14 @@ for (const l of Object.keys(languages) as Lang[]) {
         </ul>
         <h1>{d.title}</h1>
         <p class="lead muted">{d.description}</p>
-        <p class="date">
-          <span class="visually-hidden">{t('project.date')}: </span>
-          <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>
-        </p>
+        {
+          d.date && (
+            <p class="date">
+              <span class="visually-hidden">{t('project.date')}: </span>
+              <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>
+            </p>
+          )
+        }
       </header>
 
       <div class="media">
@@ -72,26 +80,37 @@ for (const l of Object.keys(languages) as Lang[]) {
 
       <div class="layout">
         <div class="main">
-          <section aria-labelledby="about-title">
-            <h2 id="about-title">{t('project.about')}</h2>
-            <div class="prose">
-              <Content />
-            </div>
-          </section>
+          {
+            hasBody && (
+              <section aria-labelledby="about-title">
+                <h2 id="about-title">{t('project.about')}</h2>
+                <div class="prose">
+                  <Content />
+                </div>
+              </section>
+            )
+          }
 
           {
-            embed && (
+            videos.length > 0 && (
               <section aria-labelledby="video-title">
-                <h2 id="video-title">{t('project.video')}</h2>
-                <div class="video">
-                  <iframe
-                    src={embed}
-                    title={`${t('project.videoTitle')}: ${d.title}`}
-                    loading="lazy"
-                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                  />
+                <h2 id="video-title">{t(videos.length > 1 ? 'project.videos' : 'project.video')}</h2>
+                <div class="videos">
+                  {videos.map((v) => (
+                    <figure class:list={['video', { 'video--vertical': v.vertical }]}>
+                      <div class="frame">
+                        <iframe
+                          src={v.src}
+                          title={`${t('project.videoTitle')}: ${d.title}${v.label ? ` – ${v.label}` : ''}`}
+                          loading="lazy"
+                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                          referrerpolicy="strict-origin-when-cross-origin"
+                          allowfullscreen
+                        />
+                      </div>
+                      {v.label && <figcaption class="muted">{v.label}</figcaption>}
+                    </figure>
+                  ))}
                 </div>
               </section>
             )
@@ -253,7 +272,24 @@ for (const l of Object.keys(languages) as Lang[]) {
     }
   }
 
+  .videos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+
   .video {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  /* YouTube Shorts apod. – na výšku, užší */
+  .video--vertical {
+    flex: 0 1 20rem;
+  }
+
+  .frame {
     aspect-ratio: 16 / 9;
     border-radius: var(--radius);
     overflow: hidden;
@@ -261,10 +297,20 @@ for (const l of Object.keys(languages) as Lang[]) {
     background: var(--color-surface);
   }
 
-  .video iframe {
+  .video--vertical .frame {
+    aspect-ratio: 9 / 16;
+  }
+
+  .frame iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
   }
 
   .gallery {

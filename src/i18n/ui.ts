@@ -11,8 +11,9 @@ export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'cs';
 
 const cs = {
-  'site.title': 'micin360 — portfolio',
-  'site.description': 'Osobní portfolio: 3D, nástroje, hry a hudba.',
+  'site.title': 'Martin Luskač — portfolio',
+  'site.description':
+    'Martin Luskač – designér & marketingový specialista. 2D a 3D grafika, video postprodukce a motion design.',
   'nav.label': 'Hlavní navigace',
   'nav.home': 'Úvod',
   'nav.projects': 'Projekty',
@@ -23,9 +24,10 @@ const cs = {
   'lang.switch': 'Switch to English',
   'lang.switchShort': 'EN',
 
-  'home.kicker': 'Ahoj, tady micin360',
-  'home.tagline':
-    'Zástupná věta o mně — dělám 3D, píšu nástroje a občas hru nebo hudbu.',
+  'home.kicker': 'Martin Luskač',
+  'home.tagline': 'Designér & marketingový specialista',
+  'home.intro':
+    'Multidisciplinární kreativec s rozsáhlými zkušenostmi ve 2D a 3D grafice, video postprodukci a motion designu.',
   'home.cta.projects': 'Prohlédnout projekty',
   'home.cta.about': 'Více o mně',
   'home.featured': 'Vybrané projekty',
@@ -33,16 +35,15 @@ const cs = {
   'home.sceneLabel': 'Dekorativní 3D scéna: pomalu rotující drátěný objekt',
 
   'projects.title': 'Projekty',
-  'projects.intro': 'Výběr z toho, na čem pracuji. Filtrujte podle typu.',
+  'projects.intro': 'Projekty v Unreal Engine a Blenderu a vlastní nástroje. Filtrujte podle typu.',
   'projects.filter.label': 'Filtrovat podle typu',
   'projects.filter.all': 'Vše',
   'projects.empty': 'V této kategorii zatím nic není.',
   'projects.count': 'Zobrazeno projektů:',
 
-  'type.3d': '3D',
+  'type.unreal': 'Unreal Engine',
+  'type.blender': 'Blender',
   'type.tools': 'Nástroje',
-  'type.games': 'Hry',
-  'type.music': 'Hudba',
 
   'project.back': '← Zpět na projekty',
   'project.model': '3D model',
@@ -52,6 +53,7 @@ const cs = {
   'project.gallery': 'Galerie',
   'project.video': 'Video',
   'project.videoTitle': 'Video k projektu',
+  'project.videos': 'Videa',
   'project.about': 'O projektu',
   'project.tools': 'Použité nástroje',
   'project.links': 'Odkazy',
@@ -61,11 +63,15 @@ const cs = {
   'project.missingTranslation': 'Tento projekt zatím nemá anglickou verzi.',
 
   'about.title': 'O mně',
-  'about.skills': 'Dovednosti',
+  'about.skills': 'Dovednosti a software',
+  'about.experience': 'Pracovní zkušenosti',
+  'about.education': 'Vzdělání a osvědčení',
+  'about.languages': 'Jazyky',
+  'about.interests': 'Zájmy',
   'about.photoAlt': 'Fotografie',
 
   'contact.title': 'Kontakt',
-  'contact.intro': 'Nejrychleji mě zastihnete e-mailem nebo na GitHubu.',
+  'contact.intro': 'Napište mi e-mail, nebo se podívejte na můj GitHub.',
   'contact.email': 'E-mail',
   'contact.emailPlaceholder': '[e-mail doplním později]',
   'contact.github': 'GitHub',
@@ -84,8 +90,9 @@ const cs = {
 export type UiKey = keyof typeof cs;
 
 const en: Record<UiKey, string> = {
-  'site.title': 'micin360 — portfolio',
-  'site.description': 'Personal portfolio: 3D, tools, games and music.',
+  'site.title': 'Martin Luskač — portfolio',
+  'site.description':
+    'Martin Luskač – designer & marketing specialist. 2D and 3D graphics, video post-production and motion design.',
   'nav.label': 'Main navigation',
   'nav.home': 'Home',
   'nav.projects': 'Projects',
@@ -96,9 +103,10 @@ const en: Record<UiKey, string> = {
   'lang.switch': 'Přepnout do češtiny',
   'lang.switchShort': 'CZ',
 
-  'home.kicker': 'Hi, micin360 here',
-  'home.tagline':
-    'Placeholder sentence about me — I make 3D, write tools and sometimes a game or music.',
+  'home.kicker': 'Martin Luskač',
+  'home.tagline': 'Designer & Marketing Specialist',
+  'home.intro':
+    'A multidisciplinary creative with extensive experience in 2D and 3D graphics, video post-production and motion design.',
   'home.cta.projects': 'Browse projects',
   'home.cta.about': 'More about me',
   'home.featured': 'Featured projects',
@@ -106,16 +114,15 @@ const en: Record<UiKey, string> = {
   'home.sceneLabel': 'Decorative 3D scene: a slowly rotating wireframe object',
 
   'projects.title': 'Projects',
-  'projects.intro': 'A selection of what I work on. Filter by type.',
+  'projects.intro': 'Projects in Unreal Engine and Blender, plus my own tools. Filter by type.',
   'projects.filter.label': 'Filter by type',
   'projects.filter.all': 'All',
   'projects.empty': 'Nothing in this category yet.',
   'projects.count': 'Projects shown:',
 
-  'type.3d': '3D',
+  'type.unreal': 'Unreal Engine',
+  'type.blender': 'Blender',
   'type.tools': 'Tools',
-  'type.games': 'Games',
-  'type.music': 'Music',
 
   'project.back': '← Back to projects',
   'project.model': '3D model',
@@ -125,6 +132,7 @@ const en: Record<UiKey, string> = {
   'project.gallery': 'Gallery',
   'project.video': 'Video',
   'project.videoTitle': 'Project video',
+  'project.videos': 'Videos',
   'project.about': 'About the project',
   'project.tools': 'Tools used',
   'project.links': 'Links',
@@ -134,11 +142,15 @@ const en: Record<UiKey, string> = {
   'project.missingTranslation': 'This project does not have a Czech version yet.',
 
   'about.title': 'About me',
-  'about.skills': 'Skills',
+  'about.skills': 'Skills and software',
+  'about.experience': 'Work experience',
+  'about.education': 'Education and certification',
+  'about.languages': 'Languages',
+  'about.interests': 'Interests',
   'about.photoAlt': 'Photo',
 
   'contact.title': 'Contact',
-  'contact.intro': 'The quickest way to reach me is e-mail or GitHub.',
+  'contact.intro': 'Send me an e-mail or have a look at my GitHub.',
   'contact.email': 'E-mail',
   'contact.emailPlaceholder': '[e-mail coming soon]',
   'contact.github': 'GitHub',
@@ -157,5 +169,5 @@ const en: Record<UiKey, string> = {
 export const ui: Record<Lang, Record<UiKey, string>> = { cs, en };
 
 /** Typy projektů – klíče musí odpovídat `type.*` ve slovníku a schématu obsahu. */
-export const projectTypes = ['3d', 'tools', 'games', 'music'] as const;
+export const projectTypes = ['unreal', 'blender', 'tools'] as const;
 export type ProjectType = (typeof projectTypes)[number];
