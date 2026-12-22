@@ -5,8 +5,9 @@ order: 12
 types: [blender]
 tools: ["Blender", "Geometry Nodes", "Simulation Zone", "Shader Editor"]
 tags: []
-thumbnail: /images/projects/custom-cloth-solver.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
+thumbnail: /images/projects/custom-cloth-solver-1.webp
+thumbnailSmall: /images/projects/custom-cloth-solver-1-thumb.webp
+thumbnailAlt: "A cluster of coloured and glass bubbles in the shape of a shoe"
 gallery: []
 videos:
   - url: https://youtu.be/o-Oj_g36Y68

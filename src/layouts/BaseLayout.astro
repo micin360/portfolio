@@ -31,7 +31,7 @@ const langs = Object.keys(languages) as Lang[];
 const altUrls = Object.fromEntries(
   langs.map((l) => [l, alternates[l] ?? translatePath(Astro.url, l)]),
 ) as Record<Lang, string>;
-const ogImage = new URL(withBase(image ?? '/og-default.svg'), Astro.site);
+const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
 ---
 
 <!doctype html>

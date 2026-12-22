@@ -5,9 +5,13 @@ order: 14
 types: [blender]
 tools: ["Blender", "Geometry Nodes", "Cloth modifier"]
 tags: []
-thumbnail: /images/projects/cloth.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
-gallery: []
+thumbnail: /images/projects/cloth-1.webp
+thumbnailSmall: /images/projects/cloth-1-thumb.webp
+thumbnailAlt: "Červené vlnící se pruhy látky"
+gallery:
+  - src: /images/projects/cloth-2.webp
+    thumb: /images/projects/cloth-2-thumb.webp
+    alt: "Bílá látka s černým symbolem zavěšená za vybrané body"
 videos:
   - url: https://youtube.com/shorts/5pWFY6TUKRc
 links: []

@@ -5,8 +5,9 @@ order: 9
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/cards-tuck-out.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
+thumbnail: /images/projects/cards-tuck-out-1.webp
+thumbnailSmall: /images/projects/cards-tuck-out-1-thumb.webp
+thumbnailAlt: "Playing cards flying over a grey background"
 gallery: []
 videos:
   - url: https://youtube.com/shorts/nCSY4fUIgII

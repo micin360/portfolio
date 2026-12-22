@@ -5,8 +5,9 @@ order: 11
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/geometry-nodes-stairs.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/geometry-nodes-stairs-1.webp
+thumbnailSmall: /images/projects/geometry-nodes-stairs-1-thumb.webp
+thumbnailAlt: "Procedurální schodiště ve viewportu Blenderu"
 gallery: []
 videos: []
 links: []

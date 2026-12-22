@@ -5,8 +5,9 @@ order: 12
 types: [blender]
 tools: ["Blender", "Geometry Nodes", "Simulation Zone", "Shader Editor"]
 tags: []
-thumbnail: /images/projects/custom-cloth-solver.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/custom-cloth-solver-1.webp
+thumbnailSmall: /images/projects/custom-cloth-solver-1-thumb.webp
+thumbnailAlt: "Shluk barevných a skleněných bublin ve tvaru boty"
 gallery: []
 videos:
   - url: https://youtu.be/o-Oj_g36Y68

@@ -1,16 +1,17 @@
 ---
 title: "Cartoony"
-description: "Stylizovaná, kreslená (cartoony) 3D tvorba v Blenderu."
+description: "Kreslená (cartoony) postavička prasátka v Blenderu."
 order: 16
 types: [blender]
 tools: ["Blender"]
 tags: []
-thumbnail: /images/projects/cartoony.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/cartoony-1.webp
+thumbnailSmall: /images/projects/cartoony-1-thumb.webp
+thumbnailAlt: "Kreslená hlava růžovofialového prasátka"
 gallery: []
 videos: []
 links: []
 featured: false
 ---
 
-Stylizovaná 3D tvorba v Blenderu s kresleným (cartoony) vzhledem.
+Stylizovaná 3D postavička v kresleném (cartoony) stylu – hlava růžovofialového prasátka, vytvořená v Blenderu.

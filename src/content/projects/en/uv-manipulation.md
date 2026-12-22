@@ -5,9 +5,16 @@ order: 10
 types: [blender]
 tools: ["Blender", "Shader Editor"]
 tags: []
-thumbnail: /images/projects/uv-manipulation.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/uv-manipulation-1.webp
+thumbnailSmall: /images/projects/uv-manipulation-1-thumb.webp
+thumbnailAlt: "The word LIQUIFY smeared into smoky shapes with colour fringes"
+gallery:
+  - src: /images/projects/uv-manipulation-2.webp
+    thumb: /images/projects/uv-manipulation-2-thumb.webp
+    alt: "The word LIQUIFY stretched vertically"
+  - src: /images/projects/uv-manipulation-3.webp
+    thumb: /images/projects/uv-manipulation-3-thumb.webp
+    alt: "The original word LIQUIFY on a black background"
 videos: []
 links: []
 featured: false
