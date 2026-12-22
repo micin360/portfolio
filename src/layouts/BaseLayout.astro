@@ -2,66 +2,89 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SectionRail from '../components/SectionRail.astro';
+import T from '../components/T.astro';
 import { languages, type Lang } from '../i18n/ui';
-import { getLangFromUrl, translatePath, useTranslations, withBase } from '../i18n/utils';
+import { getLangFromUrl, translatePath, withBase } from '../i18n/utils';
+import { LANGS, tt, type Bi } from '../i18n/bi';
 // URL písma (s hashem od Vite) pro <link rel="preload"> – viz head
 import fontLatin from '../assets/fonts/roboto-flex-latin-wght-normal.woff2?url';
 import fontLatinExt from '../assets/fonts/roboto-flex-latin-ext-wght-normal.woff2?url';
 
 interface Props {
-  title?: string;
-  description?: string;
-  /** Přepíše cílové URL přepínače jazyka (např. když chybí překlad projektu). */
-  alternates?: Partial<Record<Lang, string>>;
+  /** Název stránky v obou jazycích (bez názvu webu). */
+  title?: Bi;
+  description?: Bi;
+  /** Adresa téže stránky v jednotlivých jazycích (výchozí: stejná cesta s /en/ nebo bez). */
+  urls?: Partial<Record<Lang, string>>;
   image?: string;
-  /** Stránka se nemá indexovat (404) – bez canonical a hreflang. */
+  /** Stránka se nemá indexovat (404) – bez canonical, hreflang a úpravy adresy při přepnutí jazyka. */
   noindex?: boolean;
+  /** Boční osa: na úvodní stránce sleduje sekce, jinde vede zpět na úvodní stránku. */
+  rail?: 'home' | 'detail' | 'plain';
 }
 
+/** Jazyk podle adresy (`/en/…` = angličtina). Uložená volba ho přepíše inline skriptem v <head>. */
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const {
-  title,
-  description = t('site.description'),
-  alternates = {},
-  image,
-  noindex = false,
-} = Astro.props;
+const { title, description = tt('site.description'), urls = {}, image, noindex = false, rail = 'detail' } =
+  Astro.props;
 
-const fullTitle = title ? `${title} · ${t('site.title')}` : t('site.title');
+const siteTitle = tt('site.title');
+const fullTitle = Object.fromEntries(
+  LANGS.map((l) => [l, title ? `${title[l]} · ${siteTitle[l]}` : siteTitle[l]]),
+) as Bi;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const langs = Object.keys(languages) as Lang[];
 const altUrls = Object.fromEntries(
-  langs.map((l) => [l, alternates[l] ?? translatePath(Astro.url, l)]),
+  langs.map((l) => [l, urls[l] ?? translatePath(Astro.url, l)]),
 ) as Record<Lang, string>;
 const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
+
+const htmlAttrs: Record<string, string> = { 'data-built-lang': lang };
+for (const l of LANGS) {
+  htmlAttrs[`data-title-${l}`] = fullTitle[l];
+  htmlAttrs[`data-desc-${l}`] = description[l];
+  if (!noindex) htmlAttrs[`data-url-${l}`] = altUrls[l];
+}
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} {...htmlAttrs}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <title>{fullTitle[lang]}</title>
+    <meta name="description" content={description[lang]} />
     <meta name="color-scheme" content="dark light" />
     <!-- barva surface z m3-color.css (tmavé / světlé schéma) -->
     <meta name="theme-color" content="#191d28" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <script is:inline>
-      // před vykreslením: značka „máme JS“ + ručně zvolený motiv (bez probliknutí)
+      // před vykreslením: značka „máme JS“, ručně zvolený motiv a jazyk (bez probliknutí).
+      // Jazyk: uložená volba → jinak podle adresy (lang v HTML) → čeština.
+      // Texty přepne CSS podle html[lang]; atributy srovná src/scripts/i18n.ts.
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
+        var l = null;
         try {
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') d.dataset.theme = t;
+          l = localStorage.getItem('lang');
         } catch (e) {}
+        if ((l === 'cs' || l === 'en') && l !== d.lang) {
+          d.lang = l;
+          document.title = d.getAttribute('data-title-' + l);
+          var m = document.querySelector('meta[name="description"]');
+          if (m) m.setAttribute('content', d.getAttribute('data-desc-' + l));
+          var u = d.getAttribute('data-url-' + l);
+          if (u) history.replaceState(history.state, '', u + location.search + location.hash);
+        }
       })();
     </script>
     <!-- Písmo stahovat hned (ne až po zpracování CSS): bez preloadu se každá
          stránka vykreslila nejdřív záložním písmem a pak přeskočila na Roboto Flex
-         (font-display: swap) – při přechodu přes spodní navigaci to poskakovalo
+         (font-display: swap) – při přechodu mezi stránkami to poskakovalo
          a problikávalo. latin-ext obsahuje českou diakritiku. -->
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
@@ -79,8 +102,8 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
         ))
     }
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={fullTitle[lang]} />
+    <meta property="og:description" content={description[lang]} />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_GB'} />
@@ -88,8 +111,9 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">{t('nav.skip')}</a>
-    <Header lang={lang} altUrls={altUrls} />
+    <a class="skip-link" href="#main"><T k="nav.skip" /></a>
+    <Header lang={lang} altUrls={altUrls} home={rail === 'home'} />
+    <SectionRail lang={lang} mode={rail} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -121,11 +145,6 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
 
   main {
     flex: 1;
-  }
-
-  /* místo pro spodní navigation bar na mobilu */
-  body {
-    padding-bottom: var(--nav-bar-h); /* bez safe-area insetu – viz Header.astro */
   }
 
   main:focus {

@@ -1,44 +1,30 @@
 ---
 /**
- * Navigace podle M3:
- * - větší okna (≥ 600 px): small top app bar se značkou, primárními záložkami
- *   (tabs) pro 4 sekce, přepínačem jazyka a přepínačem motivu
- * - mobil (< 600 px): top app bar nahoře + navigation bar dole (4 cíle s ikonami;
- *   M3 doporučuje navigation bar pro 3–5 hlavních cílů na kompaktních oknech)
+ * Horní lišta (M3 small top app bar): avatar se jménem, přepínač jazyka a motivu.
+ * Navigace mezi sekcemi je na boku (SectionRail.astro).
  * Lišta po odrolování přejde z barvy surface na surface-container (tonální elevace).
  */
-import Icon, { type IconName } from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { languages, type Lang } from '../i18n/ui';
-import { localizePath, stripBase, useTranslations, withBase } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { withBase } from '../i18n/utils';
+import { biAttrs, biPath } from '../i18n/bi';
 import { site } from '../site.config';
 
 interface Props {
   lang: Lang;
   altUrls: Record<Lang, string>;
+  /** úvodní stránka: jméno vede nahoru na #uvod bez načtení stránky */
+  home?: boolean;
 }
 
-const { lang, altUrls } = Astro.props;
-const t = useTranslations(lang);
-const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
-
-const nav: { href: string; label: string; match: string; icon: IconName; iconActive: IconName }[] = [
-  { href: localizePath(lang, '/'), label: t('nav.home'), match: 'home', icon: 'homeOutline', iconActive: 'home' },
-  { href: localizePath(lang, '/projects/'), label: t('nav.projects'), match: 'projects', icon: 'grid', iconActive: 'gridFilled' },
-  { href: localizePath(lang, '/about/'), label: t('nav.about'), match: 'about', icon: 'personOutline', iconActive: 'person' },
-  { href: localizePath(lang, '/contact/'), label: t('nav.contact'), match: 'contact', icon: 'mailOutline', iconActive: 'mail' },
-];
-
-// která sekce je aktivní
-const parts = stripBase(Astro.url.pathname).split('/').filter(Boolean);
-if (parts[0] === lang) parts.shift();
-const section = parts[0] ?? 'home';
+const { lang, altUrls, home = false } = Astro.props;
+const brandHref = home ? { href: '#uvod' } : biAttrs(lang, { href: biPath('/', '#uvod') });
 ---
 
 <header class="top-app-bar" data-top-app-bar>
   <div class="container inner">
-    <a class="brand" href={localizePath(lang, '/')}>
+    <a class="brand" {...brandHref}>
       <img
         class="brand-mark"
         src={withBase('/brand/avatar-32.webp')}
@@ -52,33 +38,8 @@ const section = parts[0] ?? 'home';
       <span class="brand-name">{site.name}</span>
     </a>
 
-    <nav class="nav" aria-label={t('nav.label')}>
-      <ul role="list">
-        {
-          nav.map((item) => {
-            const isCurrent = item.match === section;
-            const isExact = isCurrent && (item.match === 'home' || parts.length === 1);
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  class:list={['nav-item', { active: isCurrent }]}
-                  aria-current={isExact ? 'page' : isCurrent ? 'true' : undefined}
-                >
-                  <span class="indicator">
-                    <Icon name={isCurrent ? item.iconActive : item.icon} />
-                  </span>
-                  <span class="nav-label">{item.label}</span>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </nav>
-
     <div class="actions">
-      <LangSwitch lang={lang} href={altUrls[otherLang]} />
+      <LangSwitch lang={lang} hrefs={{ cs: altUrls.en, en: altUrls.cs }} />
       <ThemeToggle lang={lang} />
     </div>
   </div>
@@ -146,87 +107,12 @@ const section = parts[0] ?? 'home';
     background: var(--md-sys-color-surface-container-highest);
   }
 
-  .nav ul {
-    display: flex;
-    list-style: none;
-    padding: 0;
-  }
-
   .actions {
     display: flex;
     align-items: center;
     gap: var(--space-2);
   }
 
-  /* ---------- ≥ 600 px: primární záložky (tabs) v liště ---------- */
-  @media (min-width: 600px) {
-    .nav-item {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: var(--top-app-bar-h);
-      padding-inline: var(--space-4);
-      color: var(--md-sys-color-on-surface-variant);
-      text-decoration: none;
-      /* title-small */
-      font-size: var(--md-sys-typescale-title-small-size);
-      line-height: var(--md-sys-typescale-title-small-line-height);
-      letter-spacing: var(--md-sys-typescale-title-small-tracking);
-      font-weight: var(--md-sys-typescale-title-small-weight);
-    }
-
-    .nav-item::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: currentColor;
-      opacity: 0;
-      transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
-    }
-
-    @media (hover: hover) {
-      .nav-item:hover::before {
-        opacity: var(--md-sys-state-hover-state-layer-opacity);
-      }
-    }
-
-    .nav-item:focus-visible {
-      outline-offset: -3px;
-    }
-
-    .nav-item:focus-visible::before {
-      opacity: var(--md-sys-state-focus-state-layer-opacity);
-    }
-
-    .nav-item:active::before {
-      opacity: var(--md-sys-state-pressed-state-layer-opacity);
-    }
-
-    .nav-item.active {
-      color: var(--md-sys-color-primary);
-    }
-
-    /* aktivní indikátor záložky: 3 dp, zaoblený nahoře */
-    .nav-item.active::after {
-      content: '';
-      position: absolute;
-      left: var(--space-4);
-      right: var(--space-4);
-      bottom: 0;
-      height: 3px;
-      border-radius: 3px 3px 0 0;
-      background: var(--md-sys-color-primary);
-    }
-
-    .indicator {
-      display: none;
-    }
-  }
-
-  /* ---------- < 600 px: navigation bar dole ---------- */
   @media (max-width: 599.98px) {
     .inner {
       gap: var(--space-2);
@@ -235,94 +121,6 @@ const section = parts[0] ?? 'home';
     .brand {
       font-size: var(--md-sys-typescale-title-medium-size);
       line-height: var(--md-sys-typescale-title-medium-line-height);
-    }
-
-    .nav {
-      position: fixed;
-      inset: auto 0 0 0;
-      z-index: 60;
-      background: var(--md-sys-color-surface-container);
-      /* Pevná výška bez env(safe-area-inset-bottom): web nemá viewport-fit=cover,
-         takže Chrome na Androidu (edge-to-edge) kreslí pod stránku vlastní pruh
-         a inset má být 0. Při přechodu na novou stránku ale Chrome v prvním
-         snímku na okamžik vrací nenulový inset (~16 px) → lišta vyskočila
-         o 16 px výš a v dalším snímku spadla zpět (poskakování / probliknutí
-         při každém klepnutí v navigaci). */
-    }
-
-    .nav ul {
-      height: var(--nav-bar-h);
-    }
-
-    .nav li {
-      flex: 1;
-      display: flex;
-    }
-
-    .nav-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-1);
-      padding-block: 0.375rem;
-      color: var(--md-sys-color-on-surface-variant);
-      text-decoration: none;
-      /* label-medium */
-      font-size: var(--md-sys-typescale-label-medium-size);
-      line-height: var(--md-sys-typescale-label-medium-line-height);
-      letter-spacing: var(--md-sys-typescale-label-medium-tracking);
-      font-weight: var(--md-sys-typescale-label-medium-weight);
-    }
-
-    .nav-item:focus-visible {
-      outline-offset: -3px;
-      border-radius: var(--md-sys-shape-corner-medium);
-    }
-
-    /* aktivní indikátor: pilulka 56 × 32 dp kolem ikony */
-    .indicator {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      place-items: center;
-      width: 3.5rem;
-      height: 2rem;
-      border-radius: var(--md-sys-shape-corner-full);
-      transition: background-color var(--md-sys-motion-duration-short4)
-        var(--md-sys-motion-easing-standard);
-    }
-
-    .indicator::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: inherit;
-      background: var(--md-sys-color-on-surface);
-      opacity: 0;
-      transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
-    }
-
-    /* hover jen pro skutečné ukazatele – na dotyku by po klepnutí „visel“ */
-    @media (hover: hover) {
-      .nav-item:hover .indicator::before {
-        opacity: var(--md-sys-state-hover-state-layer-opacity);
-      }
-    }
-
-    .nav-item:active .indicator::before {
-      opacity: var(--md-sys-state-pressed-state-layer-opacity);
-    }
-
-    .nav-item.active {
-      color: var(--md-sys-color-secondary);
-    }
-
-    .nav-item.active .indicator {
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
     }
   }
 

@@ -2,38 +2,35 @@
 /**
  * Přepínač jazyka CZ / EN jako M3 Switch.
  *
- * Je to obyčejný odkaz na stejnou stránku v druhém jazyce s role="switch":
- * bez JavaScriptu funguje jako odkaz, s JavaScriptem navíc reaguje na mezerník
- * (jako přepínač) a před přechodem na druhou stránku přesune úchyt.
- * aria-checked="true" = angličtina (název „Jazyk – angličtina“).
+ * S JavaScriptem přepne jazyk na místě (src/scripts/i18n.ts): bez načtení
+ * stránky a bez ztráty pozice. Bez JavaScriptu je to obyčejný odkaz na stejnou
+ * stránku v druhém jazyce. role="switch", aria-checked="true" = angličtina.
  *
  * Jazyk není zapnuto/vypnuto: obě polohy vypadají stejně neutrálně (dráha
  * surface-container-highest + outline, úchyt outline, bez primary výplně
  * a bez ikony). Jazyk ukazuje jen poloha úchytu a zvýrazněný popisek CZ/EN.
+ * Poloha se řídí html[lang] (nastaví ho inline skript v <head>), ne skriptem
+ * přepínače – při uložené angličtině tak úchyt po načtení nepřeskočí.
  */
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import { biAttrs, tt, type Bi } from '../i18n/bi';
 
 interface Props {
   lang: Lang;
-  href: string;
+  /** kam vede odkaz bez JavaScriptu: při češtině na anglickou adresu a naopak */
+  hrefs: Bi;
 }
-const { lang, href } = Astro.props;
-const t = useTranslations(lang);
-const otherLang = lang === 'cs' ? 'en' : 'cs';
-const checked = lang === 'en';
+const { lang, hrefs } = Astro.props;
+const attrs = biAttrs(lang, {
+  href: hrefs,
+  hreflang: { cs: 'en', en: 'cs' },
+  'aria-checked': { cs: 'false', en: 'true' },
+  'aria-label': tt('lang.label'),
+  title: tt('lang.switch'),
+});
 ---
 
-<a
-  class="lang-switch"
-  href={href}
-  hreflang={otherLang}
-  role="switch"
-  aria-checked={checked ? 'true' : 'false'}
-  aria-label={t('lang.label')}
-  title={t('lang.switch')}
-  data-lang-switch
->
+<a class="lang-switch" role="switch" {...attrs} data-lang-switch>
   <span class="label label--cz" aria-hidden="true">CZ</span>
   <span class="track" aria-hidden="true">
     <span class="handle"></span>
@@ -42,9 +39,9 @@ const checked = lang === 'en';
 </a>
 
 <script>
-  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((el) => {
-    const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  import { currentLang, setLang } from '../scripts/i18n';
 
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((el) => {
     // mezerník přepíná jako u nativního přepínače (Enter funguje díky odkazu)
     el.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Spacebar') {
@@ -54,14 +51,12 @@ const checked = lang === 'en';
     });
 
     el.addEventListener('click', (e) => {
-      // nové okno / záložka: nechat prohlížeči
+      // nové okno / záložka: nechat prohlížeči (odkaz na druhou jazykovou adresu)
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
         return;
       }
       e.preventDefault();
-      el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-      // úchyt se přesune (M3 motion ~ 200 ms), pak přechod na druhý jazyk
-      window.setTimeout(() => window.location.assign(el.href), reduced() ? 0 : 180);
+      setLang(currentLang() === 'en' ? 'cs' : 'en');
     });
   });
 </script>
@@ -105,8 +100,8 @@ const checked = lang === 'en';
   }
 
   /* aktivní jazyk: plná barva textu, tučně a podtržený */
-  .lang-switch[aria-checked='false'] .label--cz,
-  .lang-switch[aria-checked='true'] .label--en {
+  :global(html[lang='cs']) .label--cz,
+  :global(html[lang='en']) .label--en {
     color: var(--md-sys-color-on-surface);
     font-weight: 700;
     text-decoration: underline;
@@ -143,7 +138,7 @@ const checked = lang === 'en';
       background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
   }
 
-  .lang-switch[aria-checked='true'] .handle {
+  :global(html[lang='en']) .handle {
     --_handle-c: calc(var(--_track-w) - 1rem);
   }
 

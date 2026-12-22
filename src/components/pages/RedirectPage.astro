@@ -1,0 +1,33 @@
+---
+/**
+ * Lehká stránka na staré adrese (/projects/, /about/, /contact/ a jejich /en/
+ * verze): přesměruje na kotvu sekce na úvodní stránce, aby staré odkazy nekončily 404.
+ */
+import type { Lang } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  section: 'projekty' | 'o-mne' | 'kontakt';
+}
+const { lang, section } = Astro.props;
+const t = useTranslations(lang);
+const target = `${localizePath(lang, '/')}#${section}`;
+const canonical = new URL(localizePath(lang, '/'), Astro.site);
+const label = { projekty: t('nav.projects'), 'o-mne': t('nav.about'), kontakt: t('nav.contact') }[section];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{label} · {t('site.title')}</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p><a href={target}>{label} · {t('site.title')}</a></p>
+  </body>
+</html>

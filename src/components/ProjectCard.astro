@@ -4,48 +4,66 @@
  * Celá karta je klikatelná přes roztažený odkaz v nadpisu; hover/focus/pressed
  * dávají stavovou vrstvu a při hoveru elevaci level 1.
  */
+import T from './T.astro';
 import type { Lang } from '../i18n/ui';
-import { formatDate, localizePath, useTranslations, withBase } from '../i18n/utils';
-import { projectSlug, type Project } from '../lib/projects';
+import { formatDate, withBase } from '../i18n/utils';
+import { biAttrs, biPath, tt, type Bi } from '../i18n/bi';
+import { projectSlug, type ProjectPair } from '../lib/projects';
 
 interface Props {
-  project: Project;
+  pair: ProjectPair;
   lang: Lang;
-  headingLevel?: 'h2' | 'h3';
 }
 
-const { project, lang, headingLevel: Heading = 'h3' } = Astro.props;
-const t = useTranslations(lang);
-const { title, description, thumbnail, thumbnailSmall, thumbnailAlt, types, disciplines, date, model } =
-  project.data;
-const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
+const { pair, lang } = Astro.props;
+const { thumbnail, thumbnailSmall, types, disciplines, date, model } = pair.cs.data;
+const both = <K extends 'title' | 'description' | 'thumbnailAlt'>(key: K): Bi => ({
+  cs: pair.cs.data[key],
+  en: pair.en.data[key],
+});
+const href = biPath(`/projects/${projectSlug(pair.cs)}/`);
 ---
 
 <article class="project-card md-card md-card--filled" data-types={types.join(' ')}>
   <div class="thumb">
-    <img src={withBase(thumbnailSmall ?? thumbnail)} alt={thumbnailAlt} loading="lazy" decoding="async" width="800" height="500" />
+    <img
+      src={withBase(thumbnailSmall ?? thumbnail)}
+      {...biAttrs(lang, { alt: both('thumbnailAlt') })}
+      loading="lazy"
+      decoding="async"
+      width="800"
+      height="500"
+    />
     {model && <span class="badge">3D</span>}
   </div>
   <div class="body">
     <div class="labels">
-      <ul class="types" aria-label={t('project.type')}>
-        {types.map((type) => <li class="md-chip md-chip--small md-chip--accent">{t(`type.${type}`)}</li>)}
+      <ul class="types" {...biAttrs(lang, { 'aria-label': tt('project.type') })}>
+        {types.map((type) => <li class="md-chip md-chip--small md-chip--accent"><T k={`type.${type}`} /></li>)}
       </ul>
       {
         disciplines.length > 0 && (
-          <ul class="types" aria-label={t('project.disciplines')}>
+          <ul class="types" {...biAttrs(lang, { 'aria-label': tt('project.disciplines') })}>
             {disciplines.map((d) => (
-              <li class="md-chip md-chip--small">{t(`discipline.${d}`)}</li>
+              <li class="md-chip md-chip--small"><T k={`discipline.${d}`} /></li>
             ))}
           </ul>
         )
       }
     </div>
-    <Heading class="title">
-      <a href={href}>{title}</a>
-    </Heading>
-    <p class="desc">{description}</p>
-    {date && <p class="date"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>}
+    <h3 class="title">
+      <a {...biAttrs(lang, { href })}><T v={both('title')} /></a>
+    </h3>
+    <p class="desc"><T v={both('description')} /></p>
+    {
+      date && (
+        <p class="date">
+          <time datetime={date.toISOString().slice(0, 10)}>
+            <T v={{ cs: formatDate(date, 'cs'), en: formatDate(date, 'en') }} />
+          </time>
+        </p>
+      )
+    }
   </div>
 </article>
 

@@ -24,15 +24,16 @@
   --container-narrow: 46rem;
   --gutter: clamp(1rem, 4vw, 1.5rem); /* okraje: 16 dp kompaktní, 24 dp větší okna */
   --top-app-bar-h: 4rem; /* 64 dp */
-  --nav-bar-h: 0rem; /* výška spodní navigace – nenulová jen na mobilu */
+  /* šířka boční osy (SectionRail.astro): úzká kolejnice, na desktopu s popisky */
+  --rail-w: 3rem;
 
   /* stavová vrstva: barva + průhlednost se nastavuje na prvku */
   --md-focus-ring: 3px solid var(--md-sys-color-secondary);
 }
 
-@media (max-width: 599.98px) {
+@media (min-width: 840px) {
   :root {
-    --nav-bar-h: 4rem; /* navigation bar 64 dp */
+    --rail-w: 8.5rem;
   }
 }
 
@@ -50,8 +51,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* kotvy sekcí (#projekty…) i fokus z klávesnice skončí pod horní lištou */
   scroll-padding-top: calc(var(--top-app-bar-h) + var(--space-4));
-  scroll-padding-bottom: var(--nav-bar-h);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -171,6 +172,22 @@ h3 {
   font-weight: var(--md-sys-typescale-title-large-weight);
 }
 
+/* nadpis sekce úvodní stránky (h2) vypadá jako dřívější nadpis stránky (h1) */
+.section-title {
+  font-size: var(--md-sys-typescale-headline-large-size);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+  font-weight: var(--md-sys-typescale-headline-large-weight);
+}
+
+@media (min-width: 840px) {
+  .section-title {
+    font-size: var(--md-sys-typescale-display-small-size);
+    line-height: var(--md-sys-typescale-display-small-line-height);
+    letter-spacing: var(--md-sys-typescale-display-small-tracking);
+  }
+}
+
 a {
   color: var(--md-sys-color-primary);
   text-underline-offset: 0.2em;
@@ -192,6 +209,27 @@ a {
 ::selection {
   background: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
+}
+
+/* ---------- dva jazyky na stránce (src/i18n/bi.ts) ----------
+   Neaktivní jazyk je skrytý podle html[lang], který inline skript v <head>
+   nastaví ještě před vykreslením – nic neproblikne ani neposkočí. */
+html[lang='cs'] [data-l='en'],
+html[lang='en'] [data-l='cs'] {
+  display: none !important;
+}
+
+/* ---------- místo pro boční osu ----------
+   Obsah má vpravo rezervu, aby ho pevná osa nepřekrývala. Na širokém okně se
+   osa vejde do okraje vedle kontejneru a rezerva je 0; na užším roste až na
+   šířku osy (minus okraj). Čistě v CSS → žádný posun při načtení. */
+main,
+.site-footer {
+  padding-right: clamp(
+    0px,
+    calc(var(--container) + 2 * (var(--rail-w) + var(--space-5)) - 100vw),
+    calc(var(--rail-w) + var(--space-2) - var(--gutter))
+  );
 }
 
 /* ---------- utility ---------- */

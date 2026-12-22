@@ -1,0 +1,94 @@
+---
+/** Sekce Kontakt na úvodní stránce. */
+import T from '../T.astro';
+import type { Lang } from '../../i18n/ui';
+import { site } from '../../site.config';
+import { getSocials, socialHandle } from '../../lib/socials';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+// GitHub ze site.config + sítě z Pages CMS (src/content/site/contact.yml)
+const profiles = [
+  { label: 'GitHub', url: site.github, handle: socialHandle(site.github), icon: 'github' as const },
+  ...(await getSocials()),
+];
+---
+
+<section id="kontakt" class="section" aria-labelledby="kontakt-title">
+  <div class="container--narrow">
+    <h2 id="kontakt-title" class="section-title"><T k="contact.title" /></h2>
+    <p class="lead"><T k="contact.intro" /></p>
+
+    <!-- M3 list v elevated kartě: ikona vlevo, popisek (overline) + odkaz -->
+    <ul class="md-list md-card md-card--elevated contacts" role="list">
+      <li class="md-list-item">
+        <Icon name="mail" class="md-list-item__leading" />
+        <div class="md-list-item__content">
+          <span class="md-list-item__overline"><T k="contact.email" /></span>
+          {
+            site.email ? (
+              <a class="md-list-item__headline value" href={`mailto:${site.email}`}>{site.email}</a>
+            ) : (
+              <span class="md-list-item__headline muted"><T k="contact.emailPlaceholder" /></span>
+            )
+          }
+        </div>
+      </li>
+      {
+        profiles.map((p) => (
+          <li class="md-list-item">
+            <Icon name={p.icon} class="md-list-item__leading" />
+            <div class="md-list-item__content">
+              <span class="md-list-item__overline">{p.label}</span>
+              <a class="md-list-item__headline value" href={p.url} rel="me noopener" target="_blank">
+                {p.handle}
+                <span class="visually-hidden"> <T k="contact.newTab" /></span>
+              </a>
+            </div>
+            <Icon name="openInNew" class="md-list-item__trailing" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* title-large, on-surface-variant */
+  .lead {
+    margin-top: var(--space-4);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  }
+
+  .contacts {
+    margin-top: var(--space-6);
+  }
+
+  .contacts .md-list-item {
+    align-items: center;
+    padding-block: var(--space-4);
+  }
+
+  /* koncová ikona „otevře se v nové kartě“ (dekorativní, text je v odkazu) */
+  .contacts :global(.md-list-item__trailing) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .value {
+    color: var(--md-sys-color-primary);
+    font-weight: 500;
+    word-break: break-word;
+    /* dotyková plocha aspoň 48 dp */
+    display: inline-block;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+</style>

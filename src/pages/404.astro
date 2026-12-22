@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { localizePath, useTranslations } from '../i18n/utils';
+import { tt } from '../i18n/bi';
 
 // GitHub Pages servíruje jeden 404.html pro celý web – texty v obou jazycích
 const cs = useTranslations('cs');
@@ -8,9 +9,10 @@ const en = useTranslations('en');
 ---
 
 <BaseLayout
-  title={cs('notFound.title')}
+  title={tt('notFound.title')}
   noindex
-  alternates={{ cs: localizePath('cs', '/'), en: localizePath('en', '/') }}
+  rail="plain"
+  urls={{ cs: localizePath('cs', '/'), en: localizePath('en', '/') }}
 >
   <section class="section">
     <div class="container--narrow nf">

@@ -1,10 +1,16 @@
 ---
+/**
+ * Detail projektu na vlastní stránce (/projects/<slug>/, /en/projects/<slug>/).
+ * Nese obě jazykové verze (texty v blocích data-l), média (3D model / obrázek)
+ * jen jednou. Přepínač jazyka přepne na místě, boční osa vede zpět na úvodní stránku.
+ */
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelViewer from '../ModelViewer.astro';
 import Icon from '../Icon.astro';
-import { languages, type Lang } from '../../i18n/ui';
+import type { Lang } from '../../i18n/ui';
 import { formatDate, localizePath, useTranslations, withBase } from '../../i18n/utils';
+import { LANGS, biAttrs, tt, type Bi } from '../../i18n/bi';
 import { isVerticalVideo, projectSlug, toEmbedUrl, type Project } from '../../lib/projects';
 
 interface Props {
@@ -12,82 +18,106 @@ interface Props {
   lang: Lang;
 }
 const { project, lang } = Astro.props;
-const t = useTranslations(lang);
 const slug = projectSlug(project);
-const { Content } = await render(project);
-const d = project.data;
-const hasBody = Boolean(project.body?.trim());
-const videos = d.videos.flatMap((v) => {
-  const src = toEmbedUrl(v.url);
-  return src ? [{ src, label: v.label, vertical: isVerticalVideo(v.url, v.vertical) }] : [];
-});
 
-// přepínač jazyka: když druhá verze chybí, vede na seznam projektů
-const alternates: Partial<Record<Lang, string>> = {};
-for (const l of Object.keys(languages) as Lang[]) {
-  if (l === lang) continue;
-  const other = await getEntry('projects', `${l}/${slug}`);
-  alternates[l] =
-    other && !other.data.draft
-      ? localizePath(l, `/projects/${slug}/`)
-      : localizePath(l, '/projects/');
+// obě verze; když druhá chybí (nebo je koncept), použije se tato
+const entries = {} as Record<Lang, Project>;
+const urls = {} as Record<Lang, string>;
+for (const l of LANGS) {
+  const other = l === lang ? project : await getEntry('projects', `${l}/${slug}`);
+  const ok = other && !other.data.draft;
+  entries[l] = ok ? other : project;
+  urls[l] = ok ? localizePath(l, `/projects/${slug}/`) : `${localizePath(l, '/')}#projekty`;
 }
+
+const versions = await Promise.all(
+  LANGS.map(async (l) => {
+    const entry = entries[l];
+    const { Content } = await render(entry);
+    const d = entry.data;
+    const videos = d.videos.flatMap((v) => {
+      const src = toEmbedUrl(v.url);
+      return src ? [{ src, label: v.label, vertical: isVerticalVideo(v.url, v.vertical) }] : [];
+    });
+    return { l, t: useTranslations(l), Content, d, videos, hasBody: Boolean(entry.body?.trim()) };
+  }),
+);
+
+const both = <K extends 'title' | 'description' | 'thumbnailAlt' | 'modelAlt'>(key: K): Bi => ({
+  cs: entries.cs.data[key] ?? '',
+  en: entries.en.data[key] ?? '',
+});
+const shared = project.data;
+const title = both('title');
+const modelAlt = both('modelAlt');
+const modelLabel = tt('project.modelLabel');
 ---
 
-<BaseLayout title={d.title} description={d.description} alternates={alternates} image={d.thumbnail}>
+<BaseLayout title={title} description={both('description')} urls={urls} image={shared.thumbnail} rail="detail">
   <article class="section">
     <div class="container">
-      <p class="back">
-        <a class="md-button md-button--text" href={localizePath(lang, '/projects/')}>
-          <Icon name="arrowBack" />
-          {t('project.back')}
-        </a>
-      </p>
-
-      <header class="head">
-        <div class="labels">
-          <ul class="types" aria-label={t('project.type')}>
-            {d.types.map((type) => <li class="md-chip md-chip--accent">{t(`type.${type}`)}</li>)}
-          </ul>
-          {
-            d.disciplines.length > 0 && (
-              <ul class="types" aria-label={t('project.disciplines')}>
-                {d.disciplines.map((x) => (
-                  <li class="md-chip">{t(`discipline.${x}`)}</li>
-                ))}
-              </ul>
-            )
-          }
-        </div>
-        <h1>{d.title}</h1>
-        <p class="lead">{d.description}</p>
-        {
-          d.date && (
-            <p class="date">
-              <span class="visually-hidden">{t('project.date')}: </span>
-              <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>
+      {
+        versions.map(({ l, t, d }) => (
+          <div data-l={l}>
+            <p class="back">
+              <a class="md-button md-button--text" href={`${localizePath(l, '/')}#projekty`}>
+                <Icon name="arrowBack" />
+                {t('project.back')}
+              </a>
             </p>
-          )
-        }
-      </header>
+
+            <header class="head">
+              <div class="labels">
+                <ul class="types" aria-label={t('project.type')}>
+                  {d.types.map((type) => (
+                    <li class="md-chip md-chip--accent">{t(`type.${type}`)}</li>
+                  ))}
+                </ul>
+                {d.disciplines.length > 0 && (
+                  <ul class="types" aria-label={t('project.disciplines')}>
+                    {d.disciplines.map((x) => (
+                      <li class="md-chip">{t(`discipline.${x}`)}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <h1>{d.title}</h1>
+              <p class="lead">{d.description}</p>
+              {d.date && (
+                <p class="date">
+                  <span class="visually-hidden">{t('project.date')}: </span>
+                  <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, l)}</time>
+                </p>
+              )}
+            </header>
+          </div>
+        ))
+      }
 
       <div class="media">
         {
-          d.model ? (
+          shared.model ? (
             <section aria-labelledby="model-title">
-              <h2 id="model-title" class="visually-hidden">{t('project.model')}</h2>
+              <h2 id="model-title" class="visually-hidden">
+                <span data-l="cs">{versions[0].t('project.model')}</span>
+                <span data-l="en">{versions[1].t('project.model')}</span>
+              </h2>
               <ModelViewer
-                src={withBase(d.model)}
-                poster={withBase(d.thumbnail)}
-                alt={d.modelAlt || `${t('project.modelLabel')}: ${d.title}`}
-                hint={t('project.modelHint')}
+                lang={lang}
+                src={withBase(shared.model)}
+                poster={withBase(shared.thumbnail)}
+                alt={{
+                  cs: modelAlt.cs || `${modelLabel.cs}: ${title.cs}`,
+                  en: modelAlt.en || `${modelLabel.en}: ${title.en}`,
+                }}
+                hint={tt('project.modelHint')}
               />
             </section>
           ) : (
             <img
               class="cover"
-              src={withBase(d.thumbnail)}
-              alt={d.thumbnailAlt}
+              src={withBase(shared.thumbnail)}
+              {...biAttrs(lang, { alt: both('thumbnailAlt') })}
               width="1600"
               height="1000"
             />
@@ -95,106 +125,102 @@ for (const l of Object.keys(languages) as Lang[]) {
         }
       </div>
 
-      <div class="layout">
-        <div class="main">
-          {
-            hasBody && (
-              <section aria-labelledby="about-title">
-                <h2 id="about-title">{t('project.about')}</h2>
-                <div class="prose">
-                  <Content />
-                </div>
-              </section>
-            )
-          }
+      {
+        versions.map(({ l, t, Content, d, videos, hasBody }) => (
+          <div class="layout" data-l={l}>
+            <div class="main">
+              {hasBody && (
+                <section aria-labelledby={`about-title-${l}`}>
+                  <h2 id={`about-title-${l}`}>{t('project.about')}</h2>
+                  <div class="prose">
+                    <Content />
+                  </div>
+                </section>
+              )}
 
-          {
-            videos.length > 0 && (
-              <section aria-labelledby="video-title">
-                <h2 id="video-title">{t(videos.length > 1 ? 'project.videos' : 'project.video')}</h2>
-                <div class="videos">
-                  {videos.map((v) => (
-                    <figure class:list={['video', { 'video--vertical': v.vertical }]}>
-                      <div class="frame">
-                        <iframe
-                          src={v.src}
-                          title={`${t('project.videoTitle')}: ${d.title}${v.label ? ` – ${v.label}` : ''}`}
-                          loading="lazy"
-                          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                          referrerpolicy="strict-origin-when-cross-origin"
-                          allowfullscreen
-                        />
-                      </div>
-                      {v.label && <figcaption>{v.label}</figcaption>}
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            )
-          }
+              {videos.length > 0 && (
+                <section aria-labelledby={`video-title-${l}`}>
+                  <h2 id={`video-title-${l}`}>{t(videos.length > 1 ? 'project.videos' : 'project.video')}</h2>
+                  <div class="videos">
+                    {videos.map((v) => (
+                      <figure class:list={['video', { 'video--vertical': v.vertical }]}>
+                        <div class="frame">
+                          <iframe
+                            src={v.src}
+                            title={`${t('project.videoTitle')}: ${d.title}${v.label ? ` – ${v.label}` : ''}`}
+                            loading="lazy"
+                            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                          />
+                        </div>
+                        {v.label && <figcaption>{v.label}</figcaption>}
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
 
-          {
-            d.gallery.length > 0 && (
-              <section aria-labelledby="gallery-title">
-                <h2 id="gallery-title">{t('project.gallery')}</h2>
-                <ul class="gallery" role="list">
-                  {d.gallery.map((img) => (
-                    <li>
-                      <a class="shot" href={withBase(img.src)}>
-                        <img
-                          src={withBase(img.thumb ?? img.src)}
-                          alt={img.alt}
-                          loading="lazy"
-                          decoding="async"
-                          width="1200"
-                          height="750"
-                        />
-                      </a>
-                    </li>
+              {d.gallery.length > 0 && (
+                <section aria-labelledby={`gallery-title-${l}`}>
+                  <h2 id={`gallery-title-${l}`}>{t('project.gallery')}</h2>
+                  <ul class="gallery" role="list">
+                    {d.gallery.map((img) => (
+                      <li>
+                        <a class="shot" href={withBase(img.src)}>
+                          <img
+                            src={withBase(img.thumb ?? img.src)}
+                            alt={img.alt}
+                            loading="lazy"
+                            decoding="async"
+                            width="1200"
+                            height="750"
+                          />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+
+            <aside class="side">
+              {d.tools.length > 0 && (
+                <section class="md-card md-card--outlined panel" aria-labelledby={`tools-title-${l}`}>
+                  <h2 id={`tools-title-${l}`}>{t('project.tools')}</h2>
+                  <ul class="chips" role="list">
+                    {d.tools.map((tool) => (
+                      <li class="md-chip">{tool}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {d.links.length > 0 && (
+                <section class="md-card md-card--outlined panel" aria-labelledby={`links-title-${l}`}>
+                  <h2 id={`links-title-${l}`}>{t('project.links')}</h2>
+                  <ul class="links" role="list">
+                    {d.links.map((link) => (
+                      <li>
+                        <a class="md-button md-button--text link" href={link.url} rel="noopener">
+                          {link.label}
+                          <Icon name="openInNew" class="trailing" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {d.tags.length > 0 && (
+                <ul class="chips" role="list" aria-label={t('project.tags')}>
+                  {d.tags.map((tag) => (
+                    <li class="md-chip md-chip--small">#{tag}</li>
                   ))}
                 </ul>
-              </section>
-            )
-          }
-        </div>
-
-        <aside class="side">
-          {
-            d.tools.length > 0 && (
-              <section class="md-card md-card--outlined panel" aria-labelledby="tools-title">
-                <h2 id="tools-title">{t('project.tools')}</h2>
-                <ul class="chips" role="list">
-                  {d.tools.map((tool) => <li class="md-chip">{tool}</li>)}
-                </ul>
-              </section>
-            )
-          }
-          {
-            d.links.length > 0 && (
-              <section class="md-card md-card--outlined panel" aria-labelledby="links-title">
-                <h2 id="links-title">{t('project.links')}</h2>
-                <ul class="links" role="list">
-                  {d.links.map((link) => (
-                    <li>
-                      <a class="md-button md-button--text link" href={link.url} rel="noopener">
-                        {link.label}
-                        <Icon name="openInNew" class="trailing" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          }
-          {
-            d.tags.length > 0 && (
-              <ul class="chips" role="list" aria-label={t('project.tags')}>
-                {d.tags.map((tag) => <li class="md-chip md-chip--small">#{tag}</li>)}
-              </ul>
-            )
-          }
-        </aside>
-      </div>
+              )}
+            </aside>
+          </div>
+        ))
+      }
     </div>
   </article>
 </BaseLayout>
