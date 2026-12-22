@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGrid from '../ProjectGrid.astro';
+import { projectTypes, type Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { getProjects } from '../../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+const usedTypes = projectTypes.filter((type) => projects.some((p) => p.data.types.includes(type)));
+---
+
+<BaseLayout title={t('projects.title')} description={t('projects.intro')}>
+  <section class="section">
+    <div class="container">
+      <header class="page-head">
+        <h1>{t('projects.title')}</h1>
+        <p class="muted">{t('projects.intro')}</p>
+      </header>
+
+      <div class="filters" data-filters hidden>
+        <p class="visually-hidden" id="filter-label">{t('projects.filter.label')}</p>
+        <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+          <button type="button" class="btn" data-filter="all" aria-pressed="true">
+            {t('projects.filter.all')}
+          </button>
+          {
+            projectTypes.map((type) => (
+              <button
+                type="button"
+                class="btn"
+                data-filter={type}
+                aria-pressed="false"
+                disabled={!usedTypes.includes(type)}
+              >
+                {t(`type.${type}`)}
+              </button>
+            ))
+          }
+        </div>
+        <p class="muted count" aria-live="polite">
+          {t('projects.count')} <span data-count>{projects.length}</span>
+        </p>
+      </div>
+
+      <div data-project-list>
+        <ProjectGrid projects={projects} lang={lang} headingLevel="h2" />
+      </div>
+      <p class="muted empty" data-empty hidden>{t('projects.empty')}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+  const list = document.querySelector<HTMLElement>('[data-project-list]');
+  if (root && list) {
+    root.hidden = false; // filtr se ukáže jen s JavaScriptem
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...list.querySelectorAll<HTMLElement>('li[data-types]')];
+    const count = root.querySelector('[data-count]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+
+    const apply = (filter: string, updateUrl = true) => {
+      let shown = 0;
+      for (const item of items) {
+        const match = filter === 'all' || item.dataset.types!.split(' ').includes(filter);
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+      if (count) count.textContent = String(shown);
+      if (empty) empty.hidden = shown > 0;
+      if (updateUrl) {
+        const url = new URL(location.href);
+        if (filter === 'all') url.searchParams.delete('type');
+        else url.searchParams.set('type', filter);
+        history.replaceState(null, '', url);
+      }
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+
+    const initial = new URL(location.href).searchParams.get('type');
+    if (initial && buttons.some((b) => b.dataset.filter === initial && !b.disabled)) {
+      apply(initial, false);
+    }
+  }
+</script>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    max-width: var(--container-narrow);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter-buttons .btn[aria-pressed='true'] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .filter-buttons .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .count {
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+  }
+
+  .empty {
+    padding-block: var(--space-7);
+    text-align: center;
+  }
+</style>

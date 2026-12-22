@@ -1,0 +1,91 @@
+---
+/**
+ * Prohlížeč 3D modelu (.glb/.gltf) přes <model-viewer> od Googlu.
+ * Knihovna se stáhne až když je prohlížeč blízko viewportu.
+ */
+interface Props {
+  src: string;
+  poster?: string;
+  alt: string;
+  hint?: string;
+}
+const { src, poster, alt, hint } = Astro.props;
+---
+
+<figure class="model">
+  <model-viewer
+    src={src}
+    poster={poster}
+    alt={alt}
+    loading="lazy"
+    reveal="auto"
+    camera-controls
+    touch-action="pan-y"
+    interaction-prompt="none"
+    shadow-intensity="0.8"
+    exposure="1.05"
+    environment-image="neutral"
+    data-model-viewer
+    style={poster ? `--poster-url: url('${poster}')` : undefined}
+  >
+  </model-viewer>
+  {hint && <figcaption class="muted">{hint}</figcaption>}
+</figure>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-model-viewer]');
+  if (els.length) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        import('@google/model-viewer');
+      },
+      { rootMargin: '300px' },
+    );
+    els.forEach((el) => {
+      if (!reduced) {
+        el.setAttribute('auto-rotate', '');
+        el.setAttribute('auto-rotate-delay', '1500');
+        el.setAttribute('rotation-per-second', '18deg');
+      }
+      io.observe(el);
+    });
+  }
+</script>
+
+<style>
+  .model {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  model-viewer {
+    display: block;
+    width: 100%;
+    height: auto; /* přebije výchozích 150 px z web componenty */
+    aspect-ratio: 4 / 3;
+    max-height: 70vh;
+    background-color: var(--color-surface);
+    background-image: radial-gradient(
+      circle at 50% 40%,
+      rgba(var(--color-accent-rgb), 0.12),
+      transparent 65%
+    );
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    --poster-color: transparent;
+    --progress-bar-color: var(--color-accent);
+  }
+
+  /* než se web component načte, ukaž náhled */
+  model-viewer:not(:defined) {
+    background: var(--poster-url, none) center / cover no-repeat, var(--color-surface);
+  }
+
+  figcaption {
+    font-size: var(--text-sm);
+  }
+</style>

@@ -1,3 +1,138 @@
 ﻿# portfolio
 
-Osobní portfolio.
+Osobní portfolio **micin360** – statický web postavený na [Astro](https://astro.build),
+s 3D prvky (three.js, `<model-viewer>`), dvěma jazyky (čeština / angličtina)
+a editací obsahu přes [Pages CMS](https://pagescms.org).
+
+Adresa po nasazení: **https://micin360.github.io/portfolio/** (anglicky `/portfolio/en/`).
+
+## Rychlý start
+
+Potřebujete [Node.js](https://nodejs.org) 22.23 nebo novější (doporučeno 24 LTS).
+
+```sh
+npm install        # jednorázově nainstaluje závislosti
+npm run dev        # vývojový server → http://localhost:4321/portfolio/
+npm run build      # sestaví web do složky dist/
+npm run preview    # spustí sestavený web → http://localhost:4321/portfolio/
+```
+
+> Web běží pod cestou `/portfolio/` (stejně jako na GitHub Pages), takže
+> `http://localhost:4321/` samo o sobě vrátí 404 – otevřete `/portfolio/`.
+
+## Struktura
+
+```
+.pages.yml                     konfigurace Pages CMS
+astro.config.mjs               base `/portfolio`, i18n (cs výchozí, en)
+public/
+  images/                      obrázky (náhledy, galerie, fotka)
+  models/                      3D modely .glb (+ LICENSE.md s licencemi)
+scripts/generate-sample-model.mjs   generátor ukázkového .glb (CC0)
+src/
+  content/
+    projects/cs/<slug>.md      projekty česky
+    projects/en/<slug>.md      projekty anglicky (STEJNÝ slug!)
+    about/cs.md, about/en.md   stránka „O mně“
+  content.config.ts            schéma obsahu (povinná a volitelná pole)
+  i18n/ui.ts                   slovník textů rozhraní (cs + en)
+  i18n/utils.ts                pomocné funkce pro odkazy a jazyky
+  site.config.ts               přezdívka, e-mail, GitHub, sítě
+  styles/global.css            barvy, rozměry a písmo (CSS proměnné)
+  components/HeroScene.astro   3D scéna na úvodu (logika v scripts/hero-scene.ts)
+  components/ModelViewer.astro prohlížeč 3D modelu na detailu projektu
+  components/pages/            obsah stránek (sdílený pro oba jazyky)
+  pages/                       routy: / a /en/…
+```
+
+Barvy, mezery a písmo se mění na jednom místě – na začátku `src/styles/global.css`.
+Texty rozhraní (menu, tlačítka…) jsou v `src/i18n/ui.ts`.
+Kontakty (e-mail, GitHub, sítě) v `src/site.config.ts` – e-mail je zatím `null`, web místo něj
+ukazuje zástupný text.
+
+## Přidání projektu ručně (Markdown)
+
+1. Vymyslete **slug** – krátký název souboru malými písmeny bez diakritiky, např. `muj-projekt`.
+   Slug je zároveň adresa: `/portfolio/projects/muj-projekt/`.
+2. Vytvořte `src/content/projects/cs/muj-projekt.md` a `src/content/projects/en/muj-projekt.md`
+   (**stejný název souboru v obou složkách** – podle něj přepínač jazyka najde druhou verzi).
+3. Obrázky dejte do `public/images/…`, model do `public/models/…`.
+4. Vyplňte frontmatter:
+
+```md
+---
+title: Můj projekt
+description: Jedna až dvě věty na kartu projektu.
+date: 2026-12-01
+types: [3d, tools]            # 3d | tools | games | music (alespoň jeden)
+tools: [Blender, Rust]        # použité nástroje (volitelné)
+tags: []                      # volitelné
+thumbnail: /images/projects/muj-projekt.png
+thumbnailAlt: Popis náhledu pro čtečky obrazovky
+gallery:                      # volitelné
+  - src: /images/projects/muj-projekt-1.png
+    alt: Popis obrázku
+model: /models/muj-projekt.glb        # volitelné – zobrazí 3D prohlížeč
+modelAlt: Popis modelu
+video: https://www.youtube.com/watch?v=XXXXXXXXXXX   # volitelné – YouTube nebo Vimeo
+links:                        # volitelné
+  - label: GitHub
+    url: https://github.com/…
+featured: true                # zobrazit mezi 3 vybranými na úvodu
+draft: false                  # true = projekt se nezveřejní
+---
+
+Tady je delší popis projektu v Markdownu.
+```
+
+Cesty k souborům pište **od kořene `public/` bez `/portfolio`** (např. `/images/x.png`) –
+prefix se doplní automaticky. Pokud něco chybí nebo má špatný formát, `npm run build`
+skončí srozumitelnou chybou.
+
+## Přidání projektu přes Pages CMS
+
+1. Otevřete **https://app.pagescms.org**, přihlaste se přes GitHub a povolte přístup
+   k repozitáři `micin360/portfolio`.
+2. Vlevo uvidíte sekce **Projekty (čeština)**, **Projekty (angličtina)**, **O mně**
+   a knihovny médií **Obrázky** a **3D modely**.
+3. V **Projekty (čeština)** klikněte na *Add an entry*, vyplňte formulář. Pole pro název
+   souboru nastavte na slug (např. `muj-projekt.md`).
+4. Totéž v **Projekty (angličtina)** – **se stejným názvem souboru**.
+5. Obrázky a `.glb` modely nahrajete přímo z formuláře (uloží se do `public/images`,
+   resp. `public/models`).
+6. Uložení = commit do repozitáře. Po commitu do `main` se web sám znovu nasadí (asi 1–2 minuty).
+
+> Pages CMS ve výchozím nastavení ukládá rovnou do větve `main`. Pokud chcete změny
+> nejdřív kontrolovat, v aplikaci si můžete vybrat jinou větev.
+
+## Přidání 3D modelu
+
+1. V Blenderu: **File → Export → glTF 2.0**, formát **glTF Binary (.glb)**.
+   - Zapněte *Apply Modifiers*, u textur ideálně *Compression* (Draco) nebo zmenšete textury
+     na 1024–2048 px.
+   - Zkontrolujte měřítko a že model stojí na počátku souřadnic.
+2. **Doporučená velikost: do ~10 MB** (ideálně 1–5 MB) – model se stahuje návštěvníkovi.
+   Pages CMS má v konfiguraci limit nahrání 50 MB.
+3. Limity GitHubu: **max. 100 MB na soubor** (nad 50 MB varování), publikovaný web
+   na GitHub Pages **max. 1 GB**. Velké modely proto zmenšujte.
+4. Soubor dejte do `public/models/` (nebo nahrajte přes Pages CMS) a v projektu vyplňte
+   `model: /models/nazev.glb`. Náhled (`thumbnail`) slouží zároveň jako poster, než se model načte.
+5. Licenci cizích modelů zapište do `public/models/LICENSE.md`.
+
+Ukázkový model `public/models/sample-crystal.glb` je vygenerovaný skriptem
+`scripts/generate-sample-model.mjs` a je volné dílo (CC0 1.0).
+
+## 3D scéna na úvodní stránce
+
+Scéna je samostatný modul `src/scripts/hero-scene.ts` (funkce `mount()` vracející
+`start/stop/dispose`). Obal `src/components/HeroScene.astro` ji načte líně až u viewportu,
+pozastaví ji mimo obrazovku a na skryté záložce, při `prefers-reduced-motion` vykreslí jen
+statický snímek a bez WebGL nechá statický SVG obrázek. Pro jinou scénu stačí přepsat `mount()`.
+
+## Nasazení na GitHub Pages (jednorázové nastavení)
+
+1. Repozitář → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Hotovo – workflow `.github/workflows/deploy.yml` sestaví a nasadí web po každém pushi do `main`
+   (nebo ručně v záložce **Actions → Deploy to GitHub Pages → Run workflow**).
+
+Workflow `.github/workflows/ci.yml` jen ověřuje, že se web u pull requestu sestaví.

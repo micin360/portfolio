@@ -1,0 +1,198 @@
+# Konfigurace Pages CMS (https://pagescms.org/docs/configuration/)
+# Přihlaste se na https://app.pagescms.org přes GitHub a vyberte repozitář micin360/portfolio.
+
+media:
+  - name: images
+    label: Obrázky
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: models
+    label: 3D modely
+    input: public/models
+    output: /models
+    extensions: [glb, gltf]
+    rename: safe
+    maxsize: 50MB
+
+content:
+  # ---------------------------------------------------------------------
+  # Projekty – česká a anglická verze jsou samostatné soubory se STEJNÝM
+  # názvem souboru (slugem), např. projects/cs/ezdraft.md a projects/en/ezdraft.md
+  # ---------------------------------------------------------------------
+  - name: projects-cs
+    label: Projekty (čeština)
+    type: collection
+    path: src/content/projects/cs
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, featured]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields: &projectFields
+      - name: title
+        label: Název
+        type: string
+        required: true
+      - name: description
+        label: Krátký popis
+        description: Jedna až dvě věty – zobrazí se na kartě projektu.
+        type: text
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: types
+        label: Typ
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: 3d, label: 3D }
+            - { value: tools, label: Nástroje / Tools }
+            - { value: games, label: Hry / Games }
+            - { value: music, label: Hudba / Music }
+      - name: featured
+        label: Vybraný (zobrazit na úvodní stránce)
+        type: boolean
+        default: false
+      - name: draft
+        label: Koncept (nezveřejňovat)
+        type: boolean
+        default: false
+      - name: thumbnail
+        label: Náhledový obrázek
+        type: image
+        required: true
+        options:
+          media: images
+      - name: thumbnailAlt
+        label: Alt text náhledu
+        description: Krátký popis obrázku pro čtečky obrazovky.
+        type: string
+      - name: gallery
+        label: Galerie
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Obrázek
+            type: image
+            required: true
+            options:
+              media: images
+          - name: alt
+            label: Alt text
+            type: string
+      - name: model
+        label: 3D model (.glb)
+        description: Volitelné. Exportujte z Blenderu jako glTF Binary (.glb), ideálně do ~10 MB.
+        type: file
+        options:
+          media: models
+          extensions: [glb, gltf]
+      - name: modelAlt
+        label: Popis 3D modelu
+        type: string
+      - name: video
+        label: Video (odkaz na YouTube nebo Vimeo)
+        description: Volitelné, např. https://www.youtube.com/watch?v=… nebo https://vimeo.com/…
+        type: string
+        pattern:
+          regex: '^(https://.+)?$'
+          message: Zadejte celou adresu začínající https://
+      - name: tools
+        label: Použité nástroje
+        type: string
+        list: true
+      - name: tags
+        label: Štítky
+        type: string
+        list: true
+      - name: links
+        label: Odkazy
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Text odkazu
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://.+'
+              message: Zadejte celou adresu (https://…)
+      - name: body
+        label: Popis projektu
+        type: rich-text
+
+  - name: projects-en
+    label: Projekty (angličtina)
+    type: collection
+    path: src/content/projects/en
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, featured]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields: *projectFields
+
+  # ---------------------------------------------------------------------
+  # Stránka „O mně“
+  # ---------------------------------------------------------------------
+  - name: about-cs
+    label: O mně (čeština)
+    type: file
+    path: src/content/about/cs.md
+    format: yaml-frontmatter
+    fields: &aboutFields
+      - name: title
+        label: Nadpis
+        type: string
+        required: true
+      - name: lead
+        label: Úvodní věta
+        type: text
+        required: true
+      - name: photo
+        label: Fotografie
+        type: image
+        options:
+          media: images
+      - name: photoAlt
+        label: Alt text fotografie
+        type: string
+      - name: skills
+        label: Dovednosti
+        type: string
+        list: true
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: about-en
+    label: O mně (angličtina)
+    type: file
+    path: src/content/about/en.md
+    format: yaml-frontmatter
+    fields: *aboutFields
