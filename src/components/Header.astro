@@ -225,7 +225,12 @@ const section = parts[0] ?? 'home';
       inset: auto 0 0 0;
       z-index: 60;
       background: var(--md-sys-color-surface-container);
-      padding-bottom: env(safe-area-inset-bottom);
+      /* Pevná výška bez env(safe-area-inset-bottom): web nemá viewport-fit=cover,
+         takže Chrome na Androidu (edge-to-edge) kreslí pod stránku vlastní pruh
+         a inset má být 0. Při přechodu na novou stránku ale Chrome v prvním
+         snímku na okamžik vrací nenulový inset (~16 px) → lišta vyskočila
+         o 16 px výš a v dalším snímku spadla zpět (poskakování / probliknutí
+         při každém klepnutí v navigaci). */
     }
 
     .nav ul {
