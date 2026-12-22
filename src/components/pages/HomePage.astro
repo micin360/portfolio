@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroScene from '../HeroScene.astro';
 import ProjectGrid from '../ProjectGrid.astro';
+import Icon from '../Icon.astro';
 import type { Lang } from '../../i18n/ui';
 import { localizePath, useTranslations } from '../../i18n/utils';
 import { getFeaturedProjects } from '../../lib/projects';
@@ -20,10 +21,13 @@ const featured = await getFeaturedProjects(lang, 3);
       <div class="hero-text">
         <p class="eyebrow">{t('home.kicker')}</p>
         <h1 id="hero-title">{t('home.tagline')}</h1>
-        <p class="intro muted">{t('home.intro')}</p>
+        <p class="intro">{t('home.intro')}</p>
         <div class="actions">
-          <a class="btn btn--primary" href={localizePath(lang, '/projects/')}>{t('home.cta.projects')}</a>
-          <a class="btn" href={localizePath(lang, '/about/')}>{t('home.cta.about')}</a>
+          <a class="md-button md-button--filled" href={localizePath(lang, '/projects/')}>
+            {t('home.cta.projects')}
+            <Icon name="arrowForward" class="trailing" />
+          </a>
+          <a class="md-button md-button--outlined" href={localizePath(lang, '/about/')}>{t('home.cta.about')}</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -36,7 +40,10 @@ const featured = await getFeaturedProjects(lang, 3);
     <div class="container">
       <div class="section-head">
         <h2 id="featured-title">{t('home.featured')}</h2>
-        <a href={localizePath(lang, '/projects/')}>{t('home.allProjects')} →</a>
+        <a class="md-button md-button--text" href={localizePath(lang, '/projects/')}>
+          {t('home.allProjects')}
+          <Icon name="arrowForward" class="trailing" />
+        </a>
       </div>
       <ProjectGrid projects={featured} lang={lang} />
     </div>
@@ -62,14 +69,38 @@ const featured = await getFeaturedProjects(lang, 3);
     gap: var(--space-5);
   }
 
+  /* display-medium → display-large na velkých oknech */
   h1 {
-    font-size: var(--text-3xl);
     max-width: 18ch;
+    font-size: var(--md-sys-typescale-display-small-size);
+    line-height: var(--md-sys-typescale-display-small-line-height);
+    letter-spacing: var(--md-sys-typescale-display-small-tracking);
+    font-weight: var(--md-sys-typescale-display-small-weight);
   }
 
+  @media (min-width: 600px) {
+    h1 {
+      font-size: var(--md-sys-typescale-display-medium-size);
+      line-height: var(--md-sys-typescale-display-medium-line-height);
+      letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    h1 {
+      font-size: var(--md-sys-typescale-display-large-size);
+      line-height: var(--md-sys-typescale-display-large-line-height);
+      letter-spacing: var(--md-sys-typescale-display-large-tracking);
+    }
+  }
+
+  /* title-large, on-surface-variant */
   .intro {
-    font-size: var(--text-lg);
     max-width: 40ch;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
   }
 
   .actions {
@@ -90,7 +121,7 @@ const featured = await getFeaturedProjects(lang, 3);
 
     .hero-inner {
       grid-template-columns: 1.1fr 1fr;
-      min-height: calc(80vh - var(--header-h));
+      min-height: calc(80vh - var(--top-app-bar-h));
     }
 
     .hero-visual {
@@ -101,7 +132,7 @@ const featured = await getFeaturedProjects(lang, 3);
   .section-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     margin-bottom: var(--space-6);

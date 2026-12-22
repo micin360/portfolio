@@ -17,11 +17,11 @@ const en = useTranslations('en');
       <p class="code" aria-hidden="true">404</p>
       <h1>{cs('notFound.title')}</h1>
       <p class="muted">{cs('notFound.text')}</p>
-      <p><a class="btn btn--primary" href={localizePath('cs', '/')}>{cs('notFound.home')}</a></p>
+      <p><a class="md-button md-button--filled" href={localizePath('cs', '/')}>{cs('notFound.home')}</a></p>
       <div lang="en" class="en">
         <h2>{en('notFound.title')}</h2>
         <p class="muted">{en('notFound.text')}</p>
-        <p><a class="btn" href={localizePath('en', '/')}>{en('notFound.home')}</a></p>
+        <p><a class="md-button md-button--outlined" href={localizePath('en', '/')}>{en('notFound.home')}</a></p>
       </div>
     </div>
   </section>
@@ -36,11 +36,13 @@ const en = useTranslations('en');
     align-items: center;
   }
 
+  /* display-large, primary */
   .code {
-    font-family: var(--font-mono);
-    font-size: var(--text-3xl);
-    color: var(--color-accent);
-    text-shadow: 0 0 24px rgba(var(--color-accent-rgb), 0.6);
+    color: var(--md-sys-color-primary);
+    font-size: var(--md-sys-typescale-display-large-size);
+    line-height: var(--md-sys-typescale-display-large-line-height);
+    letter-spacing: var(--md-sys-typescale-display-large-tracking);
+    font-weight: 300;
   }
 
   .en {
@@ -50,6 +52,6 @@ const en = useTranslations('en');
     align-items: center;
     margin-top: var(--space-6);
     padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
   }
 </style>

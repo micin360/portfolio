@@ -1,4 +1,15 @@
 ---
+/**
+ * Navigace podle M3:
+ * - větší okna (≥ 600 px): small top app bar se značkou, primárními záložkami
+ *   (tabs) pro 4 sekce, přepínačem jazyka a přepínačem motivu
+ * - mobil (< 600 px): top app bar nahoře + navigation bar dole (4 cíle s ikonami;
+ *   M3 doporučuje navigation bar pro 3–5 hlavních cílů na kompaktních oknech)
+ * Lišta po odrolování přejde z barvy surface na surface-container (tonální elevace).
+ */
+import Icon, { type IconName } from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { languages, type Lang } from '../i18n/ui';
 import { localizePath, stripBase, useTranslations } from '../i18n/utils';
 import { site } from '../site.config';
@@ -12,11 +23,11 @@ const { lang, altUrls } = Astro.props;
 const t = useTranslations(lang);
 const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
 
-const nav = [
-  { href: localizePath(lang, '/'), label: t('nav.home'), match: 'home' },
-  { href: localizePath(lang, '/projects/'), label: t('nav.projects'), match: 'projects' },
-  { href: localizePath(lang, '/about/'), label: t('nav.about'), match: 'about' },
-  { href: localizePath(lang, '/contact/'), label: t('nav.contact'), match: 'contact' },
+const nav: { href: string; label: string; match: string; icon: IconName; iconActive: IconName }[] = [
+  { href: localizePath(lang, '/'), label: t('nav.home'), match: 'home', icon: 'homeOutline', iconActive: 'home' },
+  { href: localizePath(lang, '/projects/'), label: t('nav.projects'), match: 'projects', icon: 'grid', iconActive: 'gridFilled' },
+  { href: localizePath(lang, '/about/'), label: t('nav.about'), match: 'about', icon: 'personOutline', iconActive: 'person' },
+  { href: localizePath(lang, '/contact/'), label: t('nav.contact'), match: 'contact', icon: 'mailOutline', iconActive: 'mail' },
 ];
 
 // která sekce je aktivní
@@ -25,15 +36,15 @@ if (parts[0] === lang) parts.shift();
 const section = parts[0] ?? 'home';
 ---
 
-<header class="site-header">
+<header class="top-app-bar" data-top-app-bar>
   <div class="container inner">
     <a class="brand" href={localizePath(lang, '/')}>
       <span class="brand-mark" aria-hidden="true"></span>
-      {site.name}
+      <span class="brand-name">{site.name}</span>
     </a>
 
-    <nav aria-label={t('nav.label')}>
-      <ul>
+    <nav class="nav" aria-label={t('nav.label')}>
+      <ul role="list">
         {
           nav.map((item) => {
             const isCurrent = item.match === section;
@@ -42,10 +53,13 @@ const section = parts[0] ?? 'home';
               <li>
                 <a
                   href={item.href}
-                  class:list={{ active: isCurrent }}
+                  class:list={['nav-item', { active: isCurrent }]}
                   aria-current={isExact ? 'page' : isCurrent ? 'true' : undefined}
                 >
-                  {item.label}
+                  <span class="indicator">
+                    <Icon name={isCurrent ? item.iconActive : item.icon} />
+                  </span>
+                  <span class="nav-label">{item.label}</span>
                 </a>
               </li>
             );
@@ -54,117 +68,244 @@ const section = parts[0] ?? 'home';
       </ul>
     </nav>
 
-    <a
-      class="lang-switch"
-      href={altUrls[otherLang]}
-      hreflang={otherLang}
-      lang={otherLang}
-      aria-label={t('lang.switch')}
-      title={t('lang.switch')}
-    >
-      {t('lang.switchShort')}
-    </a>
+    <div class="actions">
+      <LangSwitch lang={lang} href={altUrls[otherLang]} />
+      <ThemeToggle lang={lang} />
+    </div>
   </div>
 </header>
 
+<script>
+  // tonální elevace lišty po odrolování (surface → surface-container)
+  const bar = document.querySelector<HTMLElement>('[data-top-app-bar]');
+  if (bar) {
+    const update = () => bar.toggleAttribute('data-scrolled', window.scrollY > 4);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>
+
 <style>
-  .site-header {
+  .top-app-bar {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(13, 15, 20, 0.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    transition: background-color var(--md-sys-motion-duration-medium2)
+      var(--md-sys-motion-easing-standard);
+  }
+
+  .top-app-bar[data-scrolled] {
+    background: var(--md-sys-color-surface-container);
   }
 
   .inner {
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    min-height: var(--header-h);
-    flex-wrap: wrap;
-    padding-block: var(--space-2);
+    min-height: var(--top-app-bar-h);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--color-text);
-    text-decoration: none;
+    gap: var(--space-3);
+    min-height: 3rem;
     margin-right: auto;
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+    /* title-large */
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .brand-mark {
     width: 0.75rem;
     height: 0.75rem;
-    border-radius: 3px;
-    background: var(--color-accent);
-    box-shadow: 0 0 14px rgba(var(--color-accent-rgb), 0.7);
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-sys-color-primary);
     transform: rotate(45deg);
   }
 
-  nav ul {
+  .nav ul {
     display: flex;
-    gap: var(--space-1);
     list-style: none;
     padding: 0;
   }
 
-  nav a {
-    display: block;
-    padding: 0.45rem 0.75rem;
-    border-radius: 999px;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    transition:
-      color var(--transition),
-      background-color var(--transition);
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
-  nav a:hover {
-    color: var(--color-text);
-    background: var(--color-surface);
-  }
-
-  nav a.active {
-    color: var(--color-accent);
-    background: rgba(var(--color-accent-rgb), 0.08);
-  }
-
-  .lang-switch {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .lang-switch:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-  }
-
-  /* mobil: navigace pod logem, vodorovně posuvná */
-  @media (max-width: 40rem) {
-    nav {
-      order: 3;
-      width: 100%;
-      overflow-x: auto;
-      margin-inline: calc(-1 * var(--space-2));
-      padding-bottom: var(--space-1);
+  /* ---------- ≥ 600 px: primární záložky (tabs) v liště ---------- */
+  @media (min-width: 600px) {
+    .nav-item {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--top-app-bar-h);
+      padding-inline: var(--space-4);
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      /* title-small */
+      font-size: var(--md-sys-typescale-title-small-size);
+      line-height: var(--md-sys-typescale-title-small-line-height);
+      letter-spacing: var(--md-sys-typescale-title-small-tracking);
+      font-weight: var(--md-sys-typescale-title-small-weight);
     }
 
-    nav a {
-      padding: 0.45rem 0.65rem;
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+    }
+
+    .nav-item:hover::before {
+      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    }
+
+    .nav-item:focus-visible {
+      outline-offset: -3px;
+    }
+
+    .nav-item:focus-visible::before {
+      opacity: var(--md-sys-state-focus-state-layer-opacity);
+    }
+
+    .nav-item:active::before {
+      opacity: var(--md-sys-state-pressed-state-layer-opacity);
+    }
+
+    .nav-item.active {
+      color: var(--md-sys-color-primary);
+    }
+
+    /* aktivní indikátor záložky: 3 dp, zaoblený nahoře */
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      left: var(--space-4);
+      right: var(--space-4);
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--md-sys-color-primary);
+    }
+
+    .indicator {
+      display: none;
+    }
+  }
+
+  /* ---------- < 600 px: navigation bar dole ---------- */
+  @media (max-width: 599.98px) {
+    .inner {
+      gap: var(--space-2);
+    }
+
+    .brand {
+      font-size: var(--md-sys-typescale-title-medium-size);
+      line-height: var(--md-sys-typescale-title-medium-line-height);
+    }
+
+    .nav {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 60;
+      background: var(--md-sys-color-surface-container);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav ul {
+      height: var(--nav-bar-h);
+    }
+
+    .nav li {
+      flex: 1;
+      display: flex;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      padding-block: 0.375rem;
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      /* label-medium */
+      font-size: var(--md-sys-typescale-label-medium-size);
+      line-height: var(--md-sys-typescale-label-medium-line-height);
+      letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+      font-weight: var(--md-sys-typescale-label-medium-weight);
+    }
+
+    .nav-item:focus-visible {
+      outline-offset: -3px;
+      border-radius: var(--md-sys-shape-corner-medium);
+    }
+
+    /* aktivní indikátor: pilulka 56 × 32 dp kolem ikony */
+    .indicator {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      width: 3.5rem;
+      height: 2rem;
+      border-radius: var(--md-sys-shape-corner-full);
+      transition: background-color var(--md-sys-motion-duration-short4)
+        var(--md-sys-motion-easing-standard);
+    }
+
+    .indicator::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--md-sys-color-on-surface);
+      opacity: 0;
+      transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+    }
+
+    .nav-item:hover .indicator::before {
+      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    }
+
+    .nav-item:active .indicator::before {
+      opacity: var(--md-sys-state-pressed-state-layer-opacity);
+    }
+
+    .nav-item.active {
+      color: var(--md-sys-color-secondary);
+    }
+
+    .nav-item.active .indicator {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+  }
+
+  @media (max-width: 359.98px) {
+    .brand-name {
+      max-width: 8.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 </style>

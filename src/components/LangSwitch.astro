@@ -1,0 +1,216 @@
+---
+/**
+ * Přepínač jazyka CZ / EN jako M3 Switch.
+ *
+ * Je to obyčejný odkaz na stejnou stránku v druhém jazyce s role="switch":
+ * bez JavaScriptu funguje jako odkaz, s JavaScriptem navíc reaguje na mezerník
+ * (jako přepínač) a před přechodem na druhou stránku přesune úchyt.
+ * Zapnuto (aria-checked="true") = angličtina.
+ */
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  href: string;
+}
+const { lang, href } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = lang === 'cs' ? 'en' : 'cs';
+const checked = lang === 'en';
+---
+
+<a
+  class="lang-switch"
+  href={href}
+  hreflang={otherLang}
+  role="switch"
+  aria-checked={checked ? 'true' : 'false'}
+  aria-label={t('lang.label')}
+  title={t('lang.switch')}
+  data-lang-switch
+>
+  <span class="label label--cz" aria-hidden="true">CZ</span>
+  <span class="track" aria-hidden="true">
+    <span class="handle">
+      <Icon name="check" class="handle-icon" />
+    </span>
+  </span>
+  <span class="label label--en" aria-hidden="true">EN</span>
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((el) => {
+    const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // mezerník přepíná jako u nativního přepínače (Enter funguje díky odkazu)
+    el.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+
+    el.addEventListener('click', (e) => {
+      // nové okno / záložka: nechat prohlížeči
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      e.preventDefault();
+      el.setAttribute('aria-checked', el.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+      // úchyt se přesune (M3 motion ~ 200 ms), pak přechod na druhý jazyk
+      window.setTimeout(() => window.location.assign(el.href), reduced() ? 0 : 180);
+    });
+  });
+</script>
+
+<style>
+  /* M3 Switch: dráha 52 × 32 dp, úchyt 16 dp (vypnuto) / 24 dp (zapnuto),
+     stisk 28 dp; stavová vrstva 40 dp kolem úchytu; dotyková plocha 48 dp */
+  .lang-switch {
+    --_track-w: 3.25rem;
+    --_track-h: 2rem;
+    --_handle: 1rem;
+    --_handle-x: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding-inline: var(--space-1);
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .lang-switch:focus-visible {
+    outline: none;
+  }
+
+  .label {
+    min-width: 1.25rem;
+    text-align: center;
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    transition: color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+
+  /* aktivní jazyk zvýrazněný */
+  .lang-switch[aria-checked='false'] .label--cz,
+  .lang-switch[aria-checked='true'] .label--en {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .track {
+    position: relative;
+    flex: none;
+    width: var(--_track-w);
+    height: var(--_track-h);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-surface-container-highest);
+    border: 2px solid var(--md-sys-color-outline);
+    transition:
+      background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+      border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+
+  .handle {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--_handle);
+    height: var(--_handle);
+    border-radius: 50%;
+    background: var(--md-sys-color-outline);
+    display: grid;
+    place-items: center;
+    /* střed úchytu: vypnuto 16 dp od levého okraje dráhy (bez rámečku 14 dp) */
+    translate: calc(var(--_handle-x) - 2px + (1rem - var(--_handle)) / 2) -50%;
+    transition:
+      translate var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized),
+      width var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+      height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+      background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+
+  /* stavová vrstva 40 dp kolem úchytu */
+  .handle::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--md-sys-color-on-surface);
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+
+  .handle :global(.handle-icon) {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    color: var(--md-sys-color-on-primary-container);
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+
+  .lang-switch:hover .handle {
+    background: var(--md-sys-color-on-surface-variant);
+  }
+
+  .lang-switch:hover .handle::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
+
+  .lang-switch:focus-visible .handle::before {
+    opacity: var(--md-sys-state-focus-state-layer-opacity);
+  }
+
+  .lang-switch:focus-visible .track {
+    outline: var(--md-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .lang-switch:active .handle {
+    --_handle: 1.75rem;
+  }
+
+  .lang-switch:active .handle::before {
+    opacity: var(--md-sys-state-pressed-state-layer-opacity);
+  }
+
+  /* zapnuto = EN */
+  .lang-switch[aria-checked='true'] .track {
+    background: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+  }
+
+  .lang-switch[aria-checked='true'] .handle {
+    --_handle: 1.5rem;
+    --_handle-x: calc(var(--_track-w) - 1.5rem); /* střed 16 dp od pravého okraje */
+    background: var(--md-sys-color-on-primary);
+  }
+
+  .lang-switch[aria-checked='true']:active .handle {
+    --_handle: 1.75rem;
+  }
+
+  .lang-switch[aria-checked='true']:hover .handle {
+    background: var(--md-sys-color-primary-container);
+  }
+
+  .lang-switch[aria-checked='true'] .handle::before {
+    background: var(--md-sys-color-primary);
+  }
+
+  .lang-switch[aria-checked='true'] :global(.handle-icon) {
+    opacity: 1;
+  }
+</style>

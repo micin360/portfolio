@@ -22,7 +22,8 @@ const cs = {
   'nav.skip': 'Přeskočit na obsah',
   'nav.menu': 'Menu',
   'lang.switch': 'Switch to English',
-  'lang.switchShort': 'EN',
+  'lang.label': 'Jazyk – angličtina (English)',
+  'theme.light': 'Světlý motiv',
 
   'home.kicker': 'Martin Luskač',
   'home.tagline': 'Designér & marketingový specialista',
@@ -45,7 +46,7 @@ const cs = {
   'type.blender': 'Blender',
   'type.tools': 'Nástroje',
 
-  'project.back': '← Zpět na projekty',
+  'project.back': 'Zpět na projekty',
   'project.model': '3D model',
   'project.modelHint': 'Táhněte pro otočení, kolečkem nebo dvěma prsty přiblížíte.',
   'project.modelLoad': 'Načíst 3D model',
@@ -101,7 +102,8 @@ const en: Record<UiKey, string> = {
   'nav.skip': 'Skip to content',
   'nav.menu': 'Menu',
   'lang.switch': 'Přepnout do češtiny',
-  'lang.switchShort': 'CZ',
+  'lang.label': 'Language – English',
+  'theme.light': 'Light theme',
 
   'home.kicker': 'Martin Luskač',
   'home.tagline': 'Designer & Marketing Specialist',
@@ -124,7 +126,7 @@ const en: Record<UiKey, string> = {
   'type.blender': 'Blender',
   'type.tools': 'Tools',
 
-  'project.back': '← Back to projects',
+  'project.back': 'Back to projects',
   'project.model': '3D model',
   'project.modelHint': 'Drag to rotate, scroll or pinch to zoom.',
   'project.modelLoad': 'Load 3D model',
