@@ -11,13 +11,13 @@ interface Props {
 
 const { project, lang, headingLevel: Heading = 'h3' } = Astro.props;
 const t = useTranslations(lang);
-const { title, description, thumbnail, thumbnailAlt, types, date, model } = project.data;
+const { title, description, thumbnail, thumbnailSmall, thumbnailAlt, types, date, model } = project.data;
 const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
 ---
 
 <article class="project-card card" data-types={types.join(' ')}>
   <div class="thumb">
-    <img src={withBase(thumbnail)} alt={thumbnailAlt} loading="lazy" decoding="async" width="800" height="500" />
+    <img src={withBase(thumbnailSmall ?? thumbnail)} alt={thumbnailAlt} loading="lazy" decoding="async" width="800" height="500" />
     {model && <span class="badge">3D</span>}
   </div>
   <div class="body">
@@ -54,10 +54,14 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
   .thumb {
     position: relative;
     aspect-ratio: 16 / 10;
+    overflow: hidden;
     background: var(--color-surface-2);
   }
 
+  /* obrázek vyplní rámeček 16:10 bez ohledu na vlastní poměr stran */
   .thumb img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;

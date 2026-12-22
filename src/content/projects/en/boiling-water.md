@@ -5,9 +5,13 @@ order: 15
 types: [blender]
 tools: ["Blender", "Liquid sim", "Shader Editor"]
 tags: []
-thumbnail: /images/projects/boiling-water.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/boiling-water-1.webp
+thumbnailSmall: /images/projects/boiling-water-1-thumb.webp
+thumbnailAlt: "Boiling water in a metal pot, close-up"
+gallery:
+  - src: /images/projects/boiling-water-2.webp
+    thumb: /images/projects/boiling-water-2-thumb.webp
+    alt: "Bubbling water surface in a metal pot by a window"
 videos: []
 links: []
 featured: false

@@ -37,8 +37,10 @@ const projects = defineCollection({
     tags: list(z.string()),
     tools: list(z.string()),
     thumbnail: z.string(),
+    /** Menší verze náhledu pro karty (volitelné, jinak se použije `thumbnail`). */
+    thumbnailSmall: optPath,
     thumbnailAlt: optText,
-    gallery: list(z.object({ src: z.string(), alt: optText })),
+    gallery: list(z.object({ src: z.string(), thumb: optPath, alt: optText })),
     model: optPath,
     modelAlt: optText,
     /** Videa z YouTube/Vimeo. YouTube Shorts se automaticky zobrazí na výšku. */

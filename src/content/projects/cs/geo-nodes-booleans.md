@@ -5,9 +5,19 @@ order: 8
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/geo-nodes-booleans.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
-gallery: []
+thumbnail: /images/projects/geo-nodes-booleans-3.webp
+thumbnailSmall: /images/projects/geo-nodes-booleans-3-thumb.webp
+thumbnailAlt: "Nápis LINES, poloviny spojené svislými zvlněnými čarami"
+gallery:
+  - src: /images/projects/geo-nodes-booleans-1.webp
+    thumb: /images/projects/geo-nodes-booleans-1-thumb.webp
+    alt: "Nápis LINES, poloviny písmen spojené hustou změtí čar"
+  - src: /images/projects/geo-nodes-booleans-2.webp
+    thumb: /images/projects/geo-nodes-booleans-2-thumb.webp
+    alt: "Nápis LINES, poloviny spojené šikmými zvlněnými čarami"
+  - src: /images/projects/geo-nodes-booleans-4.webp
+    thumb: /images/projects/geo-nodes-booleans-4-thumb.webp
+    alt: "Nápis LINES, poloviny spojené křížícími se čarami"
 videos: []
 links: []
 featured: false

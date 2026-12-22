@@ -5,9 +5,19 @@ order: 8
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/geo-nodes-booleans.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/geo-nodes-booleans-3.webp
+thumbnailSmall: /images/projects/geo-nodes-booleans-3-thumb.webp
+thumbnailAlt: "The word LINES with halves joined by vertical wavy lines"
+gallery:
+  - src: /images/projects/geo-nodes-booleans-1.webp
+    thumb: /images/projects/geo-nodes-booleans-1-thumb.webp
+    alt: "The word LINES with letter halves joined by a dense tangle of lines"
+  - src: /images/projects/geo-nodes-booleans-2.webp
+    thumb: /images/projects/geo-nodes-booleans-2-thumb.webp
+    alt: "The word LINES with halves joined by slanted wavy lines"
+  - src: /images/projects/geo-nodes-booleans-4.webp
+    thumb: /images/projects/geo-nodes-booleans-4-thumb.webp
+    alt: "The word LINES with halves joined by crossing lines"
 videos: []
 links: []
 featured: false

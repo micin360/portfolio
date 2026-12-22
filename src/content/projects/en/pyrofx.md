@@ -5,9 +5,16 @@ order: 13
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/pyrofx.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/pyrofx-2.webp
+thumbnailSmall: /images/projects/pyrofx-2-thumb.webp
+thumbnailAlt: "A white shape with pink patches spreading across its surface"
+gallery:
+  - src: /images/projects/pyrofx-1.webp
+    thumb: /images/projects/pyrofx-1-thumb.webp
+    alt: "Black-and-white spreading mask with blurred edges"
+  - src: /images/projects/pyrofx-3.webp
+    thumb: /images/projects/pyrofx-3-thumb.webp
+    alt: "A red ruffled shape resembling flames"
 videos: []
 links: []
 featured: false

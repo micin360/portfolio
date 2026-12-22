@@ -5,8 +5,9 @@ order: 6
 types: [unreal]
 tools: ["Unreal Engine 5", "MetaHuman", "Mutable"]
 tags: []
-thumbnail: /images/projects/anim-retargeting-rigging-skinning.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/anim-retargeting-rigging-skinning-1.webp
+thumbnailSmall: /images/projects/anim-retargeting-rigging-skinning-1-thumb.webp
+thumbnailAlt: "Postava na noční vesnické ulici mezi dřevěnými domy"
 gallery: []
 videos: []
 links: []

@@ -5,8 +5,9 @@ order: 4
 types: [unreal]
 tools: ["RealityScan", "Blender", "MetaHuman", "Unreal Engine"]
 tags: []
-thumbnail: /images/projects/metahuman-likeness.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
+thumbnail: /images/projects/metahuman-likeness-1.webp
+thumbnailSmall: /images/projects/metahuman-likeness-1-thumb.webp
+thumbnailAlt: "Realistic digital face of a man in dim light"
 gallery: []
 videos: []
 links: []

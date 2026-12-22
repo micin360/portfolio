@@ -5,9 +5,16 @@ order: 19
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/cat.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/cat-1.webp
+thumbnailSmall: /images/projects/cat-1-thumb.webp
+thumbnailAlt: "Silhouette of a cat made of blue-green rays"
+gallery:
+  - src: /images/projects/cat-2.webp
+    thumb: /images/projects/cat-2-thumb.webp
+    alt: "A stretching cat made of rays on a dark background"
+  - src: /images/projects/cat-3.webp
+    thumb: /images/projects/cat-3-thumb.webp
+    alt: "A stretching cat made of dots on a blue background"
 videos: []
 links: []
 featured: false

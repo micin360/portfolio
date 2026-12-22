@@ -5,8 +5,9 @@ order: 9
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/cards-tuck-out.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/cards-tuck-out-1.webp
+thumbnailSmall: /images/projects/cards-tuck-out-1-thumb.webp
+thumbnailAlt: "Hrací karty létající nad šedým pozadím"
 gallery: []
 videos:
   - url: https://youtube.com/shorts/nCSY4fUIgII

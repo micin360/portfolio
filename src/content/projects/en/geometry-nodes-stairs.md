@@ -5,8 +5,9 @@ order: 11
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/geometry-nodes-stairs.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
+thumbnail: /images/projects/geometry-nodes-stairs-1.webp
+thumbnailSmall: /images/projects/geometry-nodes-stairs-1-thumb.webp
+thumbnailAlt: "Procedural staircase in the Blender viewport"
 gallery: []
 videos: []
 links: []

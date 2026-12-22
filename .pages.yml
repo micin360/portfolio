@@ -80,6 +80,12 @@ content:
         required: true
         options:
           media: images
+      - name: thumbnailSmall
+        label: Menší náhled pro karty
+        description: Volitelné – zmenšená verze náhledu (např. 800 px), aby se karty načítaly rychleji.
+        type: image
+        options:
+          media: images
       - name: thumbnailAlt
         label: Alt text náhledu
         description: Krátký popis obrázku pro čtečky obrazovky.
@@ -93,6 +99,11 @@ content:
             label: Obrázek
             type: image
             required: true
+            options:
+              media: images
+          - name: thumb
+            label: Menší náhled (volitelný)
+            type: image
             options:
               media: images
           - name: alt

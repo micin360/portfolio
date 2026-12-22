@@ -67,10 +67,12 @@ date: 2026-12-01              # volitelné – bez data se nezobrazí
 types: [blender]              # unreal | blender | tools (alespoň jeden)
 tools: [Blender, Rust]        # použité nástroje (volitelné)
 tags: []                      # volitelné
-thumbnail: /images/projects/muj-projekt.png
+thumbnail: /images/projects/muj-projekt.webp           # velký obrázek (detail, max ~1920 px)
+thumbnailSmall: /images/projects/muj-projekt-thumb.webp # volitelné – menší verze pro kartu (~800 px)
 thumbnailAlt: Popis náhledu pro čtečky obrazovky
 gallery:                      # volitelné
-  - src: /images/projects/muj-projekt-1.png
+  - src: /images/projects/muj-projekt-1.webp
+    thumb: /images/projects/muj-projekt-1-thumb.webp     # volitelné – menší náhled v mřížce
     alt: Popis obrázku
 model: /models/muj-projekt.glb        # volitelné – zobrazí 3D prohlížeč
 modelAlt: Popis modelu

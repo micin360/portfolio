@@ -1,16 +1,25 @@
 ---
 title: "Snow Master Material"
-description: "Master material pro sníh v Unreal Engine."
+description: "Master material pro sníh v Unreal Engine – stejná lesní scéna s jezerem bez sněhu i se sněhem."
 order: 2
 types: [unreal]
 tools: ["Unreal Engine"]
 tags: []
-thumbnail: /images/projects/snow-master-material.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
-gallery: []
+thumbnail: /images/projects/snow-master-material-1.webp
+thumbnailSmall: /images/projects/snow-master-material-1-thumb.webp
+thumbnailAlt: "Zasněžené jezero v jehličnatém lese"
+gallery:
+  - src: /images/projects/snow-master-material-2.webp
+    thumb: /images/projects/snow-master-material-2-thumb.webp
+    alt: "Porovnání téže scény: vlevo bez sněhu, vpravo se sněhem"
+  - src: /images/projects/snow-master-material-3.webp
+    thumb: /images/projects/snow-master-material-3-thumb.webp
+    alt: "Lesní jezero bez sněhu"
 videos: []
 links: []
 featured: false
 ---
 
 Vytvoření master materialu pro sníh v Unreal Engine – jednoho základního materiálu, ze kterého se dají odvozovat instance materiálu.
+
+Na obrázcích je stejná scéna – jezero v jehličnatém lese – se sněhem, bez sněhu a v porovnání obou stavů vedle sebe.

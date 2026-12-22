@@ -5,9 +5,13 @@ order: 14
 types: [blender]
 tools: ["Blender", "Geometry Nodes", "Cloth modifier"]
 tags: []
-thumbnail: /images/projects/cloth.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/cloth-1.webp
+thumbnailSmall: /images/projects/cloth-1-thumb.webp
+thumbnailAlt: "Red rippling strips of cloth"
+gallery:
+  - src: /images/projects/cloth-2.webp
+    thumb: /images/projects/cloth-2-thumb.webp
+    alt: "White cloth with a black symbol hanging from selected points"
 videos:
   - url: https://youtube.com/shorts/5pWFY6TUKRc
 links: []

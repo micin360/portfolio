@@ -1,16 +1,17 @@
 ---
 title: "Cartoony"
-description: "Stylised, cartoony 3D work in Blender."
+description: "A cartoony piglet character in Blender."
 order: 16
 types: [blender]
 tools: ["Blender"]
 tags: []
-thumbnail: /images/projects/cartoony.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
+thumbnail: /images/projects/cartoony-1.webp
+thumbnailSmall: /images/projects/cartoony-1-thumb.webp
+thumbnailAlt: "Cartoon head of a pink-purple piglet"
 gallery: []
 videos: []
 links: []
 featured: false
 ---
 
-Stylised 3D work in Blender with a cartoony look.
+A stylised 3D character in a cartoony style – the head of a pink-purple piglet, made in Blender.

@@ -5,8 +5,9 @@ order: 7
 types: [blender]
 tools: ["Blender", "Shader Editor"]
 tags: []
-thumbnail: /images/projects/shader-editor-ngon.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/shader-editor-ngon-1.webp
+thumbnailSmall: /images/projects/shader-editor-ngon-1-thumb.webp
+thumbnailAlt: "Světlo ve tvaru mnohoúhelníku na řadě tmavých panelů"
 gallery: []
 videos: []
 links: []

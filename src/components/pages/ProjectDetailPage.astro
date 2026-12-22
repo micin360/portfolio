@@ -125,7 +125,7 @@ for (const l of Object.keys(languages) as Lang[]) {
                     <li>
                       <a href={withBase(img.src)}>
                         <img
-                          src={withBase(img.src)}
+                          src={withBase(img.thumb ?? img.src)}
                           alt={img.alt}
                           loading="lazy"
                           decoding="async"
@@ -221,12 +221,16 @@ for (const l of Object.keys(languages) as Lang[]) {
     margin-bottom: var(--space-7);
   }
 
+  /* celý obrázek bez ořezu; na výšku omezený výškou okna */
   .cover {
-    width: 100%;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 80vh;
+    margin-inline: auto;
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
   }
 
   .layout {
@@ -333,9 +337,11 @@ for (const l of Object.keys(languages) as Lang[]) {
     border-color: var(--color-accent);
   }
 
+  /* bez ořezu – obrázky na výšku se vejdou celé */
   .gallery img {
     width: 100%;
     aspect-ratio: 16 / 10;
-    object-fit: cover;
+    object-fit: contain;
+    background: var(--color-surface);
   }
 </style>

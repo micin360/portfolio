@@ -5,8 +5,9 @@ order: 4
 types: [unreal]
 tools: ["RealityScan", "Blender", "MetaHuman", "Unreal Engine"]
 tags: []
-thumbnail: /images/projects/metahuman-likeness.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/metahuman-likeness-1.webp
+thumbnailSmall: /images/projects/metahuman-likeness-1-thumb.webp
+thumbnailAlt: "Realistická digitální tvář muže v tlumeném světle"
 gallery: []
 videos: []
 links: []

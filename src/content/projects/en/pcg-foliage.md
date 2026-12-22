@@ -5,9 +5,19 @@ order: 1
 types: [unreal]
 tools: ["Unreal Engine 5", "PCG", "Niagara", "DaVinci Resolve"]
 tags: []
-thumbnail: /images/projects/pcg-foliage.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
-gallery: []
+thumbnail: /images/projects/pcg-foliage-1.webp
+thumbnailSmall: /images/projects/pcg-foliage-1-thumb.webp
+thumbnailAlt: "Conifer forest in morning mist with sun rays"
+gallery:
+  - src: /images/projects/pcg-foliage-2.webp
+    thumb: /images/projects/pcg-foliage-2-thumb.webp
+    alt: "Rocky forest path between bushes and trees under a blue sky"
+  - src: /images/projects/pcg-foliage-3.webp
+    thumb: /images/projects/pcg-foliage-3-thumb.webp
+    alt: "Dark forest with tall trees, portrait shot"
+  - src: /images/projects/pcg-foliage-4.webp
+    thumb: /images/projects/pcg-foliage-4-thumb.webp
+    alt: "Vegetation in the rain with a wooden structure in the mist behind"
 videos:
   - url: https://youtube.com/shorts/kmoKoBlQDMs
 links: []

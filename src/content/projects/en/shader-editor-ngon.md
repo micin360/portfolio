@@ -5,8 +5,9 @@ order: 7
 types: [blender]
 tools: ["Blender", "Shader Editor"]
 tags: []
-thumbnail: /images/projects/shader-editor-ngon.svg
-thumbnailAlt: "Placeholder preview – project images coming soon"
+thumbnail: /images/projects/shader-editor-ngon-1.webp
+thumbnailSmall: /images/projects/shader-editor-ngon-1-thumb.webp
+thumbnailAlt: "A polygon-shaped light on a row of dark panels"
 gallery: []
 videos: []
 links: []

@@ -1,16 +1,17 @@
 ---
 title: "Lilith – Sculpting practice"
-description: "Procvičování sculptingu v Blenderu."
+description: "Sculpt démonické postavy Lilith s rohy a křídly – procvičování sculptingu v Blenderu."
 order: 17
 types: [blender]
 tools: ["Blender"]
 tags: []
-thumbnail: /images/projects/lilith-sculpting.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
+thumbnail: /images/projects/lilith-sculpting-1.webp
+thumbnailSmall: /images/projects/lilith-sculpting-1-thumb.webp
+thumbnailAlt: "Sculpt démonické postavy s rohy a roztaženými křídly"
 gallery: []
 videos: []
 links: []
 featured: false
 ---
 
-Procvičování sculptingu v Blenderu na modelu Lilith.
+Procvičování sculptingu v Blenderu: démonická postava Lilith s rohy a velkými roztaženými křídly.

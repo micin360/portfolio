@@ -5,9 +5,16 @@ order: 19
 types: [blender]
 tools: ["Blender", "Geometry Nodes"]
 tags: []
-thumbnail: /images/projects/cat.svg
-thumbnailAlt: "Zástupný náhled – obrázky projektu budou doplněny"
-gallery: []
+thumbnail: /images/projects/cat-1.webp
+thumbnailSmall: /images/projects/cat-1-thumb.webp
+thumbnailAlt: "Silueta kočky z modrozelených paprsků"
+gallery:
+  - src: /images/projects/cat-2.webp
+    thumb: /images/projects/cat-2-thumb.webp
+    alt: "Protahující se kočka z paprsků na tmavém pozadí"
+  - src: /images/projects/cat-3.webp
+    thumb: /images/projects/cat-3-thumb.webp
+    alt: "Protahující se kočka z bodů na modrém pozadí"
 videos: []
 links: []
 featured: false
