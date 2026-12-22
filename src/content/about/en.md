@@ -1,8 +1,8 @@
 ---
 title: About me
 lead: "A multidisciplinary creative with extensive experience in 2D and 3D graphics, video post-production and motion design. I combine creative thinking with a technical approach and an exceptionally fast ability to adapt to new software."
-photo: /images/about-photo.svg
-photoAlt: "Placeholder illustration instead of a photo"
+photo: /images/about-photo.webp
+photoAlt: "Digital likeness of Martin Luskač created in MetaHuman – a render, not a photograph"
 experience:
   - period: "2021 – present"
     role: "Train Dispatcher (Výpravčí)"
