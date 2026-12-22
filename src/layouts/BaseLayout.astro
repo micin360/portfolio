@@ -120,7 +120,7 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
 
   /* místo pro spodní navigation bar na mobilu */
   body {
-    padding-bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--nav-bar-h); /* bez safe-area insetu – viz Header.astro */
   }
 
   main:focus {
