@@ -1,4 +1,9 @@
 ---
+/**
+ * Karta projektu – M3 filled card (surface-container-highest, tvar medium 12 dp).
+ * Celá karta je klikatelná přes roztažený odkaz v nadpisu; hover/focus/pressed
+ * dávají stavovou vrstvu a při hoveru elevaci level 1.
+ */
 import type { Lang } from '../i18n/ui';
 import { formatDate, localizePath, useTranslations, withBase } from '../i18n/utils';
 import { projectSlug, type Project } from '../lib/projects';
@@ -15,19 +20,19 @@ const { title, description, thumbnail, thumbnailSmall, thumbnailAlt, types, date
 const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
 ---
 
-<article class="project-card card" data-types={types.join(' ')}>
+<article class="project-card md-card md-card--filled" data-types={types.join(' ')}>
   <div class="thumb">
     <img src={withBase(thumbnailSmall ?? thumbnail)} alt={thumbnailAlt} loading="lazy" decoding="async" width="800" height="500" />
     {model && <span class="badge">3D</span>}
   </div>
   <div class="body">
     <ul class="types" aria-label={t('project.type')}>
-      {types.map((type) => <li class="tag tag--accent">{t(`type.${type}`)}</li>)}
+      {types.map((type) => <li class="md-chip md-chip--small md-chip--accent">{t(`type.${type}`)}</li>)}
     </ul>
     <Heading class="title">
       <a href={href}>{title}</a>
     </Heading>
-    <p class="muted desc">{description}</p>
+    <p class="desc">{description}</p>
     {date && <p class="date"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>}
   </div>
 </article>
@@ -35,27 +40,43 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
 <style>
   .project-card {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition:
-      border-color var(--transition),
-      transform var(--transition),
-      box-shadow var(--transition);
+    transition: box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
   }
 
-  .project-card:hover,
-  .project-card:focus-within {
-    border-color: rgba(var(--color-accent-rgb), 0.6);
-    box-shadow: var(--shadow);
-    transform: translateY(-2px);
+  /* stavová vrstva přes celou kartu */
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--md-sys-color-on-surface);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+
+  .project-card:hover {
+    box-shadow: var(--md-sys-elevation-level1);
+  }
+
+  .project-card:hover::after {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
+
+  .project-card:has(.title a:focus-visible)::after,
+  .project-card:active::after {
+    opacity: var(--md-sys-state-focus-state-layer-opacity);
   }
 
   .thumb {
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: var(--color-surface-2);
+    background: var(--md-sys-color-surface-container-high);
   }
 
   /* obrázek vyplní rámeček 16:10 bez ohledu na vlastní poměr stran */
@@ -65,18 +86,25 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: scale var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized);
   }
 
+  .project-card:hover .thumb img {
+    scale: 1.03;
+  }
+
+  /* odznak „3D“ – tertiary container, tvar small */
   .badge {
     position: absolute;
     top: var(--space-3);
     right: var(--space-3);
-    padding: 0.1rem 0.5rem;
-    border-radius: var(--radius-sm);
-    background: rgba(13, 15, 20, 0.8);
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
     font-weight: 600;
   }
 
@@ -84,7 +112,7 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    padding: var(--space-5);
+    padding: var(--space-4);
     flex: 1;
   }
 
@@ -94,10 +122,19 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
     gap: var(--space-2);
     list-style: none;
     padding: 0;
+    margin-bottom: var(--space-1);
+  }
+
+  /* title-large */
+  .title {
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+    font-weight: 500;
   }
 
   .title a {
-    color: var(--color-text);
+    color: var(--md-sys-color-on-surface);
     text-decoration: none;
   }
 
@@ -106,6 +143,7 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 1;
   }
 
   .title a:focus-visible {
@@ -113,18 +151,25 @@ const href = localizePath(lang, `/projects/${projectSlug(project)}/`);
   }
 
   .project-card:has(.title a:focus-visible) {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 3px;
+    outline: var(--md-focus-ring);
+    outline-offset: 2px;
   }
 
+  /* body-medium */
   .desc {
-    font-size: 0.95rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
   }
 
   .date {
     margin-top: auto;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
+    padding-top: var(--space-2);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    font-weight: var(--md-sys-typescale-label-medium-weight);
   }
 </style>

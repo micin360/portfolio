@@ -38,14 +38,20 @@ src/
   i18n/ui.ts                   slovník textů rozhraní (cs + en)
   i18n/utils.ts                pomocné funkce pro odkazy a jazyky
   site.config.ts               jméno, e-mail, GitHub, sítě
-  styles/global.css            barvy, rozměry a písmo (CSS proměnné)
+  styles/m3-color.css          barevné role Material Design 3 (vygenerované, needitovat)
+  styles/m3-tokens.css         typografie, tvar, elevace, stavy, pohyb (tokeny M3) + písmo
+  styles/global.css            rozložení a sdílené komponenty (tlačítka, chipy, karty, seznamy)
+  assets/fonts/                Roboto Flex (woff2, OFL) – hostované lokálně
   components/HeroScene.astro   3D scéna na úvodu (logika v scripts/hero-scene.ts)
   components/ModelViewer.astro prohlížeč 3D modelu na detailu projektu
   components/pages/            obsah stránek (sdílený pro oba jazyky)
   pages/                       routy: / a /en/…
 ```
 
-Barvy, mezery a písmo se mění na jednom místě – na začátku `src/styles/global.css`.
+Vzhled je podle [Material Design 3](https://m3.material.io). Barvy se generují ze seed barvy
+(`#7cf5c8`) skriptem `npm run tokens` (Material Color Utilities) do `src/styles/m3-color.css` –
+pro jinou barvu změňte `SEED` ve `scripts/generate-m3-tokens.mjs` a skript spusťte. Výchozí je
+tmavé schéma, světlé se použije podle nastavení systému nebo přepínačem v liště.
 Texty rozhraní (menu, tlačítka…) jsou v `src/i18n/ui.ts`.
 Kontakty (e-mail, GitHub, sítě) a jméno v `src/site.config.ts`.
 

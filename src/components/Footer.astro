@@ -21,9 +21,13 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-border);
     margin-top: var(--space-8);
-    font-size: var(--text-sm);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-variant);
+    /* body-medium */
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
   }
 
   .inner {
@@ -32,5 +36,9 @@ const year = new Date().getFullYear();
     gap: var(--space-2) var(--space-5);
     justify-content: space-between;
     padding-block: var(--space-6);
+  }
+
+  p:first-child {
+    color: var(--md-sys-color-on-surface);
   }
 </style>

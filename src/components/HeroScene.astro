@@ -58,11 +58,17 @@ const { label } = Astro.props;
       loading = true;
       const mod = await import('../scripts/hero-scene');
       if (!mod.hasWebGL()) return; // zůstává SVG fallback
-      const accent =
-        getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim() ||
-        '#7cf5c8';
+      // barvy z rolí M3 (mění se se světlým / tmavým schématem)
+      const css = getComputedStyle(document.documentElement);
+      const role = (name: string, fallback: string) =>
+        css.getPropertyValue(`--md-sys-color-${name}`).trim() || fallback;
+      const colors = {
+        primary: role('primary', '#8ad6b6'),
+        tertiary: role('tertiary', '#a6cce0'),
+        surface: role('surface-container-high', '#252b28'),
+      };
       try {
-        controller = mod.mount(container, { accent, reducedMotion: reduced.matches });
+        controller = mod.mount(container, { ...colors, reducedMotion: reduced.matches });
         container.classList.add('is-ready');
         sync();
       } catch (err) {
@@ -81,14 +87,17 @@ const { label } = Astro.props;
     io.observe(container);
     document.addEventListener('visibilitychange', sync);
 
-    // změna preference za běhu → scénu znovu vytvořit
-    reduced.addEventListener('change', () => {
-      controller?.dispose();
+    // změna preference pohybu nebo motivu za běhu → scénu znovu vytvořit
+    const remount = () => {
+      if (!controller) return;
+      controller.dispose();
       controller = null;
       loading = false;
       container.classList.remove('is-ready');
       if (visible) load();
-    });
+    };
+    reduced.addEventListener('change', remount);
+    document.addEventListener('themechange', remount);
   });
 </script>
 
@@ -98,7 +107,7 @@ const { label } = Astro.props;
     width: 100%;
     aspect-ratio: 1;
     max-height: 70vh;
-    color: var(--color-accent);
+    color: var(--md-sys-color-primary);
   }
 
   .hero-scene::before {
@@ -106,7 +115,12 @@ const { label } = Astro.props;
     position: absolute;
     inset: 15%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.16), transparent 70%);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent),
+      color-mix(in srgb, var(--md-sys-color-tertiary) 6%, transparent) 50%,
+      transparent 70%
+    );
     filter: blur(20px);
     pointer-events: none;
   }
@@ -117,8 +131,7 @@ const { label } = Astro.props;
     width: 76%;
     height: 76%;
     opacity: 0.7;
-    filter: drop-shadow(0 0 6px rgba(var(--color-accent-rgb), 0.5));
-    transition: opacity 400ms ease;
+    transition: opacity var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-standard);
   }
 
   .hero-scene :global(canvas) {
@@ -127,7 +140,7 @@ const { label } = Astro.props;
     width: 100% !important;
     height: 100% !important;
     opacity: 0;
-    transition: opacity 600ms ease;
+    transition: opacity var(--md-sys-motion-duration-long4) var(--md-sys-motion-easing-emphasized-decelerate);
   }
 
   .hero-scene.is-ready :global(canvas) {

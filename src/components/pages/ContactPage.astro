@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 import { site } from '../../site.config';
+import Icon from '../Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -16,71 +17,75 @@ const socials = site.socials.filter((s) => s.url);
   <section class="section">
     <div class="container--narrow">
       <h1>{t('contact.title')}</h1>
-      <p class="lead muted">{t('contact.intro')}</p>
+      <p class="lead">{t('contact.intro')}</p>
 
-      <ul class="contacts" role="list">
-        <li class="card item">
-          <span class="label">{t('contact.email')}</span>
-          {
-            site.email ? (
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            ) : (
-              <span class="muted">{t('contact.emailPlaceholder')}</span>
-            )
-          }
+      <!-- M3 list v elevated kartě: ikona vlevo, popisek (overline) + odkaz -->
+      <ul class="md-list md-card md-card--elevated contacts" role="list">
+        <li class="md-list-item">
+          <Icon name="mail" class="md-list-item__leading" />
+          <div class="md-list-item__content">
+            <span class="md-list-item__overline">{t('contact.email')}</span>
+            {
+              site.email ? (
+                <a class="md-list-item__headline value" href={`mailto:${site.email}`}>{site.email}</a>
+              ) : (
+                <span class="md-list-item__headline muted">{t('contact.emailPlaceholder')}</span>
+              )
+            }
+          </div>
         </li>
-        <li class="card item">
-          <span class="label">{t('contact.github')}</span>
-          <a href={site.github} rel="me">{site.github.replace('https://', '')}</a>
+        <li class="md-list-item">
+          <Icon name="code" class="md-list-item__leading" />
+          <div class="md-list-item__content">
+            <span class="md-list-item__overline">{t('contact.github')}</span>
+            <a class="md-list-item__headline value" href={site.github} rel="me">{site.github.replace('https://', '')}</a>
+          </div>
         </li>
         {
           socials.map((s) => (
-            <li class="card item">
-              <span class="label">{s.label}</span>
-              <a href={s.url} rel="me">
-                {s.url.replace(/^https?:\/\//, '')}
-              </a>
+            <li class="md-list-item">
+              <Icon name="link" class="md-list-item__leading" />
+              <div class="md-list-item__content">
+                <span class="md-list-item__overline">{s.label}</span>
+                <a class="md-list-item__headline value" href={s.url} rel="me">
+                  {s.url.replace(/^https?:\/\//, '')}
+                </a>
+              </div>
             </li>
           ))
         }
       </ul>
+
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  /* title-large, on-surface-variant */
   .lead {
     margin-top: var(--space-4);
-    font-size: var(--text-lg);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
   }
 
   .contacts {
-    display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-7);
-    list-style: none;
-    padding: 0;
+    margin-top: var(--space-6);
   }
 
-  .item {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-5);
-    padding: var(--space-5);
+  .contacts .md-list-item {
+    align-items: center;
+    padding-block: var(--space-4);
   }
 
-  .label {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
-  }
-
-  .item a {
-    font-weight: 600;
+  .value {
+    color: var(--md-sys-color-primary);
+    font-weight: 500;
     word-break: break-word;
+    /* dotyková plocha aspoň 48 dp */
+    display: inline-block;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
   }
 </style>

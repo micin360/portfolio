@@ -29,7 +29,7 @@ const { src, poster, alt, hint } = Astro.props;
     style={poster ? `--poster-url: url('${poster}')` : undefined}
   >
   </model-viewer>
-  {hint && <figcaption class="muted">{hint}</figcaption>}
+  {hint && <figcaption>{hint}</figcaption>}
 </figure>
 
 <script>
@@ -50,6 +50,8 @@ const { src, poster, alt, hint } = Astro.props;
         el.setAttribute('auto-rotate-delay', '1500');
         el.setAttribute('rotation-per-second', '18deg');
       }
+      // po načtení skrýt progress bar (v4.x u něj zůstávala viditelná linka)
+      el.addEventListener('load', () => el.setAttribute('data-loaded', ''), { once: true });
       io.observe(el);
     });
   }
@@ -68,24 +70,39 @@ const { src, poster, alt, hint } = Astro.props;
     height: auto; /* přebije výchozích 150 px z web componenty */
     aspect-ratio: 4 / 3;
     max-height: 70vh;
-    background-color: var(--color-surface);
+    background-color: var(--md-sys-color-surface-container-low);
     background-image: radial-gradient(
       circle at 50% 40%,
-      rgba(var(--color-accent-rgb), 0.12),
-      transparent 65%
+      color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent),
+      color-mix(in srgb, var(--md-sys-color-tertiary) 5%, transparent) 45%,
+      transparent 70%
     );
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    overflow: hidden;
     --poster-color: transparent;
-    --progress-bar-color: var(--color-accent);
+    --progress-bar-color: var(--md-sys-color-primary);
+  }
+
+  /* M3 linear progress indicator: po načtení zmizí */
+  model-viewer::part(default-progress-bar) {
+    transition: opacity var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-standard);
+  }
+
+  model-viewer[data-loaded]::part(default-progress-bar) {
+    opacity: 0;
   }
 
   /* než se web component načte, ukaž náhled */
   model-viewer:not(:defined) {
-    background: var(--poster-url, none) center / cover no-repeat, var(--color-surface);
+    background: var(--poster-url, none) center / cover no-repeat,
+      var(--md-sys-color-surface-container-low);
   }
 
+  /* body-small, on-surface-variant */
   figcaption {
-    font-size: var(--text-sm);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
   }
 </style>

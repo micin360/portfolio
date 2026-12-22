@@ -29,12 +29,18 @@ export interface SceneController {
 }
 
 export interface MountOptions {
-  accent: string;
+  /** role M3 --md-sys-color-primary: drátěný model, body, hlavní světlo */
+  primary: string;
+  /** role M3 --md-sys-color-tertiary: prstenec částic, protisvětlo */
+  tertiary: string;
+  /** role M3 surface-container-high: barva jádra */
+  surface: string;
   reducedMotion: boolean;
 }
 
 export function mount(container: HTMLElement, opts: MountOptions): SceneController {
-  const accent = new Color(opts.accent);
+  const accent = new Color(opts.primary);
+  const tertiary = new Color(opts.tertiary);
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -68,7 +74,7 @@ export function mount(container: HTMLElement, opts: MountOptions): SceneControll
   const core = new Mesh(
     new IcosahedronGeometry(1.05, 0),
     new MeshStandardMaterial({
-      color: 0x171b24,
+      color: new Color(opts.surface),
       emissive: accent,
       emissiveIntensity: 0.08,
       flatShading: true,
@@ -89,7 +95,7 @@ export function mount(container: HTMLElement, opts: MountOptions): SceneControll
   ringGeo.setAttribute('position', new Float32BufferAttribute(ringPositions, 3));
   const ring = new Points(
     ringGeo,
-    new PointsMaterial({ color: accent, size: 0.025, transparent: true, opacity: 0.6 }),
+    new PointsMaterial({ color: tertiary, size: 0.025, transparent: true, opacity: 0.7 }),
   );
   ring.rotation.x = 0.35;
   scene.add(ring);
@@ -98,7 +104,7 @@ export function mount(container: HTMLElement, opts: MountOptions): SceneControll
   const key = new DirectionalLight(accent, 2.2);
   key.position.set(3, 4, 5);
   scene.add(key);
-  const rim = new DirectionalLight(0x6a7cff, 0.8);
+  const rim = new DirectionalLight(tertiary, 0.9);
   rim.position.set(-4, -2, -3);
   scene.add(rim);
 

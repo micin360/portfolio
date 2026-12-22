@@ -41,7 +41,21 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d0f14" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- barva surface z m3-color.css (tmavé / světlé schéma) -->
+    <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5fbf5" media="(prefers-color-scheme: light)" />
+    <script is:inline>
+      // před vykreslením: značka „máme JS“ + ručně zvolený motiv (bez probliknutí)
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
@@ -76,11 +90,15 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
     left: var(--space-4);
     top: -100px;
     z-index: 100;
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    border-radius: var(--radius-sm);
-    font-weight: 600;
+    padding: var(--space-3) var(--space-5);
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border-radius: var(--md-sys-shape-corner-full);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    text-decoration: none;
+    box-shadow: var(--md-sys-elevation-level3);
   }
 
   .skip-link:focus {
@@ -89,6 +107,11 @@ const ogImage = new URL(withBase(image ?? '/og-default.jpg'), Astro.site);
 
   main {
     flex: 1;
+  }
+
+  /* místo pro spodní navigation bar na mobilu */
+  body {
+    padding-bottom: calc(var(--nav-bar-h) + env(safe-area-inset-bottom, 0px));
   }
 
   main:focus {

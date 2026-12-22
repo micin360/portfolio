@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelViewer from '../ModelViewer.astro';
+import Icon from '../Icon.astro';
 import { languages, type Lang } from '../../i18n/ui';
 import { formatDate, localizePath, useTranslations, withBase } from '../../i18n/utils';
 import { isVerticalVideo, projectSlug, toEmbedUrl, type Project } from '../../lib/projects';
@@ -36,14 +37,19 @@ for (const l of Object.keys(languages) as Lang[]) {
 <BaseLayout title={d.title} description={d.description} alternates={alternates} image={d.thumbnail}>
   <article class="section">
     <div class="container">
-      <p class="back"><a href={localizePath(lang, '/projects/')}>{t('project.back')}</a></p>
+      <p class="back">
+        <a class="md-button md-button--text" href={localizePath(lang, '/projects/')}>
+          <Icon name="arrowBack" />
+          {t('project.back')}
+        </a>
+      </p>
 
       <header class="head">
         <ul class="types" aria-label={t('project.type')}>
-          {d.types.map((type) => <li class="tag tag--accent">{t(`type.${type}`)}</li>)}
+          {d.types.map((type) => <li class="md-chip md-chip--accent">{t(`type.${type}`)}</li>)}
         </ul>
         <h1>{d.title}</h1>
-        <p class="lead muted">{d.description}</p>
+        <p class="lead">{d.description}</p>
         {
           d.date && (
             <p class="date">
@@ -108,7 +114,7 @@ for (const l of Object.keys(languages) as Lang[]) {
                           allowfullscreen
                         />
                       </div>
-                      {v.label && <figcaption class="muted">{v.label}</figcaption>}
+                      {v.label && <figcaption>{v.label}</figcaption>}
                     </figure>
                   ))}
                 </div>
@@ -123,7 +129,7 @@ for (const l of Object.keys(languages) as Lang[]) {
                 <ul class="gallery" role="list">
                   {d.gallery.map((img) => (
                     <li>
-                      <a href={withBase(img.src)}>
+                      <a class="shot" href={withBase(img.src)}>
                         <img
                           src={withBase(img.thumb ?? img.src)}
                           alt={img.alt}
@@ -144,22 +150,25 @@ for (const l of Object.keys(languages) as Lang[]) {
         <aside class="side">
           {
             d.tools.length > 0 && (
-              <section class="card panel" aria-labelledby="tools-title">
+              <section class="md-card md-card--outlined panel" aria-labelledby="tools-title">
                 <h2 id="tools-title">{t('project.tools')}</h2>
                 <ul class="chips" role="list">
-                  {d.tools.map((tool) => <li class="tag">{tool}</li>)}
+                  {d.tools.map((tool) => <li class="md-chip">{tool}</li>)}
                 </ul>
               </section>
             )
           }
           {
             d.links.length > 0 && (
-              <section class="card panel" aria-labelledby="links-title">
+              <section class="md-card md-card--outlined panel" aria-labelledby="links-title">
                 <h2 id="links-title">{t('project.links')}</h2>
                 <ul class="links" role="list">
                   {d.links.map((link) => (
                     <li>
-                      <a href={link.url} rel="noopener">{link.label} ↗</a>
+                      <a class="md-button md-button--text link" href={link.url} rel="noopener">
+                        {link.label}
+                        <Icon name="openInNew" class="trailing" />
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -169,7 +178,7 @@ for (const l of Object.keys(languages) as Lang[]) {
           {
             d.tags.length > 0 && (
               <ul class="chips" role="list" aria-label={t('project.tags')}>
-                {d.tags.map((tag) => <li class="tag">#{tag}</li>)}
+                {d.tags.map((tag) => <li class="md-chip md-chip--small">#{tag}</li>)}
               </ul>
             )
           }
@@ -181,8 +190,7 @@ for (const l of Object.keys(languages) as Lang[]) {
 
 <style>
   .back {
-    margin-bottom: var(--space-5);
-    font-size: var(--text-sm);
+    margin: calc(-1 * var(--space-3)) 0 var(--space-4) calc(-1 * var(--space-3));
   }
 
   .head {
@@ -193,14 +201,20 @@ for (const l of Object.keys(languages) as Lang[]) {
     margin-bottom: var(--space-6);
   }
 
+  /* title-large, on-surface-variant */
   .lead {
-    font-size: var(--text-lg);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
   }
 
   .date {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    font-weight: var(--md-sys-typescale-label-large-weight);
   }
 
   .types,
@@ -215,13 +229,21 @@ for (const l of Object.keys(languages) as Lang[]) {
 
   .links {
     flex-direction: column;
+    gap: var(--space-1);
+    margin-inline: calc(-1 * var(--space-3));
+  }
+
+  .link {
+    white-space: normal;
+    text-align: left;
+    justify-content: flex-start;
   }
 
   .media {
     margin-bottom: var(--space-7);
   }
 
-  /* celý obrázek bez ořezu; na výšku omezený výškou okna */
+  /* celý obrázek bez ořezu; na výšku omezený výškou okna; tvar extra-large */
   .cover {
     display: block;
     width: auto;
@@ -229,8 +251,7 @@ for (const l of Object.keys(languages) as Lang[]) {
     max-width: 100%;
     max-height: 80vh;
     margin-inline: auto;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-border);
+    border-radius: var(--md-sys-shape-corner-extra-large);
   }
 
   .layout {
@@ -256,22 +277,26 @@ for (const l of Object.keys(languages) as Lang[]) {
   }
 
   .panel {
-    padding: var(--space-5);
+    padding: var(--space-4);
   }
 
+  /* title-medium */
   .panel h2 {
-    font-size: var(--text-base);
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    font-weight: var(--md-sys-typescale-title-medium-weight);
     margin-bottom: var(--space-3);
   }
 
-  @media (min-width: 56rem) {
+  @media (min-width: 840px) {
     .layout {
       grid-template-columns: minmax(0, 1fr) 18rem;
     }
 
     .side {
       position: sticky;
-      top: calc(var(--header-h) + var(--space-5));
+      top: calc(var(--top-app-bar-h) + var(--space-5));
       align-self: start;
     }
   }
@@ -295,10 +320,9 @@ for (const l of Object.keys(languages) as Lang[]) {
 
   .frame {
     aspect-ratio: 16 / 9;
-    border-radius: var(--radius);
+    border-radius: var(--md-sys-shape-corner-large);
     overflow: hidden;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface);
+    background: var(--md-sys-color-surface-container);
   }
 
   .video--vertical .frame {
@@ -314,27 +338,45 @@ for (const l of Object.keys(languages) as Lang[]) {
 
   figcaption {
     margin-top: var(--space-2);
-    font-size: var(--text-sm);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
   }
 
   .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-4);
+    gap: var(--space-2);
     list-style: none;
     padding: 0;
   }
 
-  .gallery a {
+  /* dlaždice galerie: tvar medium, stavová vrstva při hoveru/focusu */
+  .shot {
+    position: relative;
     display: block;
-    border-radius: var(--radius);
+    border-radius: var(--md-sys-shape-corner-medium);
     overflow: hidden;
-    border: 1px solid var(--color-border);
-    transition: border-color var(--transition);
+    background: var(--md-sys-color-surface-container);
   }
 
-  .gallery a:hover {
-    border-color: var(--color-accent);
+  .shot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--md-sys-color-on-surface);
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+
+  .shot:hover::after {
+    opacity: var(--md-sys-state-hover-state-layer-opacity);
+  }
+
+  .shot:focus-visible::after,
+  .shot:active::after {
+    opacity: var(--md-sys-state-focus-state-layer-opacity);
   }
 
   /* bez ořezu – obrázky na výšku se vejdou celé */
@@ -342,6 +384,5 @@ for (const l of Object.keys(languages) as Lang[]) {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: contain;
-    background: var(--color-surface);
   }
 </style>

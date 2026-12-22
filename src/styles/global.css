@@ -1,32 +1,15 @@
 /* ==========================================================================
-   „Tmavé studio“ – všechny barvy a rozměry na jednom místě
+   Vzhled podle Material Design 3 (m3.material.io)
+   - m3-color.css   barevné role --md-sys-color-* (vygenerováno ze seed #7cf5c8)
+   - m3-tokens.css  typografie, tvar, elevace, stavové vrstvy, pohyb
+   - tento soubor   rozložení stránky a sdílené komponenty (tlačítka, chipy,
+                    karty, seznamy) postavené jen na tokenech M3
    ========================================================================== */
+@import './m3-tokens.css';
+@import './m3-color.css';
+
 :root {
-  /* barvy */
-  --color-bg: #0d0f14;
-  --color-surface: #171b24;
-  --color-surface-2: #1f2430;
-  --color-border: #2a3040;
-  --color-text: #e8ebf2;
-  --color-text-muted: #a3abbd; /* kontrast vůči --color-bg ≈ 8.6:1 */
-  --color-accent: #7cf5c8;
-  --color-accent-rgb: 124, 245, 200;
-  --color-accent-ink: #0d0f14; /* text na akcentovém pozadí */
-  --color-focus: var(--color-accent);
-
-  /* písmo */
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue',
-    Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
-  --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  --text-3xl: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);
-  --leading: 1.65;
-
-  /* prostor */
+  /* prostor (násobky 4 dp mřížky M3) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -35,24 +18,22 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --space-9: 7rem;
 
   /* rozložení */
-  --container: 72rem;
+  --container: 75rem;
   --container-narrow: 46rem;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-  --header-h: 4.25rem;
+  --gutter: clamp(1rem, 4vw, 1.5rem); /* okraje: 16 dp kompaktní, 24 dp větší okna */
+  --top-app-bar-h: 4rem; /* 64 dp */
+  --nav-bar-h: 0rem; /* výška spodní navigace – nenulová jen na mobilu */
 
-  /* tvary a efekty */
-  --radius-sm: 0.5rem;
-  --radius: 0.875rem;
-  --radius-lg: 1.25rem;
-  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  --glow: 0 0 0 1px rgba(var(--color-accent-rgb), 0.35),
-    0 0 28px -6px rgba(var(--color-accent-rgb), 0.45);
-  --transition: 180ms ease;
+  /* stavová vrstva: barva + průhlednost se nastavuje na prvku */
+  --md-focus-ring: 3px solid var(--md-sys-color-secondary);
+}
 
-  color-scheme: dark;
+@media (max-width: 599.98px) {
+  :root {
+    --nav-bar-h: 4rem; /* navigation bar 64 dp */
+  }
 }
 
 /* ---------- reset ---------- */
@@ -69,7 +50,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  scroll-padding-top: calc(var(--top-app-bar-h) + var(--space-4));
+  scroll-padding-bottom: var(--nav-bar-h);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -82,12 +64,16 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: var(--leading);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  font-weight: var(--md-sys-typescale-body-large-weight);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 img,
@@ -103,34 +89,90 @@ img {
   height: auto;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 700;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: var(--text-2xl);
-}
-
-h2 {
-  font-size: var(--text-xl);
-}
-
-h3 {
-  font-size: var(--text-lg);
-}
-
 p {
   text-wrap: pretty;
 }
 
+/* ---------- typová škála: třídy ---------- */
+.md-display-large,
+.md-display-medium,
+.md-display-small,
+.md-headline-large,
+.md-headline-medium,
+.md-headline-small,
+.md-title-large,
+.md-title-medium,
+.md-title-small,
+.md-body-large,
+.md-body-medium,
+.md-body-small,
+.md-label-large,
+.md-label-medium,
+.md-label-small {
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--_size);
+  line-height: var(--_lh);
+  letter-spacing: var(--_tr);
+  font-weight: var(--_w);
+}
+
+.md-display-large { --_size: var(--md-sys-typescale-display-large-size); --_lh: var(--md-sys-typescale-display-large-line-height); --_tr: var(--md-sys-typescale-display-large-tracking); --_w: var(--md-sys-typescale-display-large-weight); }
+.md-display-medium { --_size: var(--md-sys-typescale-display-medium-size); --_lh: var(--md-sys-typescale-display-medium-line-height); --_tr: var(--md-sys-typescale-display-medium-tracking); --_w: var(--md-sys-typescale-display-medium-weight); }
+.md-display-small { --_size: var(--md-sys-typescale-display-small-size); --_lh: var(--md-sys-typescale-display-small-line-height); --_tr: var(--md-sys-typescale-display-small-tracking); --_w: var(--md-sys-typescale-display-small-weight); }
+.md-headline-large { --_size: var(--md-sys-typescale-headline-large-size); --_lh: var(--md-sys-typescale-headline-large-line-height); --_tr: var(--md-sys-typescale-headline-large-tracking); --_w: var(--md-sys-typescale-headline-large-weight); }
+.md-headline-medium { --_size: var(--md-sys-typescale-headline-medium-size); --_lh: var(--md-sys-typescale-headline-medium-line-height); --_tr: var(--md-sys-typescale-headline-medium-tracking); --_w: var(--md-sys-typescale-headline-medium-weight); }
+.md-headline-small { --_size: var(--md-sys-typescale-headline-small-size); --_lh: var(--md-sys-typescale-headline-small-line-height); --_tr: var(--md-sys-typescale-headline-small-tracking); --_w: var(--md-sys-typescale-headline-small-weight); }
+.md-title-large { --_size: var(--md-sys-typescale-title-large-size); --_lh: var(--md-sys-typescale-title-large-line-height); --_tr: var(--md-sys-typescale-title-large-tracking); --_w: var(--md-sys-typescale-title-large-weight); }
+.md-title-medium { --_size: var(--md-sys-typescale-title-medium-size); --_lh: var(--md-sys-typescale-title-medium-line-height); --_tr: var(--md-sys-typescale-title-medium-tracking); --_w: var(--md-sys-typescale-title-medium-weight); }
+.md-title-small { --_size: var(--md-sys-typescale-title-small-size); --_lh: var(--md-sys-typescale-title-small-line-height); --_tr: var(--md-sys-typescale-title-small-tracking); --_w: var(--md-sys-typescale-title-small-weight); }
+.md-body-large { --_size: var(--md-sys-typescale-body-large-size); --_lh: var(--md-sys-typescale-body-large-line-height); --_tr: var(--md-sys-typescale-body-large-tracking); --_w: var(--md-sys-typescale-body-large-weight); }
+.md-body-medium { --_size: var(--md-sys-typescale-body-medium-size); --_lh: var(--md-sys-typescale-body-medium-line-height); --_tr: var(--md-sys-typescale-body-medium-tracking); --_w: var(--md-sys-typescale-body-medium-weight); }
+.md-body-small { --_size: var(--md-sys-typescale-body-small-size); --_lh: var(--md-sys-typescale-body-small-line-height); --_tr: var(--md-sys-typescale-body-small-tracking); --_w: var(--md-sys-typescale-body-small-weight); }
+.md-label-large { --_size: var(--md-sys-typescale-label-large-size); --_lh: var(--md-sys-typescale-label-large-line-height); --_tr: var(--md-sys-typescale-label-large-tracking); --_w: var(--md-sys-typescale-label-large-weight); }
+.md-label-medium { --_size: var(--md-sys-typescale-label-medium-size); --_lh: var(--md-sys-typescale-label-medium-line-height); --_tr: var(--md-sys-typescale-label-medium-tracking); --_w: var(--md-sys-typescale-label-medium-weight); }
+.md-label-small { --_size: var(--md-sys-typescale-label-small-size); --_lh: var(--md-sys-typescale-label-small-line-height); --_tr: var(--md-sys-typescale-label-small-tracking); --_w: var(--md-sys-typescale-label-small-weight); }
+
+/* výchozí nadpisy: h1 = headline-large (na větších oknech display-small),
+   h2 = headline-small, h3 = title-large */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--md-ref-typeface-brand);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--md-sys-typescale-headline-large-size);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+  font-weight: var(--md-sys-typescale-headline-large-weight);
+}
+
+@media (min-width: 840px) {
+  h1 {
+    font-size: var(--md-sys-typescale-display-small-size);
+    line-height: var(--md-sys-typescale-display-small-line-height);
+    letter-spacing: var(--md-sys-typescale-display-small-tracking);
+  }
+}
+
+h2 {
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  letter-spacing: var(--md-sys-typescale-headline-small-tracking);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+}
+
+h3 {
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+
 a {
-  color: var(--color-accent);
+  color: var(--md-sys-color-primary);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
@@ -139,14 +181,15 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* focus indicator M3: 3 dp, barva secondary, odsazení 2 dp */
 :focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: var(--md-focus-ring);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(var(--color-accent-rgb), 0.3);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 
 /* ---------- utility ---------- */
@@ -161,7 +204,13 @@ a:hover {
 }
 
 .section {
-  padding-block: var(--space-8);
+  padding-block: var(--space-7);
+}
+
+@media (min-width: 840px) {
+  .section {
+    padding-block: var(--space-8);
+  }
 }
 
 .visually-hidden {
@@ -177,76 +226,373 @@ a:hover {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
   letter-spacing: 0.08em;
+  font-weight: var(--md-sys-typescale-label-large-weight);
   text-transform: uppercase;
-  color: var(--color-accent);
 }
 
 .muted {
-  color: var(--color-text-muted);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
-.card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+.md-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: currentColor;
 }
 
-/* tlačítka */
-.btn {
+/* ==========================================================================
+   Stavové vrstvy (state layers)
+   Prvek s .md-state dostane pseudo-element ::before v barvě obsahu,
+   jehož průhlednost odpovídá stavu: hover 8 %, focus 10 %, pressed 10 %.
+   ========================================================================== */
+.md-state {
+  position: relative;
+  isolation: isolate;
+}
+
+.md-state::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--md-state-color, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.md-state:hover::before {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+.md-state:focus-visible::before,
+.md-state:has(:focus-visible)::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+.md-state:active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+/* ==========================================================================
+   Tlačítka – common buttons: filled / tonal / outlined / text
+   výška 40 dp, tvar full, popisek label-large, dotyková plocha 48 dp
+   ========================================================================== */
+.md-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0.625rem 1.5rem;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-primary);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  transition:
+    box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+
+/* stavová vrstva */
+.md-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* neviditelné zvětšení dotykové plochy na 48 dp */
+.md-button::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 3rem);
+  height: max(100%, 3rem);
+  translate: -50% -50%;
+}
+
+.md-button:hover {
+  text-decoration: none;
+}
+
+.md-button:hover::before {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+.md-button:focus-visible::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+.md-button:active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+.md-button .md-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-start: -0.5rem; /* ikona vlevo: odsazení 16 dp místo 24 dp */
+}
+
+.md-button .md-icon.trailing {
+  margin-inline: 0 -0.5rem; /* ikona vpravo */
+}
+
+.md-button--filled {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.md-button--filled:hover {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.md-button--tonal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.md-button--tonal:hover {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.md-button--outlined {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  padding-block: calc(0.625rem - 1px);
+}
+
+.md-button--text {
+  padding-inline: 0.75rem;
+}
+
+.md-button--text .md-icon {
+  margin-inline-start: -0.25rem;
+}
+
+.md-button--text .md-icon.trailing {
+  margin-inline: 0 -0.25rem;
+}
+
+/* ==========================================================================
+   Chipy: filter chip (tlačítko s aria-pressed), assist chip, statický štítek
+   výška 32 dp, tvar small (8 dp), popisek label-large
+   ========================================================================== */
+.md-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0.7rem 1.2rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-weight: 600;
-  font-size: var(--text-sm);
+  min-height: 2rem;
+  padding: 0.3125rem 1rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-weight: var(--md-sys-typescale-label-large-weight);
   text-decoration: none;
-  cursor: pointer;
-  transition:
-    border-color var(--transition),
-    background-color var(--transition),
-    box-shadow var(--transition),
-    color var(--transition);
-}
-
-.btn:hover {
-  border-color: var(--color-accent);
-}
-
-.btn--primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-ink);
-}
-
-.btn--primary:hover {
-  box-shadow: var(--glow);
-}
-
-/* štítky */
-.tag {
-  display: inline-block;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
-.tag--accent {
-  border-color: rgba(var(--color-accent-rgb), 0.45);
-  color: var(--color-accent);
+button.md-chip,
+a.md-chip {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
 }
 
-/* text z Markdownu */
+button.md-chip::before,
+a.md-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+/* dotyková plocha 48 dp na výšku */
+button.md-chip::after,
+a.md-chip::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem 0;
+}
+
+button.md-chip:hover::before,
+a.md-chip:hover::before {
+  opacity: var(--md-sys-state-hover-state-layer-opacity);
+}
+
+button.md-chip:focus-visible::before,
+a.md-chip:focus-visible::before {
+  opacity: var(--md-sys-state-focus-state-layer-opacity);
+}
+
+button.md-chip:active::before,
+a.md-chip:active::before {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity);
+}
+
+.md-chip .md-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-start: -0.5rem;
+}
+
+/* filter chip: zaškrtávací ikona jen ve vybraném stavu */
+.md-chip--filter .md-icon {
+  display: none;
+}
+
+.md-chip--filter[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  padding-inline-start: 0.5rem;
+}
+
+.md-chip--filter[aria-pressed='true'] .md-icon {
+  display: block;
+  margin-inline-start: 0;
+}
+
+.md-chip:disabled {
+  cursor: not-allowed;
+  color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+}
+
+.md-chip:disabled::before {
+  display: none;
+}
+
+/* assist chip – ikona v barvě primary */
+.md-chip--assist .md-icon {
+  color: var(--md-sys-color-primary);
+}
+
+/* menší, neinteraktivní štítek (typ projektu na kartě) */
+.md-chip--small {
+  min-height: 1.5rem;
+  padding: 0.1875rem 0.5rem;
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+.md-chip--accent {
+  border-color: transparent;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* ==========================================================================
+   Karty: filled / elevated / outlined; tvar medium (12 dp)
+   ========================================================================== */
+.md-card {
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md-card--filled {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.md-card--elevated {
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.md-card--outlined {
+  background: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* ==========================================================================
+   Seznamy (lists): položky s overline / headline / supporting text
+   ========================================================================== */
+.md-list {
+  list-style: none;
+  padding: var(--space-2) 0;
+  margin: 0;
+}
+
+.md-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-4);
+  min-height: 3.5rem;
+}
+
+.md-list-item + .md-list-item {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.md-list-item__leading {
+  flex: none;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 0.125rem;
+}
+
+.md-list-item__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.md-list-item__overline {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+
+.md-list-item__headline {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+}
+
+.md-list-item__supporting {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+
+/* ---------- text z Markdownu ---------- */
 .prose > * + * {
   margin-top: var(--space-4);
 }
@@ -262,17 +608,17 @@ a:hover {
 }
 
 .prose code {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
   font-size: 0.9em;
-  background: var(--color-surface-2);
+  background: var(--md-sys-color-surface-container-high);
   padding: 0.1em 0.35em;
-  border-radius: 4px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--color-accent);
+  border-left: 4px solid var(--md-sys-color-primary);
   padding-left: var(--space-4);
-  color: var(--color-text-muted);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 @media (prefers-reduced-motion: reduce) {
